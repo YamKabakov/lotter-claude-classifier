@@ -1,0 +1,10 @@
+# pip install -r requirements.txt
+anthropic>=2.8  # Claude Message Batches API
+pydantic>=2  # the Device schema
+openpyxl  # reads the Lotter workbook, writes the comparison workbook
+# Only needed by `prepare`, to download and extract summaries that aren't in the cache yet:
+requests
+beautifulsoup4
+pypdf
+pymupdf
+# Tesseract OCR (not pip): brew install tesseract / winget install UB-Mannheim.TesseractOCR

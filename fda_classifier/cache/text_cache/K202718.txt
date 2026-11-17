@@ -1,0 +1,285 @@
+U.S. Food & Drug Administration 
+10903 New Hampshire Avenue D o c I D # 0 4 0 1 7 . 0 4 . 2 6 
+Silver Spring, MD 20993 
+www.fda.gov 
+ 
+ 
+ 
+ 
+ 
+ 
+Mint Labs, Inc., d/b/a. QMENTA June 16, 2021 
+℅ Paulo Rodrigues 
+CTO, Co-Founder 
+QMENTA Imaging S.L. 
+C/ Roger de Lluria 46, Pral. 1α 08009 
+Barcelona, Cataluna 08009 
+SPAIN 
+ 
+Re: K202718 
+Trade/Device Name: QMENTA Care Platform Family 
+Regulation Number: 21 CFR 892.2050 
+Regulation Name: Medical image management and processing system 
+Regulatory Class: Class II 
+Product Code: LLZ 
+Dated: March 26, 2021 
+Received: April 1, 2021 
+ 
+Dear Paulo Rodrigues: 
+ 
+We have reviewed your Section 510(k) premarket notification of intent to market the device referenced 
+above and have determined the device is substantially equivalent (for the indications for use stated in the 
+enclosure) to legally marketed predicate devices marketed in interstate commerce prior to May 28, 1976, the 
+enactment date of the Medical Device Amendments, or to devices that have been reclassified in accordance 
+with the provisions of the Federal Food, Drug, and Cosmetic Act (Act) that do not require approval of a 
+premarket approval application (PMA). You may, therefore, market the device, subject to the general 
+controls provisions of the Act. Although this letter refers to your product as a device, please be aware that 
+some cleared products may instead be combination products. The 510(k) Premarket Notification Database 
+located at https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm identifies combination 
+product submissions. The general controls provisions of the Act include requirements for annual registration, 
+listing of devices, good manufacturing practice, labeling, and prohibitions against misbranding and 
+adulteration. Please note: CDRH does not evaluate information related to contract liability warranties. We 
+remind you, however, that device labeling must be truthful and not misleading. 
+ 
+If your device is classified (see above) into either class II (Special Controls) or class III (PMA), it may be 
+subject to additional controls. Existing major regulations affecting your device can be found in the Code of 
+Federal Regulations, Title 21, Parts 800 to 898. In addition, FDA may publish further announcements 
+concerning your device in the Federal Register. 
+ 
+Please be advised that FDA's issuance of a substantial equivalence determination does not mean that FDA 
+has made a determination that your device complies with other requirements of the Act or any Federal 
+statutes and regulations administered by other Federal agencies. You must comply with all the Act's 
+requirements, including, but not limited to: registration and listing (21 CFR Part 807); labeling (21 CFR Part 
+
+K202718 - Paulo Rodrigues Page 
+ 
+2 
+801); medical device reporting (reporting of medical device-related adverse events) (21 CFR 803) for 
+devices or postmarketing safety reporting (21 CFR 4, Subpart B) for combination products (see 
+https://www.fda.gov/combination-products/guidance-regulatory-information/postmarketing-safety-reporting-
+combination-products); good manufacturing practice requirements as set forth in the quality systems (QS) 
+regulation (21 CFR Part 820) for devices or current good manufacturing practices (21 CFR 4, Subpart A) for 
+combination products; and, if applicable, the electronic product radiation control provisions (Sections 531-
+542 of the Act); 21 CFR 1000-1050. 
+ 
+Also, please note the regulation entitled, "Misbranding by reference to premarket notification" (21 CFR Part 
+807.97). For questions regarding the reporting of adverse events under the MDR regulation (21 CFR Part 
+803), please go to https://www.fda.gov/medical-devices/medical-device-safety/medical-device-reporting-
+mdr-how-report-medical-device-problems. 
+ 
+For comprehensive regulatory information about medical devices and radiation-emitting products, including 
+information about labeling regulations, please see Device Advice (https://www.fda.gov/medical-
+devices/device-advice-comprehensive-regulatory-assistance) and CDRH Learn 
+(https://www.fda.gov/training-and-continuing-education/cdrh-learn). Additionally, you may contact the 
+Division of Industry and Consumer Education (DICE) to ask a question about a specific regulatory topic. See 
+the DICE website (https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-
+assistance/contact-us-division-industry-and-consumer-education-dice) for more information or contact DICE 
+by email (DICE@fda.hhs.gov) or phone (1-800-638-2041 or 301-796-7100). 
+ 
+Sincerely, 
+ 
+ 
+ 
+ For 
+Thalia T. Mills, Ph.D. 
+Director 
+Division of Radiological Health 
+OHT7: Office of In Vitro Diagnostics 
+ and Radiological Health 
+Office of Product Evaluation and Quality 
+Center for Devices and Radiological Health 
+ 
+Enclosure 
+ 
+ 
+DEPARTMENT OF HEAL TH AND HUMAN SERVICES 
+Food and Drug Administration 
+51 0(k) Number (if known) 
+K202718 
+Device Name 
+Indications for Use 
+QMENT A Care Platform Family 
+Indications for Use (Describe) 
+Form Approved: 0MB No. 0910-0120 
+Expiration Date: 06/30/2023 
+See PRA Statement below. 
+QMENTA Care Platform Family is a software medical imaging system used to receive DICOM images and textual 
+reports, organize and store them in an internal format, and to make that information available across a network via web 
+and customized user interfaces. QMENTA Care Platform Family consists of two components: 
+1. A Storage/archiving server for the retrieval of DI COM images from CT and MR modality data, and also PET/CT data 
+from PACS and/or OS-based file storage. 
+2. A workflow server that allows to integrate legally marketed applications for clinical use into the QMENT A Care 
+Platform Family. The applications are geared toward specific types of image analysis and are marketed with 
+corresponding names. 
+The results may be saved to a DI COM image file and may be further visualized on an imaging workstation. 
+QMENT A Care Platform Family is designed to aid suitably qualified physicians, who will base their diagnoses on 
+training and protocols that do not necessarily rely on image maps or image quantifications. 
+Type of Use (Select one or both, as applicable) 
+lZI Prescription Use (Part 21 CFR 801 Subpart D) D Over-The-Counter Use (21 CFR 801 Subpart C) 
+CONTINUE ON A SEPARATE PAGE IF NEEDED. 
+This section applies only to requirements of the Paperwork Reduction Act of 1995. 
+*DO NOT SEND YOUR COMPLETED FORM TO THE PRA STAFF EMAIL ADDRESS BELOW.* 
+The burden time for this collection of information is estimated to average 79 hours per response, including the 
+time to review instructions, search existing data sources, gather and maintain the data needed and complete 
+and review the collection of information. Send comments regarding this burden estimate or any other aspect 
+of this information collection, including suggestions for reducing this burden, to: 
+Department of Health and Human Services 
+Food and Drug Administration 
+Office of Chief Information Officer 
+Paperwork Reduction Act (PRA) Staff 
+PRAStaff@fda.hhs.gov 
+''An agency may not conduct or sponsor, and a person is not required to respond to, a collection of 
+information unless it displays a currently valid 0MB number." 
+FORM FDA 3881 (6/20) Page 1 of 1 PSC Publishing Services (301) 443-6740 EF 
+SECTION 5. 510(K) SUMMARY
+Submitter:
+Mint Labs, Inc., d/b/a. QMENTA
+One International Place, Suite 3700 Boston,
+Massachusetts 02110,
+United States
+QMENTA Imaging S.L.
+C/ Roger de Llúria 46, Pral. 1ª
+08009 Barcelona, Spain
+Phone: +34 933 282 007
+Contact Person:
+Paulo Rodrigues - paulo @qmenta.com
+Phone: +34 933 282 007
+Date prepared: September, 09, 2020
+Device:
+Trade/Proprietary Name: Mint Labs, Inc., d/b/a. QMENTA - QMENTA Imaging S.L.
+Common Name: QMENTA CARE PLATFORM FAMILY
+Classification Name: Picture archiving and communication systems to medical image management and processing system 
+21 CFR 892.2050
+Classification Regulations: Class II
+Product Code: LLZ
+Review panel: Radiology
+Performance standards: None established under Food Drug and Cosmetic Act
+Predicate device:
+The QMENTA Platform Product Family is one product with a predicate. The QMENTA
+Platform Family is a storage/archiving server for the retrieval of DICOM images from CT
+and MR modality data, and also PET/CT data from PACS and/or OS-based file storage; and
+also, a workflow server that may run image processing workflows on image studies. These
+
+image processing workflows can be different “plugged in” modules from different
+manufacturers.
+Predicate
+Characteristic Predicate Device Proposed Device Explanation ofdifferences
+Manufacturer Blackford Analysis LTD Mint Labs, Inc., d/b/a.QMENTA - QMENTA ImagingS.L. -
+Device Name Blackford AnalysisRegistration Product Family QMENTA Care PlatformFamily -
+510(k)number K142337 N/A -
+DeviceClassification Class II Class II -
+Regulation Nº 892.2050 892.2050 -
+Product Code LLZ LLZ -
+Indications foruse: The Blackford RegistrationProduct Family consists oftwo components:
+1. A Workflow Server thatcalculates DICOMregistration objects fromCT and MR modality data,and also PET/CT data viausing the CT data forregistration.
+2. A localizer tool thatworks across studies, orseries in the same studywithin a different frame ofreference.
+The first intended clinicaluse, when reading studiesof the above modalities, isto aid navigation through,and comparativeinterpretation of, a target
+QMENTA Care PlatformFamily is a software medicalimaging system used toreceive DICOM images andtextual reports, organizeand store them in aninternal format, and tomake that informationavailable across a networkvia web and customizeduser interfaces. QMENTACare Platform Familyconsists of twocomponents: 
+1. A Storage/archivingserver for theretrieval of DICOMimages from CT andMR modality data,and also PET/CTdata from PACS
+The devices arehighly similar intheir indicationsfor use since theyboth focus on thecalculation ofDICOM objectsfrom CT and MRmodality data, andalso PET/CT data.
+Both devicesinclude aWorkflow Servercomponent, thatperforms theimage processingoperations of theDICOM objects.
+Blackford includesa localizer tool tohelp the user
+
+series with respect to asource series. Normally,the source series will bewithin a current study andthe target series will bewithin a prior study.However they may also bewithin the same study buthave a different frame ofreference. Aidingnavigation may include, butis not limited to, indicatingcorresponding anatomicallocations, synchronizedscrolling, matchingorientations and/orreference lines inreformatted series andfusing two images fromsource and target series.
+The second clinical use is toaid presentation of changebetween cross-sectionalradiographic studies toclinical colleagues andpatients.
+Registration-aidedinterpretation of imagesshould be carried out by asuitably qualified physician,who will base theirdiagnoses on training andprotocols that do notnecessarily rely onregistration for navigation
+and/or OS-basedfile storage.2. A workflow serverthat allows tointegrate legallymarketedapplications forclinical use into theQMENTA CarePlatform Family. Theapplications aregeared towardspecific types ofimage analysis andare marketed withcorrespondingnames.
+The results may be saved toa DICOM image file and maybe further visualized on animaging workstation.
+QMENTA Care PlatformFamily is designed to aidsuitably qualified physicians,who will base theirdiagnoses on training andprotocols that do notnecessarily rely on imagemaps or imagequantifications. 
+navigate throughstudies, or seriesin the same study.Similarly, QMENTACare provides astorage andarchiving serverwhere the usercan navigatethrough thestudies or serieswithin a study.
+Use Scenario Registration-aidedinterpretation of imagesshould be carried out by asuitably qualified physician,who will base theirdiagnoses on training and QMENTA Care PlatformFamily is designed to aidsuitably qualified physicians,who will base theirdiagnoses on training andprotocols that do not Not a clinicallysignificantdifference.
+
+protocols that do notnecessarily rely onregistration for navigation. necessarily rely on imagemaps or imagequantifications.
+TechnologicalCharacteristics Multiple applicationsHosts and manages aportfolio of Blackford® andPlatform Partner products,configured and managedcentrally, supportingautomated or triggeredprocessing of imagingapplications and AIalgorithms. Multiple ApplicationsAdditional legally marketedapplications for clinical usecan be "plugged in" into theQMENTA Care PlatformFamily. The applications aregeared toward specific typesof image analysis and aremarketed withcorresponding names. Not a clinicallysignificantdifference.
+Flexible hosting and clouddeploymentFlexible hosting allowsclinical applications to belocally hosted on VM orDocker containers. Clouddeployment enablesstudies to be routed toseparate resource in thecloud, minimizing dataflow Flexible hosting and clouddeploymentThe "plugged in" clinicalapplications are hosted onVM or Docker containers.Studies are routed toseparate resources in thecloud, minimizing dataflow. Not a clinicallysignificantdifference –hosted usingresources in thecloud.
+Fully DICOM compliantDICOM compliant andintegrated with DICOMmodality worklist topre-fetch prior studies foranalysis. Fully DICOM compliantDICOM image studiesretrieved from PACS and/orOS-based file storage. Froma workflow perspective,QMENTA Care can operateas a computing appliancethat is capable of supportingDICOM file transfer for inputand output of results. Not a clinicallysignificantdifference.
+Configurable dataflowConfigurable dataflowmanagement offersmultiple adaptable SCPsthat maximize dataingestion speed,customizable AE titles formanual triggering, and Configurable dataflowQMENTA Care offersconfigurable dataflowmanagement, where imagestudies can be transferredfrom multiple SCPs into theStorage/Archiving server.Then images can be Not a clinicallysignificantdifference.
+
+comprehensive patientconsolidation frommultiple sources. automatically processed bythe configured imageprocessing applications, andresults can be automaticallytransferred back to a thirdparty DICOM workstation orPACS.
+QMENTA PACS Nexus is asmall application that runson a local workstation insidethe hospital network andautomates the task ofexporting images to theQMENTA Care Platform andretrieving the results.
+Relevancy EngineRelevancy enginedetermines which studiesto send each clinicalapplication and collatesdescriptor knowledge fromall deployments. Itautomates the process ofmatching incoming studyinformation with theappropriate application,processes the data, andensures results are quicklysent back to the rightsystem. Protocol Adherence EngineThe protocol adherenceengine determines if studiesfollow the configuredrequirements for a clinicalapplication, taking intoaccount descriptionknowledge and imageparameters available inDICOM objects, e.g. numberof timepoints, consistentspacing, etc. Not a clinicallysignificantdifference.
+Blackford Curated
+Marketplace
+™ provides avetted curated marketplaceof regulatory approvedmedical imaging analysisapplications and AIalgorithms accessed viaBlackford Platform.
+QMENTA SoftwareDevelopment Kit providesthe possibility of integratingcurated legally marketedthird-party applications forclinical use accessed viaQMENTA Care PlatformFamily. Not a clinicallysignificantdifference.
+
+Substantial equivalence to the predicate
+The subject and predicate device are software programs for the management of multiple imagingapplications and AI algorithms, in one system in the cloud.Both devices provide access to medical imaging analysis and artificial intelligence algorithmsincorporated as software packages for use with DICOM objects from CT, MR modalities, and alsoPET/CT data.While the subject device’s indications for use differ slightly from the predicate device, both devicesare intended to simplify the deployment and management of medical imaging applications and AIalgorithms.Both devices are intended for use by radiologists and other clinicians for the purpose of extractingactionable information from radiological medical images.
+Device description:
+QMENTA Care Platform Family (QMENTA Care) is a software medical imaging system that runs on
+standard computer hardware that may compute legally marketed applications for clinical use based
+on DICOM images captured via MR, CT and PET modalities.
+These actions include:
+● Retrieval of MR, CT and PET DICOM image studies from PACS and/or OS-based file storage
+● Computation of legally marketed applications for clinical use
+● Generation of reports summarizing the computations performed
+The resulting output may be provided in a standard DICOM format as additional MR series with
+possible computed outputs (image overlays, numerical reports, and/or other results) that can be
+displayed on third-party DICOM workstations and Picture Archive and Communications Systems
+(PACS).
+From a workflow perspective, QMENTA Care can operate as a computing appliance that is capable of
+supporting DICOM file transfer for input and output of results.
+The legally marketed applications for clinical use can be "plugged in" into the QMENTA Care
+Platform Family. The applications may be geared toward specific types of image analysis and may be
+marketed with corresponding names.
+Indications for use
+QMENTA Care Platform Family is a software medical imaging system used to receive DICOM images
+and textual reports, organize and store them in an internal format, and to make that information
+
+available across a network via web and customized user interfaces. QMENTA Care Platform Family
+consists of two components: 
+1. A Storage/archiving server for the retrieval of DICOM images from CT and MR modality data,
+and also PET/CT data from PACS and/or OS-based file storage.
+2. A workflow server that allows to integrate legally marketed applications for clinical use into
+the QMENTA Care Platform Family. The applications are geared toward specific types of
+image analysis and are marketed with corresponding names.
+The results may be saved to a DICOM image file and may be further visualized on an imaging
+workstation.
+QMENTA Care Platform Family is designed to aid suitably qualified physicians, who will base their
+diagnoses on training and protocols that do not necessarily rely on image maps or image
+quantifications.
+Performance data
+All product specifications were verified and validated. Testing was performed according to internal
+company procedures.
+Software testing and validation were conducted according to written test protocols established
+before testing was conducted. Test results were reviewed by designated technical professionals
+before software proceeded to release. Test results support the conclusion that actual device
+performance satisfies the design intent.
+Verification and validation testing was completed in compliance with the following standards and
+guidance documents:
+● ISO 14971:2012, Medical devices – application of risk management to medical devices
+● AAMI ANSI IEC 62304:2006, Medical device software – Software life cycle processes
+● General Principles of Software Validation; Final Guidance for Industry and FDA Staff”
+(January, 2002)
+● AAMI ANSI IEC 62366:2007, Medical devices – Application of usability engineering to medical
+devices
+
+The following quality assurance measures were applied to the QMENTA Care Platform Family
+product:
+• Risk Analysis
+• Requirements Review
+• Design Reviews
+• Testing on unit level
+• Integration testing
+• Performance testing
+Results from internal verification and validation testing performed in accordance with QMENTA
+Imaging design control processes confirm that QMENTA Care Platform Family product specifications
+have been met. Testing described in this 510(k) consists of verification of all design input
+requirements and product specifications. All clinical input requirements were validated. Supporting
+documentation is included in this 510(k) Premarket Notification and supports the claims of
+substantial equivalence to the predicate device. Cybersecurity is also addressed in this submission.
+The subject of this submission, QMENTA Care Platform Family, did not require animal testing,
+biological testing, sterility testing, electrical safety testing or electromagnetic compatibility testing.
+The subject of this premarket submission, QMENTA Care Platform Family, did not require clinical
+studies to support substantial equivalence.
+The QMENTA Care Platform Family risk analysis was completed and risk control measures were
+implemented to mitigate unacceptable hazards.
+Additionally, usability testing was performed as part of the HFE/Usability Validation process including
+a minimum of 15 participants. All the participants were selected to reflect the intended use
+population categories.
+Conclusions:
+By virtue of its intended use and physical and technological characteristics, QMENTA CARE
+PLATFORM FAMILY® is substantially equivalent to a device that has been approved for marketing in
+the United States.
+The performance data shows that QMENTA CARE PLATFORM FAMILY® is as safe and effective as the
+predicate device.

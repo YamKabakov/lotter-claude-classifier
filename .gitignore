@@ -1,0 +1,7 @@
+.DS_Store
+.venv/
+__pycache__/
+.env
+fda_classifier/.env
+fda_classifier/cache/pdf_cache/
+fda_classifier/outputs/missing_text.txt

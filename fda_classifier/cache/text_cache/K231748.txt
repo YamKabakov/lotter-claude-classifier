@@ -1,0 +1,448 @@
+U.S. Food & Drug Administration 
+10903 New Hampshire Avenue D o c I D # 0 4 0 1 7 . 06 . 0 3 
+Silver Spring, MD 20993 
+www.fda.gov 
+ 
+ 
+ 
+ 
+ 
+ 
+ September 12, 2023 
+ 
+Canon Medical Systems Corporation 
+℅ Orlando Tadeo, Jr. 
+Sr. Manager, Regulatory Affairs 
+Canon Medical Systems USA, Inc. 
+2441 Michelle Drive 
+TUSTIN CA 92780 
+ 
+ 
+Re: K231748 
+Trade/Device Name: Cartesion Prime (PCD-1000A/3) V10.15 
+Regulation Number: 21 CFR 892.1200 
+Regulation Name: Emission Computed Tomography System 
+Regulatory Class: Class II 
+Product Code: KPS, JAK 
+Dated: June 14, 2023 
+Received: June 15, 2023 
+ 
+Dear Orlando Tadeo: 
+ 
+We have reviewed your Section 510(k) premarket notification of intent to market the device referenced 
+above and have determined the device is substantially equivalent (for the indications for use stated in the 
+enclosure) to legally marketed predicate devices marketed in interstate commerce prior to May 28, 1976, the 
+enactment date of the Medical Device Amendments, or to devices that have been reclassified in accordance 
+with the provisions of the Federal Food, Drug, and Cosmetic Act (Act) that do not require approval of a 
+premarket approval application (PMA). You may, therefore, market the device, subject to the general 
+controls provisions of the Act. Although this letter refers to your product as a device, please be aware that 
+some cleared products may instead be combination products. The 510(k) Premarket Notification Database 
+located at https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm identifies combination 
+product submissions. The general controls provisions of the Act include requirements for annual registration, 
+listing of devices, good manufacturing practice, labeling, and prohibitions against misbranding and 
+adulteration. Please note: CDRH does not evaluate information related to contract liability warranties. We 
+remind you, however, that device labeling must be truthful and not misleading. 
+ 
+If your device is classified (see above) into either class II (Special Controls) or class III (PMA), it may be 
+subject to additional controls. Existing major regulations affecting your device can be found in the Code of 
+Federal Regulations, Title 21, Parts 800 to 898. In addition, FDA may publish further announcements 
+concerning your device in the Federal Register. 
+ 
+Please be advised that FDA's issuance of a substantial equivalence determination does not mean that FDA 
+has made a determination that your device complies with other requirements of the Act or any Federal 
+
+K231748 - Orlando Tadeo, Jr. Page 
+ 
+2 
+statutes and regulations administered by other Federal agencies. You must comply with all the Act's 
+requirements, including, but not limited to: registration and listing (21 CFR Part 807); labeling (21 CFR Part 
+801); medical device reporting (reporting of medical device-related adverse events) (21 CFR 803) for 
+devices or postmarketing safety reporting (21 CFR 4, Subpart B) for combination products (see 
+https://www.fda.gov/combination-products/guidance-regulatory-information/postmarketing-safety-reporting-
+combination-products); good manufacturing practice requirements as set forth in the quality systems (QS) 
+regulation (21 CFR Part 820) for devices or current good manufacturing practices (21 CFR 4, Subpart A) for 
+combination products; and, if applicable, the electronic product radiation control provisions (Sections 531-
+542 of the Act); 21 CFR 1000-1050. 
+ 
+Also, please note the regulation entitled, "Misbranding by reference to premarket notification" (21 CFR Part 
+807.97). For questions regarding the reporting of adverse events under the MDR regulation (21 CFR Part 
+803), please go to https://www.fda.gov/medical-devices/medical-device-safety/medical-device-reporting-
+mdr-how-report-medical-device-problems. 
+ 
+For comprehensive regulatory information about medical devices and radiation-emitting products, including 
+information about labeling regulations, please see Device Advice (https://www.fda.gov/medical-
+devices/device-advice-comprehensive-regulatory-assistance) and CDRH Learn 
+(https://www.fda.gov/training-and-continuing-education/cdrh-learn). Additionally, you may contact the 
+Division of Industry and Consumer Education (DICE) to ask a question about a specific regulatory topic. See 
+the DICE website (https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-
+assistance/contact-us-division-industry-and-consumer-education-dice) for more information or contact DICE 
+by email (DICE@fda.hhs.gov) or phone (1-800-638-2041 or 301-796-7100). 
+ 
+Sincerely, 
+ 
+ 
+ 
+ 
+Daniel M. Krainak, Ph.D. 
+Assistant Director 
+Magnetic Resonance and Nuclear Medicine Team 
+DHT8C: Division of Radiological Imaging 
+ and Radiation Therapy Devices 
+OHT8: Office of Radiological Health 
+Office of Product Evaluation and Quality 
+Center for Devices and Radiological Health 
+ 
+Enclosure 
+ 
+ 
+ 
+DEPARTMENT OF HEAL TH AND HUMAN SERVICES 
+Food and Drug Administration 
+Indications for Use 
+51 O(k) Number (if known) 
+Device Name 
+Cartesion Prime (PCD-lO00A/3) Vl0.15 
+Indications for Use (Describe) 
+Form Approved: 0MB No. 0910-0120 
+Expiration Date: 06/30/2023 
+See PRA Statement below. 
+The device is a diagnostic imaging system that combines Positron Emission Tomography (PET) and X-ray Computed 
+Tomography (CT) systems. The CT component produces cross-sectional images of the body by computer reconstruction 
+of X-ray transmission data. The PET component images the distribution of PET radiopharmaceuticals in the patient body. 
+The PET component utilizes CT images for attenuation correction and anatomical reference in the fused PET and CT 
+images. 
+This device is to be used by a trained health care professional to gather metabolic and functional information from the 
+distribution of the radiopharmaceutical in the body for the assessment of metabolic and physiologic functions. This 
+information can assist in the evaluation, detection, localization, diagnosis, staging, restaging, follow-up, therapeutic 
+planning and therapeutic outcome assessment of (but not limited to) oncological, cardiovascular, neurological diseases 
+and disorders. Additionally, this device can be operated independently as a whole body multi-slice CT scanner. 
+AiCE-i for PET is intended to improve image quality and reduce image noise for FDG whole body data by employing 
+deep learning artificial neural network methods which can explore the statistical properties of the signal and noise of PET 
+data. The AiCE algorithm can be applied to improve image quality and denoising of PET images. 
+Deviceless PET Respiratory-gating system, for use with Cartesion Prime PET/CT system, is intended to automatically 
+generate a gating signal from the list-mode PET data. The generated signal can be used to reconstruct motion corrected 
+PET images affected by respiratory motion. In addition, a single motion corrected volume can automatically be generated. 
+Resulting motion corrected PET images can be used to aid clinicians in detection, localization, evaluation, diagnosis, 
+staging, restaging, follow-up of diseases and disorders, radiotherapy planning, as well as their therapeutic planning, and 
+therapeutic outcome assessment. Images of lesions in the thorax, abdomen and pelvis are mostly affected by respiratory 
+motion. Deviceless PET Respiratory-gating system may be used with PET radiopharmaceuticals, in patients of all ages, 
+with a wide range of sizes, body habitus, and extent/type of disease. 
+Type of Use (Select one or both, as applicable) 
+IZJ Prescription Use (Part 21 CFR 801 Subpart D) D Over-The-Counter Use (21 CFR 801 Subpart C) 
+CONTINUE ON A SEPARATE PAGE IF NEEDED. 
+FORM FDA 3881 (6/20) Page 1 of2 PSC Publishing ScIVices (301) 443-6740 EF 
+K231748
+This section applies only to requirements of the Paperwork Reduction Act of 1995.
+*DO NOT SEND YOUR COMPLETED FORM TO THE PRA STAFF EMAIL ADDRESS BELOW.*
+
+The burden time for this collection of information is estimated to average 79 hours per response, including the
+time to review instructions, search existing data sources, gather and maintain the data needed and complete
+and review the collection of information. Send comments regarding this burden estimate or any other aspect
+of this information collection, including suggestions for reducing this burden, to:
+
+Department of Health and Human Services
+Food and Drug Administration
+
+Office of Chief Information Officer
+Paperwork Reduction Act (PRA) Staff
+PRAStaff@fda.hhs.gov
+
+“An agency may not conduct or sponsor, and a person is not required to respond to, a collection of
+information unless it displays a currently valid OMB number.”
+
+FORM FDA 3881 (6/20) Page 2 of 2
+
+
+
+
+
+
+WĂŐĞϭŽĨϱ
+
+ϮϰϰϭDŝĐŚĞůůĞƌŝǀĞ͕dƵƐƚŝŶ͕ϵϮϳϴϬ W,KE͗ϴϬϬͲϰϮϭͲϭϵϲϴ
+ŚƚƚƉƐ͗ͬͬƵƐ͘ŵĞĚŝĐĂů͘ĐĂŶŽŶ
+ϱϭϬ;ŬͿ^hDDZz
+
+ϭ͘ ^hD/ddZ͛^ED͗
+&ƵŵŝĂŬŝdĞƐŚŝŵĂ
+^ĞŶŝŽƌDĂŶĂŐĞƌ͕YƵĂůŝƚǇƐƐƵƌĂŶĐĞĞƉĂƌƚŵĞŶƚ
+ĂŶŽŶDĞĚŝĐĂů^ǇƐƚĞŵƐŽƌƉŽƌĂƚŝŽŶ
+ϭϯϴϱ^ŚŝŵŽŝƐŚŝŐĂŵŝ
+KƚĂǁĂƌĂͲ^Śŝ͕dŽĐŚŝŐŝͲŬĞŶ͕:ĂƉĂŶϯϮϰͲϴϱϱϬ
+
+Ϯ͘ ^d>/^,DEdZ'/^dZd/KE͗
+ϵϲϭϰϲϵϴ
+
+ϯ͘ K&&//>KZZ^WKEEdͬKEddWZ^KE͗
+KƌůĂŶĚŽdĂĚĞŽ͕:ƌ͘
+^ƌ͘DĂŶĂŐĞƌ͕ZĞŐƵůĂƚŽƌǇĨĨĂŝƌƐ
+ĂŶŽŶDĞĚŝĐĂů^ǇƐƚĞŵƐh^͕/ŶĐ
+ϮϰϰϭDŝĐŚĞůůĞƌŝǀĞ
+dƵƐƚŝŶ͕ϵϮϳϴϬ
+;ϳϭϰͿϲϲϵͲϳϰϱϵ
+
+ϰ͘ ĂƚĞWƌĞƉĂƌĞĚ͗
+:ƵŶĞϭϮ͕ϮϬϮϯ
+
+ϱ͘ dZED;^Ϳ͗
+ĂƌƚĞƐŝŽŶWƌŝŵĞ;WͲϭϬϬϬͬϯͿsϭϬ͘ϭϱ
+
+ϲ͘ KDDKEED͗
+^ǇƐƚĞŵ͕yͲƌĂǇ͕ŽŵƉƵƚĞĚdŽŵŽŐƌĂƉŚǇ
+^ǇƐƚĞŵ͕ŵŝƐƐŝŽŶŽŵƉƵƚĞĚdŽŵŽŐƌĂƉŚǇ
+
+ϳ͘ s/>^^/&/d/KE͗
+ůĂƐƐ//;ƉĞƌϮϭ&ZϴϵϮ͘ϭϳϱϬ͕ŽŵƉƵƚĞĚdŽŵŽŐƌĂƉŚǇyͲƌĂǇ^ǇƐƚĞŵĂŶĚϮϭ&ZΑϴϵϮ͘ϭϮϬϬ͕
+ŵŝƐƐŝŽŶŽŵƉƵƚĞĚdŽŵŽŐƌĂƉŚǇ^ǇƐƚĞŵͿ
+
+ϴ͘ WZKhdKͬ^Z/Wd/KE͗
+ϵϬ:<ͬŽŵƉƵƚĞĚdŽŵŽŐƌĂƉŚǇyͲZĂǇ^ǇƐƚĞŵ
+ϵϬ<W^ͬŵŝƐƐŝŽŶŽŵƉƵƚĞĚdŽŵŽŐƌĂƉŚǇ^ǇƐƚĞŵ
+
+
+K231748
+
+WĂŐĞϮŽĨϱ
+ϵ͘ WZ&KZDE^dEZ͗
+dŚŝƐĚĞǀŝĐĞĐŽŶĨŽƌŵƐƚŽĂƉƉůŝĐĂďůĞWĞƌĨŽƌŵĂŶĐĞ^ƚĂŶĚĂƌĚƐĨŽƌ/ŽŶŝǌŝŶŐZĂĚŝĂƚŝŽŶŵŝƚƚŝŶŐWƌŽĚƵĐƚƐ
+΀Ϯϭ&Z͕^ƵďĐŚĂƉƚĞƌ:͕WĂƌƚϭϬϮϬ΁
+
+ϭϬ͘WZ/ds/͗
+WƌŽĚƵĐƚ DĂƌŬĞƚĞĚďǇ ZĞŐƵůĂƚŝŽŶEƵŵďĞƌ ZĞŐƵůĂƚŝŽŶEĂŵĞ WƌŽĚƵĐƚŽĚĞ ϱϭϬ;ŬͿEƵŵďĞƌ ůĞĂƌĂŶĐĞĂƚĞ
+
+ĂƌƚĞƐŝŽŶWƌŝŵĞ
+;WͲϭϬϬϬͬϯͿsϭϬ͘ϴ
+;WƌŝŵĂƌǇWƌĞĚŝĐĂƚĞͿ
+ĂŶŽŶ
+DĞĚŝĐĂů
+^ǇƐƚĞŵƐh^
+Ϯϭ&Z
+ϴϵϮ͘ϭϮϬϬ
+ŵŝƐƐŝŽŶŽŵƉƵƚĞĚ
+dŽŵŽŐƌĂƉŚǇ^ǇƐƚĞŵ <W^ <ϮϬϯϯϭϰ ƉƌŝůϮϯ͕ϮϬϮϭ
+WdŝŐŝƚĂů'ĂƚŝŶŐ
+;ZĞĨĞƌĞŶĐĞWƌĞĚŝĐĂƚĞͿ
+'DĞĚŝĐĂů
+^ǇƐƚĞŵƐ͕>>
+Ϯϭ&Z
+ϴϵϮ͘ϭϮϬϬ
+ŵŝƐƐŝŽŶŽŵƉƵƚĞĚ
+dŽŵŽŐƌĂƉŚǇ^ǇƐƚĞŵ <W^ <ϭϴϬϯϭϴ Ɖƌŝůϭϭ͕ϮϬϭϴ
+
+ϭϭ͘Z^KE&KZ^hD/^^/KE͗
+DŽĚŝĨŝĐĂƚŝŽŶŽĨĂĐůĞĂƌĞĚĚĞǀŝĐĞ
+
+ϭϮ͘s/^Z/Wd/KE͗
+ĂƌƚĞƐŝŽŶWƌŝŵĞ;WͲϭϬϬϬͬϯͿsϭϬ͘ϭϱƐǇƐƚĞŵĐŽŵďŝŶĞƐĂŚŝŐŚͲĞŶĚdĂŶĚĂŚŝŐŚͲƚŚƌŽƵŐŚƉƵƚWd
+ĚĞƐŝŐŶĞĚƚŽĂĐƋƵŝƌĞd͕WdĂŶĚĨƵƐŝŽŶŝŵĂŐĞƐ͘dŚĞŚŝŐŚͲĞŶĚdƐǇƐƚĞŵŝƐĂŵƵůƚŝͲƐůŝĐĞŚĞůŝĐĂůd
+ƐĐĂŶŶĞƌǁŝƚŚĂŐĂŶƚƌǇĂƉĞƌƚƵƌĞŽĨϳϴϬŵŵĂŶĚĂŵĂǆŝŵƵŵƐĐĂŶĨŝĞůĚŽĨǀŝĞǁ;&KsͿŽĨϳϬϬŵŵ͘dŚĞ
+ŚŝŐŚͲƚŚƌŽƵŐŚƉƵƚWdƐǇƐƚĞŵŚĂƐĂĚŝŐŝƚĂůWdĚĞƚĞĐƚŽƌƵƚŝůŝǌŝŶŐ^ŝWDƐĞŶƐŽƌƐǁŝƚŚƚĞŵƉŽƌĂů
+ƌĞƐŽůƵƚŝŽŶŽĨфϮϴϬƉƐ;ϮϲϯƉƐƚǇƉŝĐĂůͿ͘ĂƌƚĞƐŝŽŶWƌŝŵĞ;WͲϭϬϬϬͬϯͿsϭϬ͘ϭϱŝƐŝŶƚĞŶĚĞĚƚŽ
+ĂĐƋƵŝƌĞWdŝŵĂŐĞƐŽĨĂŶǇĚĞƐŝƌĞĚƌĞŐŝŽŶŽĨƚŚĞǁŚŽůĞďŽĚǇĂŶĚdŝŵĂŐĞƐŽĨƚŚĞƐĂŵĞƌĞŐŝŽŶ;ƚŽďĞ
+ƵƐĞĚĨŽƌĂƚƚĞŶƵĂƚŝŽŶĐŽƌƌĞĐƚŝŽŶŽƌŝŵĂŐĞĨƵƐŝŽŶͿ͕ƚŽĚĞƚĞĐƚƚŚĞůŽĐĂƚŝŽŶŽĨƉŽƐŝƚƌŽŶĞŵŝƚƚŝŶŐ
+ƌĂĚŝŽƉŚĂƌŵĂĐĞƵƚŝĐĂůƐŝŶƚŚĞďŽĚǇǁŝƚŚƚŚĞŽďƚĂŝŶĞĚŝŵĂŐĞƐ͘dŚŝƐĚĞǀŝĐĞŝƐƵƐĞĚƚŽŐĂƚŚĞƌƚŚĞ
+ŵĞƚĂďŽůŝĐĂŶĚĨƵŶĐƚŝŽŶĂůŝŶĨŽƌŵĂƚŝŽŶĨƌŽŵƚŚĞĚŝƐƚƌŝďƵƚŝŽŶŽĨƌĂĚŝŽƉŚĂƌŵĂĐĞƵƚŝĐĂůƐŝŶƚŚĞďŽĚǇĨŽƌ
+ƚŚĞĂƐƐĞƐƐŵĞŶƚŽĨŵĞƚĂďŽůŝĐĂŶĚƉŚǇƐŝŽůŽŐŝĐĨƵŶĐƚŝŽŶƐ͘dŚŝƐŝŶĨŽƌŵĂƚŝŽŶĐĂŶĂƐƐŝƐƚƌĞƐĞĂƌĐŚ͕
+ĚĞƚĞĐƚŝŽŶ͕ůŽĐĂůŝǌĂƚŝŽŶ͕ĞǀĂůƵĂƚŝŽŶ͕ĚŝĂŐŶŽƐŝƐ͕ƐƚĂŐŝŶŐ͕ƌĞƐƚĂŐŝŶŐ͕ĨŽůůŽǁͲƵƉŽĨĚŝƐĞĂƐĞƐĂŶĚĚŝƐŽƌĚĞƌƐ͕
+ĂƐǁĞůůĂƐƚŚĞŝƌƚŚĞƌĂƉĞƵƚŝĐƉůĂŶŶŝŶŐ͕ĂŶĚƚŚĞƌĂƉĞƵƚŝĐŽƵƚĐŽŵĞĂƐƐĞƐƐŵĞŶƚ͘dŚŝƐĚĞǀŝĐĞĐĂŶĂůƐŽ
+ĨƵŶĐƚŝŽŶŝŶĚĞƉĞŶĚĞŶƚůǇĂƐĂǁŚŽůĞďŽĚǇŵƵůƚŝͲƐůŝĐĞdƐĐĂŶŶĞƌ͘
+
+dŚĞƐƵďũĞĐƚĚĞǀŝĐĞŝŶĐŽƌƉŽƌĂƚĞƐƚŚĞůĂƚĞƐƚƌĞĐŽŶƐƚƌƵĐƚŝŽŶƚĞĐŚŶŽůŽŐǇ͕ŝͲŝĨŽƌWd;ĚǀĂŶĐĞĚ
+/ŶƚĞůůŝŐĞŶƚůĞĂƌͲ/YŶŐŝŶĞͲŝŶƚĞŐƌĂƚĞĚͿ͕ŝŶƚĞŶĚĞĚƚŽŝŵƉƌŽǀĞŝŵĂŐĞƋƵĂůŝƚǇĂŶĚƌĞĚƵĐĞŝŵĂŐĞŶŽŝƐĞ
+ĨŽƌ&'ǁŚŽůĞďŽĚǇĚĂƚĂďǇĞŵƉůŽǇŝŶŐĚĞĞƉůĞĂƌŶŝŶŐĂƌƚŝĨŝĐŝĂůŶĞƵƌĂůŶĞƚǁŽƌŬŵĞƚŚŽĚƐǁŚŝĐŚĐĂŶ
+ŵŽƌĞĨƵůůǇĞǆƉůŽƌĞƚŚĞƐƚĂƚŝƐƚŝĐĂůƉƌŽƉĞƌƚŝĞƐŽĨƚŚĞƐŝŐŶĂůĂŶĚŶŽŝƐĞŽĨWdĚĂƚĂ͘dŚĞŝĂůŐŽƌŝƚŚŵ
+ǁŝůůďĞĂďůĞƚŽďĞƚƚĞƌĚŝĨĨĞƌĞŶƚŝĂƚĞƐŝŐŶĂůĨƌŽŵŶŽŝƐĞĂŶĚĐĂŶďĞĂƉƉůŝĞĚƚŽŝŵƉƌŽǀĞŝŵĂŐĞƋƵĂůŝƚǇ
+ĂŶĚĚĞŶŽŝƐŝŶŐŽĨWdŝŵĂŐĞƐ͘
+
+ĞǀŝĐĞůĞƐƐWdZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐ^ǇƐƚĞŵŝƐďĞŝŶŐŝŵƉůĞŵĞŶƚĞĚǁŝƚŚƚŚĞƐƵďũĞĐƚĚĞǀŝĐĞ͘dŚŝƐ
+ƐǇƐƚĞŵŝƐŝŶƚĞŶĚĞĚƚŽĂƵƚŽŵĂƚŝĐĂůůǇŐĞŶĞƌĂƚĞĂŐĂƚŝŶŐƐŝŐŶĂůĨƌŽŵƚŚĞůŝƐƚͲŵŽĚĞWdĚĂƚĂ͘dŚĞ
+ŐĞŶĞƌĂƚĞĚƐŝŐŶĂůĐĂŶďĞƵƐĞĚƚŽƌĞĐŽŶƐƚƌƵĐƚŵŽƚŝŽŶĐŽƌƌĞĐƚĞĚWdŝŵĂŐĞƐĂĨĨĞĐƚĞĚďǇƌĞƐƉŝƌĂƚŽƌǇ
+ŵŽƚŝŽŶ͘
+
+
+WĂŐĞϯŽĨϱ
+
+ϭϯ͘/E/d/KE^&KZh^͗
+dŚĞĚĞǀŝĐĞŝƐĂĚŝĂŐŶŽƐƚŝĐŝŵĂŐŝŶŐƐǇƐƚĞŵƚŚĂƚĐŽŵďŝŶĞƐWŽƐŝƚƌŽŶŵŝƐƐŝŽŶdŽŵŽŐƌĂƉŚǇ;WdͿĂŶĚyͲ
+ƌĂǇŽŵƉƵƚĞĚdŽŵŽŐƌĂƉŚǇ;dͿƐǇƐƚĞŵƐ͘dŚĞdĐŽŵƉŽŶĞŶƚƉƌŽĚƵĐĞƐĐƌŽƐƐͲƐĞĐƚŝŽŶĂůŝŵĂŐĞƐŽĨƚŚĞ
+ďŽĚǇďǇĐŽŵƉƵƚĞƌƌĞĐŽŶƐƚƌƵĐƚŝŽŶŽĨyͲƌĂǇƚƌĂŶƐŵŝƐƐŝŽŶĚĂƚĂ͘dŚĞWdĐŽŵƉŽŶĞŶƚŝŵĂŐĞƐƚŚĞ
+ĚŝƐƚƌŝďƵƚŝŽŶŽĨWdƌĂĚŝŽƉŚĂƌŵĂĐĞƵƚŝĐĂůƐŝŶƚŚĞƉĂƚŝĞŶƚďŽĚǇ͘dŚĞWdĐŽŵƉŽŶĞŶƚƵƚŝůŝǌĞƐdŝŵĂŐĞƐ
+ĨŽƌĂƚƚĞŶƵĂƚŝŽŶĐŽƌƌĞĐƚŝŽŶĂŶĚĂŶĂƚŽŵŝĐĂůƌĞĨĞƌĞŶĐĞŝŶƚŚĞĨƵƐĞĚWdĂŶĚdŝŵĂŐĞƐ͘
+
+dŚŝƐĚĞǀŝĐĞŝƐƚŽďĞƵƐĞĚďǇĂƚƌĂŝŶĞĚŚĞĂůƚŚĐĂƌĞƉƌŽĨĞƐƐŝŽŶĂůƚŽŐĂƚŚĞƌŵĞƚĂďŽůŝĐĂŶĚĨƵŶĐƚŝŽŶĂů
+ŝŶĨŽƌŵĂƚŝŽŶĨƌŽŵƚŚĞĚŝƐƚƌŝďƵƚŝŽŶŽĨƚŚĞƌĂĚŝŽƉŚĂƌŵĂĐĞƵƚŝĐĂůŝŶƚŚĞďŽĚǇĨŽƌƚŚĞĂƐƐĞƐƐŵĞŶƚŽĨ
+ŵĞƚĂďŽůŝĐĂŶĚƉŚǇƐŝŽůŽŐŝĐĨƵŶĐƚŝŽŶƐ͘dŚŝƐŝŶĨŽƌŵĂƚŝŽŶĐĂŶĂƐƐŝƐƚŝŶƚŚĞĞǀĂůƵĂƚŝŽŶ͕ĚĞƚĞĐƚŝŽŶ͕
+ůŽĐĂůŝǌĂƚŝŽŶ͕ĚŝĂŐŶŽƐŝƐ͕ƐƚĂŐŝŶŐ͕ƌĞƐƚĂŐŝŶŐ͕ĨŽůůŽǁͲƵƉ͕ƚŚĞƌĂƉĞƵƚŝĐƉůĂŶŶŝŶŐĂŶĚƚŚĞƌĂƉĞƵƚŝĐŽƵƚĐŽŵĞ
+ĂƐƐĞƐƐŵĞŶƚŽĨ;ďƵƚŶŽƚůŝŵŝƚĞĚƚŽͿŽŶĐŽůŽŐŝĐĂů͕ĐĂƌĚŝŽǀĂƐĐƵůĂƌ͕ŶĞƵƌŽůŽŐŝĐĂůĚŝƐĞĂƐĞƐĂŶĚĚŝƐŽƌĚĞƌƐ͘
+ĚĚŝƚŝŽŶĂůůǇ͕ƚŚŝƐĚĞǀŝĐĞĐĂŶďĞŽƉĞƌĂƚĞĚŝŶĚĞƉĞŶĚĞŶƚůǇĂƐĂǁŚŽůĞďŽĚǇŵƵůƚŝͲƐůŝĐĞdƐĐĂŶŶĞƌ͘
+
+ŝͲŝĨŽƌWdŝƐŝŶƚĞŶĚĞĚƚŽŝŵƉƌŽǀĞŝŵĂŐĞƋƵĂůŝƚǇĂŶĚƌĞĚƵĐĞŝŵĂŐĞŶŽŝƐĞĨŽƌ&'ǁŚŽůĞďŽĚǇĚĂƚĂ
+ďǇĞŵƉůŽǇŝŶŐĚĞĞƉůĞĂƌŶŝŶŐĂƌƚŝĨŝĐŝĂůŶĞƵƌĂůŶĞƚǁŽƌŬŵĞƚŚŽĚƐǁŚŝĐŚĐĂŶĞǆƉůŽƌĞƚŚĞƐƚĂƚŝƐƚŝĐĂů
+ƉƌŽƉĞƌƚŝĞƐŽĨƚŚĞƐŝŐŶĂůĂŶĚŶŽŝƐĞŽĨWdĚĂƚĂ͘dŚĞŝĂůŐŽƌŝƚŚŵĐĂŶďĞĂƉƉůŝĞĚƚŽŝŵƉƌŽǀĞŝŵĂŐĞ
+ƋƵĂůŝƚǇĂŶĚĚĞŶŽŝƐŝŶŐŽĨWdŝŵĂŐĞƐ͘
+
+ĞǀŝĐĞůĞƐƐWdZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐƐǇƐƚĞŵ͕ĨŽƌƵƐĞǁŝƚŚĂƌƚĞƐŝŽŶWƌŝŵĞWdͬdƐǇƐƚĞŵ͕ŝƐŝŶƚĞŶĚĞĚ
+ƚŽĂƵƚŽŵĂƚŝĐĂůůǇŐĞŶĞƌĂƚĞĂŐĂƚŝŶŐƐŝŐŶĂůĨƌŽŵƚŚĞůŝƐƚͲŵŽĚĞWdĚĂƚĂ͘dŚĞŐĞŶĞƌĂƚĞĚƐŝŐŶĂůĐĂŶďĞ
+ƵƐĞĚƚŽƌĞĐŽŶƐƚƌƵĐƚŵŽƚŝŽŶĐŽƌƌĞĐƚĞĚWdŝŵĂŐĞƐĂĨĨĞĐƚĞĚďǇƌĞƐƉŝƌĂƚŽƌǇŵŽƚŝŽŶ͘/ŶĂĚĚŝƚŝŽŶ͕Ă
+ƐŝŶŐůĞŵŽƚŝŽŶĐŽƌƌĞĐƚĞĚǀŽůƵŵĞĐĂŶĂƵƚŽŵĂƚŝĐĂůůǇďĞŐĞŶĞƌĂƚĞĚ͘ZĞƐƵůƚŝŶŐŵŽƚŝŽŶĐŽƌƌĞĐƚĞĚWd
+ŝŵĂŐĞƐĐĂŶďĞƵƐĞĚƚŽĂŝĚĐůŝŶŝĐŝĂŶƐŝŶĚĞƚĞĐƚŝŽŶ͕ůŽĐĂůŝǌĂƚŝŽŶ͕ĞǀĂůƵĂƚŝŽŶ͕ĚŝĂŐŶŽƐŝƐ͕ƐƚĂŐŝŶŐ͕
+ƌĞƐƚĂŐŝŶŐ͕ĨŽůůŽǁͲƵƉŽĨĚŝƐĞĂƐĞƐĂŶĚĚŝƐŽƌĚĞƌƐ͕ƌĂĚŝŽƚŚĞƌĂƉǇƉůĂŶŶŝŶŐ͕ĂƐǁĞůůĂƐƚŚĞŝƌƚŚĞƌĂƉĞƵƚŝĐ
+ƉůĂŶŶŝŶŐ͕ĂŶĚƚŚĞƌĂƉĞƵƚŝĐŽƵƚĐŽŵĞĂƐƐĞƐƐŵĞŶƚ͘/ŵĂŐĞƐŽĨůĞƐŝŽŶƐŝŶƚŚĞƚŚŽƌĂǆ͕ĂďĚŽŵĞŶĂŶĚƉĞůǀŝƐ
+ĂƌĞŵŽƐƚůǇĂĨĨĞĐƚĞĚďǇƌĞƐƉŝƌĂƚŽƌǇŵŽƚŝŽŶ͘ĞǀŝĐĞůĞƐƐWdZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐƐǇƐƚĞŵŵĂǇďĞƵƐĞĚ
+ǁŝƚŚWdƌĂĚŝŽƉŚĂƌŵĂĐĞƵƚŝĐĂůƐ͕ŝŶƉĂƚŝĞŶƚƐŽĨĂůůĂŐĞƐ͕ǁŝƚŚĂǁŝĚĞƌĂŶŐĞŽĨƐŝǌĞƐ͕ďŽĚǇŚĂďŝƚƵƐ͕ĂŶĚ
+ĞǆƚĞŶƚͬƚǇƉĞŽĨĚŝƐĞĂƐĞ͘
+
+ϭϰ͘^h^dEd/>Yh/s>E͗
+ĂƌƚĞƐŝŽŶWƌŝŵĞ;WͲϭϬϬϬͬϯͿsϭϬ͘ϭϱ͕ŝƐƐƵďƐƚĂŶƚŝĂůůǇĞƋƵŝǀĂůĞŶƚƚŽƚŚĞƉƌŝŵĂƌǇƉƌĞĚŝĐĂƚĞĚĞǀŝĐĞ͕
+ĂƌƚĞƐŝŽŶWƌŝŵĞ;WͲϭϬϬϬͬϯͿsϭϬ͘ϴǁŚŝĐŚƌĞĐĞŝǀĞĚƉƌĞŵĂƌŬĞƚĐůĞĂƌĂŶĐĞƵŶĚĞƌ<ϮϬϯϯϭϰĂŶĚŝƐ
+ŵĂƌŬĞƚĞĚďǇĂŶŽŶDĞĚŝĐĂů^ǇƐƚĞŵƐh^͘ŽƚŚƐǇƐƚĞŵƐŚĂǀĞƚŚĞƐĂŵĞŝŶƚĞŶĚĞĚƵƐĞ͘dŚĞĂƌƚĞƐŝŽŶ
+WƌŝŵĞ;WͲϭϬϬϬͬϯͿsϭϬ͘ϭϱ͕ŝŶĐŽƌƉŽƌĂƚĞƐŵŽĚŝĨŝĐĂƚŝŽŶƐƚŽƚŚĞĐůĞĂƌĞĚĚĞǀŝĐĞŝŶĐůƵĚŝŶŐ
+ŝŵƉůĞŵĞŶƚĂƚŝŽŶŽĨĞǀŝĐĞůĞƐƐWdZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐƐǇƐƚĞŵ͘dŚĞƐĞĐŚĂŶŐĞƐĚŽŶŽƚĂĨĨĞĐƚƚŚĞƐĂĨĞƚǇ
+ŽƌĞĨĨŝĐĂĐǇŽĨƚŚĞĐůĞĂƌĞĚĚĞǀŝĐĞ͕ĂƐĚĞŵŽŶƐƚƌĂƚĞĚŝŶƉĞƌĨŽƌŵĂŶĐĞƚĞƐƚŝŶŐ͘dŚĞŵĞƚŚŽĚŽĨŽƉĞƌĂƚŝŽŶ
+ĂŶĚŵĂŶƵĨĂĐƚƵƌŝŶŐƉƌŽĐĞƐƐĨŽƌƚŚĞĂƌƚĞƐŝŽŶWƌŝŵĞƌĞŵĂŝŶƵŶĐŚĂŶŐĞĚĨƌŽŵƚŚĞĐůĞĂƌĞĚĚĞǀŝĐĞ͘^ĞĞ
+ďĞůŽǁĨŽƌĂďƌŝĞĨĐŽŵƉĂƌŝƐŽŶŽĨƚŚĞƚĞĐŚŶŽůŽŐŝĐĂůĐŚĂƌĂĐƚĞƌŝƐƚŝĐƐďĞƚǁĞĞŶƚŚĞƐƵďũĞĐƚĂŶĚƚŚĞ
+ƉƌĞĚŝĐĂƚĞĚĞǀŝĐĞ͗
+
+
+
+
+WĂŐĞϰŽĨϱ
+/ƚĞŵ
+ĂƌƚĞƐŝŽŶWƌŝŵĞ
+;WͲϭϬϬϬͬϯͿsϭϬ͘ϭϱ
+ǁŝƚŚĞǀŝĐĞůĞƐƐWd
+ZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐ
+ƐǇƐƚĞŵ
+ĂƌƚĞƐŝŽŶWƌŝŵĞ
+;WͲϭϬϬϬͬϯͿsϭϬ͘ϴ
+WdŝŐŝƚĂů'ĂƚŝŶŐ
+ϱϭϬ;ŬͿEƵŵďĞƌ dŚŝƐƐƵďŵŝƐƐŝŽŶ <ϮϬϯϯϭϰ <ϭϴϬϯϭϴ
+WƌĞĚŝĐĂƚĞĞǀŝĐĞdǇƉĞ Eͬ WƌŝŵĂƌǇ ZĞĨĞƌĞŶĐĞ
+Wd^ƉĞĐŝĨŝĐĂƚŝŽŶƐ 
+• ŽƵŶƚƌĂƚĞƉĞĂŬEZ хϭϲϬŬĐƉƐ хϭϲϬŬĐƉƐ Eͬ
+• ǀd;sĂƌŝĂďůĞĞĚdŝŵĞͿ ǀĂŝůĂďůĞ ǀĂŝůĂďůĞ Eͬ
+• Ă>D;ůĞĂƌĂĚĂƉƚŝǀĞ>ŽǁͲ
+ŶŽŝƐĞŵĞƚŚŽĚͿ
+ǀĂŝůĂďůĞ ǀĂŝůĂďůĞ Eͬ
+WdĞƚĞĐƚŽƌ 
+• ^ĞŶƐŽƌ ^ŝWD ^ŝWD Eͬ
+d^ĐĂŶWĞƌĨŽƌŵĂŶĐĞ 
+• ^ĐĂŶƐǇƐƚĞŵ ϯϲϬΣĐŽŶƚŝŶƵŽƵƐ
+ƌŽƚĂƚĞͬƌŽƚĂƚĞ
+ϯϲϬΣĐŽŶƚŝŶƵŽƵƐ
+ƌŽƚĂƚĞͬƌŽƚĂƚĞ
+Eͬ
+• ZĂƚĞĚŽƵƚƉƵƚ DĂǆ͘ϲϬŬt;DĂǆ͘ϳϮ
+Ŭt͕ŽƉƚŝŽŶĂů
+DĂǆ͘ϲϬŬt;DĂǆ͘ϳϮ
+Ŭt͕ŽƉƚŝŽŶĂůͿ
+Eͬ
+• yͲƌĂǇƚƵďĞǀŽůƚĂŐĞ ϴϬͬϭϬϬͬϭϮϬͬϭϯϱŬs ϴϬͬϭϬϬͬϭϮϬͬϭϯϱŬs Eͬ
+• yͲƌĂǇƚƵďĞĐƵƌƌĞŶƚ ϭϬͲϲϬϬŵ ϭϬͲϲϬϬŵ Eͬ
+• yͲƌĂǇƚƵďĞĐŽŽůŝŶŐƌĂƚĞ ϭ͕ϯϴϲŬ,hͬŵŝŶ;ŵĂǆ͘Ϳ ϭ͕ϯϴϲŬ,hͬŵŝŶ;ŵĂǆ͘Ϳ Eͬ
+• ĚǀĂŶĐĞĚ/ŶƚĞůůŝŐĞŶƚůĞĂƌͲ/Y
+ŶŐŝŶĞͲŝŶƚĞŐƌĂƚĞĚ΀ŝͲŝ΁
+ǀĂŝůĂďůĞ ǀĂŝůĂďůĞ Eͬ
+WdZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐ 
+• DĞƚŚŽĚ ĞǀŝĐĞůĞƐƐ ĞǀŝĐĞͲďĂƐĞĚ ĞǀŝĐĞůĞƐƐ
+• ,ĂƌĚǁĂƌĞ EŽĂĚĚŝƚŝŽŶĂů
+ŚĂƌĚǁĂƌĞƌĞƋƵŝƌĞĚ
+ĚĚŝƚŝŽŶĂůŚĂƌĚǁĂƌĞ
+ƌĞƋƵŝƌĞĚ
+EŽĂĚĚŝƚŝŽŶĂů
+ŚĂƌĚǁĂƌĞƌĞƋƵŝƌĞĚ
+• ĞǀŝĐĞ^ĞƚƵƉ EŽĚŝƌĞĐƚƵƐĞƌ
+ŝŶƚĞƌĂĐƚŝŽŶ
+ŝƌĞĐƚƵƐĞƌŝŶƚĞƌĂĐƚŝŽŶ
+ƌĞƋƵŝƌĞĚƚŽƐĞƚƵƉ
+ĞǆƚĞƌŶĂůĚĞǀŝĐĞ
+EŽĚŝƌĞĐƚƵƐĞƌ
+ŝŶƚĞƌĂĐƚŝŽŶ
+• ŽŵƉĂƚŝďůĞŵŽƚŝŽŶ
+ĐŽŵƉĞŶƐĂƚŝŽŶƚĞĐŚŶŝƋƵĞƐ
+ĂďůĞƚŽƵƚŝůŝǌĞƌĞƐƉŝƌĂƚŽƌǇ
+ƚƌŝŐŐĞƌƐ
+'ĂƚĞĚǁŝƚŚĚĞǀŝĐĞ 'ĂƚĞĚǁŝƚŚĚĞǀŝĐĞ 'ĂƚĞĚ͕Y͘^ƚĂƚŝĐ͕ĂŶĚ
+Y͘&ƌĞĞǌĞ
+• ZĞĨĞƌĞŶĐĞƉƌŽƚŽĐŽůƐĨŽƌ
+ƌĞƐƉŝƌĂƚŽƌǇŐĂƚŝŶŐ
+ZĞĨĞƌĞŶĐĞƉƌŽƚŽĐŽůƐ
+ƉƌŽǀŝĚĞĚŽŶƚŚĞ
+ƐǇƐƚĞŵ
+ZĞĨĞƌĞŶĐĞƉƌŽƚŽĐŽůƐ
+ƉƌŽǀŝĚĞĚŽŶƚŚĞ
+ƐǇƐƚĞŵ
+ZĞĨĞƌĞŶĐĞƉƌŽƚŽĐŽůƐ
+ƉƌŽǀŝĚĞĚŽŶƚŚĞ
+ƐǇƐƚĞŵ
+• dƌŝŐŐĞƌŝŶŐŽƉĞƌĂƚŝŶŐƉƌŝŶĐŝƉůĞ dƌŝŐŐĞƌƐŐĞŶĞƌĂƚĞĚ
+ĨƌŽŵƚŚĞǁĂǀĞĨŽƌŵ
+ŽďƚĂŝŶĞĚďǇĂƉƉůǇŝŶŐ
+ƚŚĞƉƌŝŶĐŝƉĂů
+ĐŽŵƉŽŶĞŶƚĂŶĂůǇƐŝƐ
+ŽŶƚŚĞĐŚĂƌĂĐƚĞƌŝƐƚŝĐ
+ĨĞĂƚƵƌĞŵĂƉĞǆƚƌĂĐƚĞĚ
+ĨƌŽŵƚŚĞWdŝŵĂŐĞ
+ĚĂƚĂ
+ĂƐĞĚƵƉŽŶĞǆƚĞƌŶĂů
+ƉĂƚŝĞŶƚŵŽǀĞŵĞŶƚĂƐ
+ĚĞƚĞƌŵŝŶĞĚďǇ
+ĞǆƚĞƌŶĂůŚĂƌĚǁĂƌĞ
+ĚĞǀŝĐĞ
+dƌŝŐŐĞƌƐŐĞŶĞƌĂƚĞĚ
+ƵƚŝůŝǌŝŶŐƐŽĨƚǁĂƌĞ
+ĂůŐŽƌŝƚŚŵ;WͿĨŽƌ
+ĞǀĂůƵĂƚŝŽŶŵŽƚŝŽŶŽĨ
+ŝŶƚĞƌŶĂůĂŶĂƚŽŵǇ
+ǀŝƐƵĂůŝǌĞĚŝŶƚŚĞWd
+ŝŵĂŐĞĚĂƚĂ͘
+
+
+WĂŐĞϱŽĨϱ
+ϭϱ͘^&dz͗
+dŚĞĚĞǀŝĐĞŝƐĚĞƐŝŐŶĞĚĂŶĚŵĂŶƵĨĂĐƚƵƌĞĚƵŶĚĞƌƚŚĞYƵĂůŝƚǇ^ǇƐƚĞŵZĞŐƵůĂƚŝŽŶƐĂƐŽƵƚůŝŶĞĚŝŶϮϭ&Z
+ΑϴϮϬĂŶĚ/^Kϭϯϰϴϱ^ƚĂŶĚĂƌĚƐ͘dŚŝƐĚĞǀŝĐĞŝƐŝŶĐŽŶĨŽƌŵĂŶĐĞǁŝƚŚƚŚĞĂƉƉůŝĐĂďůĞƉĂƌƚƐŽĨƚŚĞ
+ĨŽůůŽǁŝŶŐƐƚĂŶĚĂƌĚƐ/ϲϬϲϬϭͲϭ͕/ϲϬϲϬϭͲϭͲϮ͕/ϲϬϲϬϭͲϭͲϯ͕/ϲϬϲϬϭͲϭͲϲ͕/ϲϬϲϬϭͲϭͲϵ͕/ϲϬϲϬϭͲ
+ϮͲϮϴ͕/ϲϬϲϬϭͲϮͲϰϰ͕/ϲϬϴϮϱͲϭ͕/ϲϮϯϬϰ͕/ϲϮϯϲϲ͕EDyZͲϮϱ͕EDyZͲϮϲ͕EDyZͲϮϵĂŶĚ
+EDEhͲϮ͘ĚĚŝƚŝŽŶĂůůǇ͕ƚŚŝƐĚĞǀŝĐĞĐŽŵƉůŝĞƐǁŝƚŚĂůůĂƉƉůŝĐĂďůĞƌĞƋƵŝƌĞŵĞŶƚƐŽĨƚŚĞƌĂĚŝĂƚŝŽŶ
+ƐĂĨĞƚǇƉĞƌĨŽƌŵĂŶĐĞƐƚĂŶĚĂƌĚƐ͕ĂƐŽƵƚůŝŶĞĚŝŶϮϭ&ZΑϭϬϭϬĂŶĚΑϭϬϮϬ͘
+
+ϭϲ͘d^d/E'
+ZŝƐŬĂŶĂůǇƐŝƐĂŶĚǀĞƌŝĨŝĐĂƚŝŽŶͬǀĂůŝĚĂƚŝŽŶƚĞƐƚŝŶŐĐŽŶĚƵĐƚĞĚƚŚƌŽƵŐŚďĞŶĐŚƚĞƐƚŝŶŐĂƌĞŝŶĐůƵĚĞĚŝŶƚŚŝƐ
+ƐƵďŵŝƐƐŝŽŶǁŚŝĐŚĚĞŵŽŶƐƚƌĂƚĞƐƚŚĂƚƚŚĞĞƐƚĂďůŝƐŚĞĚƐƉĞĐŝĨŝĐĂƚŝŽŶƐĨŽƌƚŚĞĚĞǀŝĐĞŚĂǀĞďĞĞŶŵĞƚ͘
+
+WĞƌĨŽƌŵĂŶĐĞdĞƐƚŝŶŐʹĞŶĐŚĨŽƌĞǀŝĐĞůĞƐƐWdƌĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐ
+ƐĞƌŝĞƐŽĨďĞŶĐŚƚĞƐƚƐǁĞƌĞĐŽŶĚƵĐƚĞĚƚŽƐƵƉƉŽƌƚŵĂƌŬĞƚŝŶŐĐůĂŝŵƐĂƐƐŽĐŝĂƚĞĚǁŝƚŚƚŚĞŶĞǁ
+ĞǀŝĐĞůĞƐƐWdZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐƐǇƐƚĞŵ͘dŚŝƐƐǇƐƚĞŵŚĂƐďĞĞŶĚĞŵŽŶƐƚƌĂƚĞĚƚŽďĞƐƵďƐƚĂŶƚŝĂůůǇ
+ĞƋƵŝǀĂůĞŶƚƚŽƚŚĞĐƵƌƌĞŶƚŵĞƚŚŽĚŽĨƌĞƐƉŝƌĂƚŽƌǇŐĂƚŝŶŐ͕ƵƐŝŶŐĂŶĞǆƚĞƌŶĂůĚĞǀŝĐĞ͕ĂŶĚ͕ǁŝƚŚƌĞƐƉĞĐƚƚŽ
+ƋƵĂŶƚŝƚĂƚŝǀĞƉĂƌĂŵĞƚĞƌƐƐƵĐŚĂƐĂĐĐƵƌĂĐǇŽĨ^hs;ŵĂǆĂŶĚŵĞĂŶͿĂŶĚƚƵŵŽƌǀŽůƵŵĞ͕ŝƐŝŵƉƌŽǀĞĚ
+ŽǀĞƌƚŚĞĐƵƌƌĞŶƚĚĞǀŝĐĞͲďĂƐĞĚŐĂƚŝŶŐŵĞƚŚŽĚ͘
+
+WĞƌĨŽƌŵĂŶĐĞdĞƐƚŝŶŐʹůŝŶŝĐĂů/ŵĂŐĞƐhƐŝŶŐĞǀŝĐĞůĞƐƐWdZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐƐǇƐƚĞŵ
+dŚƌĞĞƉŚǇƐŝĐŝĂŶƐŚĂǀŝŶŐĂƚůĞĂƐƚϮϬǇĞĂƌƐŽĨĞǆƉĞƌŝĞŶĐĞŝŶŶƵĐůĞĂƌŵĞĚŝĐŝŶĞƌĞǀŝĞǁĞĚƚŚĞƌĞƐƉŝƌĂƚŽƌǇ
+ŐĂƚĞĚŝŵĂŐĞƐŽĨϭϬƉĂƚŝĞŶƚƐƵƐŝŶŐĞǀŝĐĞůĞƐƐWdZĞƐƉŝƌĂƚŽƌǇͲŐĂƚŝŶŐƐǇƐƚĞŵ͕ŶŽŶͲŐĂƚĞĚŝŵĂŐĞƐĂŶĚ
+ƚŚŽƐĞƵƐŝŶŐĚĞǀŝĐĞͲďĂƐĞŐĂƚŝŶŐ͘ůůƚŚƌĞĞƉŚǇƐŝĐŝĂŶƐĚĞƚĞƌŵŝŶĞĚƚŚĂƚĂůůŝŵĂŐĞƐǁĞƌĞŽĨĚŝĂŐŶŽƐƚŝĐ
+ƋƵĂůŝƚǇĂŶĚŝŵĂŐĞƐǁŝƚŚĚĞǀŝĐĞůĞƐƐŚĂĚďĞƚƚĞƌŽƌƐĂŵĞƉĞƌĨŽƌŵĂŶĐĞĂƐŶŽŶͲŐĂƚĞĚŝŵĂŐĞƐŽƌĚĞǀŝĐĞͲ
+ďĂƐĞĚŐĂƚĞĚŝŵĂŐĞƐ͘
+
+^ŽĨƚǁĂƌĞŽĐƵŵĞŶƚĂƚŝŽŶĨŽƌĂDŽĚĞƌĂƚĞ>ĞǀĞůŽĨŽŶĐĞƌŶ͕ƉĞƌƚŚĞ&ŐƵŝĚĂŶĐĞĚŽĐƵŵĞŶƚ͕
+͞'ƵŝĚĂŶĐĞĨŽƌƚŚĞŽŶƚĞŶƚŽĨWƌĞŵĂƌŬĞƚ^ƵďŵŝƐƐŝŽŶƐĨŽƌ^ŽĨƚǁĂƌĞŽŶƚĂŝŶĞĚŝŶDĞĚŝĐĂůĞǀŝĐĞƐ
+ŽĐƵŵĞŶƚ͟ŝƐƐƵĞĚŽŶDĂǇϭϭ͕ϮϬϬϱ͕ŝƐĂůƐŽŝŶĐůƵĚĞĚĂƐƉĂƌƚŽĨƚŚŝƐƐƵďŵŝƐƐŝŽŶ͘
+ǇďĞƌƐĞĐƵƌŝƚǇĚŽĐƵŵĞŶƚĂƚŝŽŶ͕ƉĞƌƚŚĞ&ĐǇďĞƌƐĞĐƵƌŝƚǇƉƌĞŵĂƌŬĞƚŐƵŝĚĂŶĐĞĚŽĐƵŵĞŶƚ͞ŽŶƚĞŶƚŽĨ
+WƌĞŵĂƌŬĞƚ^ƵďŵŝƐƐŝŽŶƐĨŽƌDĂŶĂŐĞŵĞŶƚŽĨǇďĞƌƐĞĐƵƌŝƚǇŝŶDĞĚŝĐĂůĞǀŝĐĞƐ͟ŝƐƐƵĞĚŽŶKĐƚŽďĞƌϮ͕
+ϮϬϭϰ͕ŝƐĂůƐŽŝŶĐůƵĚĞĚĂƐƉĂƌƚŽĨƚŚŝƐƐƵďŵŝƐƐŝŽŶ͘
+
+ĚĚŝƚŝŽŶĂůůǇ͕ƚĞƐƚŝŶŐŽĨƚŚĞƐƵďũĞĐƚĚĞǀŝĐĞǁĂƐĐŽŶĚƵĐƚĞĚŝŶĂĐĐŽƌĚĂŶĐĞǁŝƚŚƚŚĞĂƉƉůŝĐĂďůĞƐƚĂŶĚĂƌĚƐ
+ƉƵďůŝƐŚĞĚďǇƚŚĞ/ŶƚĞƌŶĂƚŝŽŶĂůůĞĐƚƌŽƚĞĐŚŶŝĐĂůŽŵŵŝƐƐŝŽŶ;/ͿĨŽƌDĞĚŝĐĂůĞǀŝĐĞƐĂŶĚd^ǇƐƚĞŵƐ͘
+
+dŚŝƐϱϭϬ;ŬͿƐƵďŵŝƐƐŝŽŶǁĂƐƉƌĞƉĂƌĞĚďĂƐĞĚƵƉŽŶƚŚĞ&'ƵŝĚĂŶĐĞĨŽƌ^ƵďŵŝƐƐŝŽŶŽĨWƌĞŵĂƌŬĞƚ
+EŽƚŝĨŝĐĂƚŝŽŶƐĨŽƌŵŝƐƐŝŽŶŽŵƉƵƚĞĚdŽŵŽŐƌĂƉŚǇĞǀŝĐĞƐĂŶĚĐĐĞƐƐŽƌŝĞƐ;^WdĂŶĚWdͿĂŶĚ
+EƵĐůĞĂƌdŽŵŽŐƌĂƉŚǇ^ǇƐƚĞŵƐ͘
+
+ϭϳ͘KE>h^/KE
+ĂƌƚĞƐŝŽŶWƌŝŵĞ;WͲϭϬϬϬͬϯͿsϭϬ͘ϭϱ͕ƉĞƌĨŽƌŵƐŝŶĂŵĂŶŶĞƌƚŚĂƚŝƐƐŝŵŝůĂƌƚŽĂŶĚŝƐŝŶƚĞŶĚĞĚĨŽƌ
+ƚŚĞƐĂŵĞƵƐĞĂƐƚŚĞƉƌĞĚŝĐĂƚĞĚĞǀŝĐĞ͕ĂƐŝŶĚŝĐĂƚĞĚŝŶƉƌŽĚƵĐƚůĂďĞůŝŶŐ͘ĂƐĞĚƵƉŽŶƚŚŝƐŝŶĨŽƌŵĂƚŝŽŶ͕
+ĐŽŶĨŽƌŵĂŶĐĞƚŽƐƚĂŶĚĂƌĚƐ͕ƐƵĐĐĞƐƐĨƵůĐŽŵƉůĞƚŝŽŶŽĨƐŽĨƚǁĂƌĞǀĂůŝĚĂƚŝŽŶ͕ĂƉƉůŝĐĂƚŝŽŶŽĨƌŝƐŬ
+ŵĂŶĂŐĞŵĞŶƚĂŶĚĚĞƐŝŐŶĐŽŶƚƌŽůƐĂŶĚƚŚĞƉĞƌĨŽƌŵĂŶĐĞĚĂƚĂƉƌĞƐĞŶƚĞĚŝŶƚŚŝƐƐƵďŵŝƐƐŝŽŶŝƚŝƐ
+ĐŽŶĐůƵĚĞĚƚŚĂƚƚŚĞƐƵďũĞĐƚĚĞǀŝĐĞŝƐƐƵďƐƚĂŶƚŝĂůůǇĞƋƵŝǀĂůĞŶƚŝŶƐĂĨĞƚǇĂŶĚĞĨĨĞĐƚŝǀĞŶĞƐƐƚŽƚŚĞ
+ƉƌĞĚŝĐĂƚĞĚĞǀŝĐĞ͘

@@ -1,0 +1,370 @@
+K183593 
+510(k) Summary 
+April 18, 2019 
+Page 1 of 4 
+Official Contact: Dorian Averbuch 
+ Body Vision Medical Ltd. 
+34 Sokolov St. 
+Ramat Hasharon Israel 
+Tel: 646- 863-7848 (US) 
+ 
+Submission Correspondent: Paul Dryden 
+ ProMedic, LLC 
+ 131 Bay Point Dr. NE 
+ St. Petersburg, FL 33704 
+ 
+Proprietary or Trade Name: LungVision System 
+ 
+Common/Usual Name: System, image processing, radiological 
+ 
+Classification Name: Picture archiving and communications system 
+ LLZ, Class II, CFR 892.2050 
+ 
+Predicate Device: BodyVision – LungVision – K163622 
+ 
+Reference Device: Covidien - superDimension™ Navigation System V7.2 
+K173244 
+ 
+Device Modification 
+1. Virtual Bronchoscopy 
+a. A standard technology in the field of pulmonology. This is a visualization technique showing 
+the same information already available in the CT scan. 
+2. Software upgrades 
+a. C-Arm based Tomography – visual aid. Collecting a number of successive images produced 
+by a standard C-Arm which are digitally “stacked” together to form an additional alternative 
+visualization of imaging information sourcing from standard C-Arm. 
+b. Multi view Setup - an algorithm improvement. Same airway based registration algorithm, 
+extended to multiple C-Arm angles. previous was limited to one angle (AP, LAO, RAO or 
+other C-Arm position) 
+3. Real time compensation 
+a. Predicate displays a static target overlay on the fluoroscopic image, whereas the proposed 
+modification performs small adjustments related to the tool movement on the fluoroscopic 
+screen to the target overlay. 
+4. 3D Guidance 
+a. Predicate calculates the tool position with respect to pre-operative CT. The proposed 
+modification provides 3D visualization for those calculations in addition to the existing 
+screen. 
+5. Use of a Tablet in addition to PC 
+a. The Tablet image displayed is not for diagnostic purposes. 
+ 
+None of these modifications changes the indications for use, environment of use or patient population. 
+ 
+Description: 
+The LungVision System (K163622) is designed to enable users to segment previously acquired 3D CT 
+datasets and overlay and register these 3D segmented data sets with live X-ray images of the same anatomy in 
+order to support catheter/device navigation during pulmonary procedures. 
+K183593 
+510(k) Summary 
+April 18, 2019 
+Page 2 of 4 
+ 
+The LungVision System is designed to assist the physician in guiding endobronchial tools towards the target 
+area of interest inside the patient lungs. Prior to the endoscopic procedure the system allows planning the 
+target location and the path to the target area on the CT scan. During the endoscopic procedure the system 
+overlays planned data over fluoroscopic images to support endobronchial tool navigation towards the area of 
+interest. The system does not include the Fluoroscope, Bronchoscope or the external monitor. 
+LungVision system includes a main unit and a tablet vs. the previous PC based hardware platform. Image 
+processing algorithms are executed on the main unit and the tablet is used as a primary method of interacting 
+with the system. The Tablet is for planning but is not for diagnostic purposes. Both can perform the following 
+functions: 
+• segment previously acquired DICOM 3D CT image data, 
+• register DICOM 3D CT image data with live fluoroscopic X-ray image 
+• overlay the segmented 3D CT dataset over a live fluoroscopic X-ray image of the same anatomy, 
+obtained on a Fluoroscopic system. 
+ 
+System Components Overview 
+The following is a list of the LungVision System’s main components: 
+LungVision Main Unit 
+LungVision Tablet 
+LungVision Router 
+LungVision Board (passive device) 
+LungVision Software 
+ 
+Tablet is off-the-shelf information technology equipment powered from the medical grade power supply. The 
+system has been evaluated to AAIM ANSI ES 60601-1 2005+ A1:2012 and IEC 60601-1-2: 2014. 
+ 
+Indications for Use: 
+The LungVision System is intended to enable users to segment previously acquired 3D CT datasets and 
+overlay and register these 3D segmented data sets with fluoroscopic live X-ray images of the same anatomy in 
+order to support catheter/device navigation during pulmonary procedures. 
+ 
+Contraindications: 
+None 
+ 
+Device Comparison 
+ 
+Table 1 compares the subject device to the predicate 
+ 
+Feature Proposed Device 
+LungVision 
+Primary Predicate 
+K163622 
+Body Vision-LungVision 
+Indications for Use The LungVision System is intended to 
+enable users to segment previously 
+acquired 3D CT datasets and overlay and 
+register these 3D segmented data sets 
+with fluoroscopic live X-ray images of 
+the same anatomy in order to support 
+catheter/device navigation during 
+pulmonary procedures. 
+The LungVision System is intended to 
+enable users to segment previously 
+acquired 3D CT datasets and overlay and 
+register these 3D segmented data sets 
+with fluoroscopic live X-ray images of 
+the same anatomy in order to support 
+catheter/device navigation during 
+pulmonary procedures. 
+Classification Picture archiving and communications 
+system 
+21CFR 892.2050 
+Picture archiving and communications 
+system 
+21CFR 892.2050 
+K183593 
+510(k) Summary 
+April 18, 2019 
+Page 3 of 4 
+Feature Proposed Device 
+LungVision 
+Primary Predicate 
+K163622 
+Body Vision-LungVision 
+Product Code: LLZ Product Code: LLZ 
+Target anatomy Lungs Lungs 
+Anatomy access Bronchial airways Bronchial airways 
+Windows OS Windows 10 Windows 10 
+Medical imaging 
+software 
+Yes Yes 
+General Image 2D/3D 
+review 
+Yes Yes 
+3D rendering view Yes Yes 
+Multi-modality 
+Support 
+Yes Yes 
+Image registration Yes Yes 
+Multi-planar 
+reformatting (MPR) 
+Yes Yes 
+DICOM import Yes Yes 
+Fluoroscopic video Yes Yes 
+Standard Image 
+viewing tools 
+Yes Yes 
+Segmentation tool Yes Yes 
+Video capture Yes Yes 
+Live Image overlays Yes Yes 
+Import prior plans Yes Yes 
+Point 
+marking/ tagging 
+Yes Yes 
+Navigation type Visual Visual 
+Modifications 
+Virtual bronchoscopy Yes No 
+Reference Covidien - 
+superDimension™ Navigation 
+System V7.2 - K173244 
+C-Arm based 
+Tomography 
+Yes No 
+Multi-view set-up Yes No 
+Real-time 
+compensation 
+Yes – software upgrade No 
+3D Guidance Yes – software upgrade No 
+ 
+ 
+Substantial Equivalence Discussion 
+ 
+We will discuss the table above. 
+ 
+Indications for Use / Patient Population / Environment of Use: As in comparison of Indications For Use 
+above, we can conclude that the indications for use for the LungVision and the predicate are substantially 
+equivalent. 
+Discussion: The differences in proposed indications for use are minor. The minor differences do not raise 
+new risk or safety concerns, and the subject device can be found substantially equivalent. 
+ 
+Prescriptive: Both the LungVision and predicate are prescription devices. 
+K183593 
+510(k) Summary 
+April 18, 2019 
+Page 4 of 4 
+Discussion: There are no differences. 
+ 
+Design and Technology: The LungVision utilizes the same technological characteristics as the predicate and 
+reference devices. Both include: 
+• software applications that provide 2D and 3D medical image acquisition including real-time video 
+image acquisition and visualization of the anatomy 
+• allow co-registration of real-time images to previously created 3D image sets based on previously 
+collected DICOM CT images 
+• include image enhancements such as contrast and brightness, zoom and pan capabilities 
+• addition of a Tablet to the PC but not to be used for diagnostic purposes 
+ 
+For the Virtual Bronchoscopy feature the reference device - Covidien - superDimension™ Navigation System 
+V7.2 - K173244 has the same feature and intended use. 
+ 
+Discussion: The software modifications including virtual bronchoscopy, C-arm based Tomography, 3D 
+Guidance, and Real-time compensation are similar to the reference device. 
+ 
+Performance and Specifications: 
+The performance and specifications demonstrate that the LungVision and predicate devices perform the same 
+functions using the same technologies thus can be found substantially equivalent. 
+Discussion: There are no differences, thus the subject device can be found substantially equivalent. 
+ 
+Compliance with Standards: 
+LungVision includes hardware and complies with ANSI/AAMI/ES 60601-1:2005(2012) and IEC 60601-1-
+2:2014. 
+Discussion: The proposed device complies with the latest standards and thus can be found substantially 
+equivalent. 
+ 
+Performance Testing: 
+ 
+Nonclinical / Bench: We have performed bench tests and found that the LungVision met all requirements 
+specifications and was found to be equivalent in comparison to the predicate. Testing includes verification 
+testing of the requirements, testing of hazards mitigations) and performance testing of the system. 
+ 
+Testing has also been performed with pig lungs to test accuracy in deformable tissue. 
+ 
+Biocompatibility: There are no patient contacting parts of the LungVision System 
+ 
+Animal: No animal testing was performed 
+ 
+Clinical: No clinical testing was performed 
+ 
+Substantial Equivalence Conclusion 
+Based upon the foregoing performance testing and comparison to the legally marketed predicate devices for 
+indications for use, technology, and performance we believe we have demonstrated that the LungVision 
+System is substantially equivalent in safety and effectiveness to the predicate device.
+Premarket Notification 510(k) BodyVision LungVision 
+Section 4 – Indications for Use Statement 
+DEPARTMENT OF HEALTH AND HUMAN SERVICES 
+Food and Drug Administration 
+Indications for Use 
+510(k) Number (if known) 
+Form Approve
+d: OMB No. 0910-0120 
+Expiration Date: 06/30/2020 
+See PRA Statement on last page. 
+Device Name 
+LungVision 
+Indications for Use (Describe) 
+The LungVision System is intended to enable users to segment previously acquired 3D CT datasets and 
+overlay and register these 3D segmented data sets with fluoroscopic live X-ray images of the same anatomy 
+in order to support catheter/device navigation during pulmonary procedures. 
+Type of Use (Select one or both, as applicable) 
+XX Prescri
+ption Use (Part 21 CFR 801 Subpart D) Over-The-Counter Use (21 CFR 801 Subpart C) 
+CONTINUE ON
+ A SEPARATE PAGE IF NEEDED. 
+This section appli es only to requirements of the Paperwork Reduction Act of 1995. 
+*DO NOT SEND YOUR COMPLETED FORM TO THE PRA STAFF EMAIL ADDRESS
+BELOW.* 
+The burden time for this collection of information is estimated to average 79 hours per response, including the 
+time to review instructions, search existing data sources, gather and maintain the data needed and complete and 
+review the collection of information. Send comments regarding this burden estimate or any other aspect of this 
+information collection, including suggestions for reducing this burden, to: 
+Department of Health and Human Services Food and 
+Drug Administration 
+Office of Chief Informat ion Officer Paperwork 
+Reduction Act (PRA) Staff PRAStaff@fda.hhs.gov 
+“An agency may not conduct or sponsor, and a person is not required to respond to, a collection of 
+information unless it displays a currently valid OMB number.” 
+FORM FDA 3881 (7/17) Page 1 of 1 PSC Publishing Services (301) 443-6740 EF 
+Page 4.2
+PDF Page 35 of 698
+K183593
+System
+U.S. Food & Drug Administration 
+10903 New Hampshire Avenue Doc ID# 04017.03.08 
+Silver Spring, MD 20993 
+www.fda.gov 
+ 
+ 
+ 
+ 
+ 
+ 
+April 18, 2019 
+ 
+Body Vision Medical Ltd. 
+℅ Mr. Paul Dryden 
+Consultant 
+ProMedic, LLC 
+131 Bay Point Dr., NE 
+ST. PETERSBURG FL 33704 
+ 
+Re: K183593 
+Trade/Device Name: LungVision System 
+Regulation Number: 21 CFR 892.2050 
+Regulation Name: Picture archiving and communications system 
+Regulatory Class: Class II 
+Product Code: LLZ 
+Dated: April 1, 2019 
+Received: April 2, 2019 
+ 
+Dear Mr. Dryden: 
+ 
+We have reviewed your Section 510(k) premarket notification of intent to market the device referenced 
+above and have determined the device is substantially equivalent (for the indications for use stated in the 
+enclosure) to legally marketed predicate devices marketed in interstate commerce prior to May 28, 1976, the 
+enactment date of the Medical Device Amendments, or to devices that have been reclassified in accordance 
+with the provisions of the Federal Food, Drug, and Cosmetic Act (Act) that do not require approval of a 
+premarket approval application (PMA). You may, therefore, market the device, subject to the general 
+controls provisions of the Act. Although this letter refers to your product as a device, please be aware that 
+some cleared products may instead be combination products. The 510(k) Premarket Notification Database 
+located at https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm identifies combination 
+product submissions. The general controls provisions of the Act include requirements for annual registration, 
+listing of devices, good manufacturing practice, labeling, and prohibitions against misbranding and 
+adulteration. Please note: CDRH does not evaluate information related to contract liability warranties. We 
+remind you, however, that device labeling must be truthful and not misleading. 
+ 
+If your device is classified (see above) into either class II (Special Controls) or class III (PMA), it may be 
+subject to additional controls. Existing major regulations affecting your device can be found in the Code of 
+Federal Regulations, Title 21, Parts 800 to 898. In addition, FDA may publish further announcements 
+concerning your device in the Federal Register. 
+ 
+Please be advised that FDA's issuance of a substantial equivalence determination does not mean that FDA 
+has made a determination that your device complies with other requirements of the Act or any Federal 
+statutes and regulations administered by other Federal agencies. You must comply with all the Act's 
+
+K183593 – Mr. Paul Dryden Page 
+ 
+2
+requirements, including, but not limited to: registration and listing (21 CFR Part 807); labeling (21 CFR Part 
+801); medical device reporting (reporting of medical device-related adverse events) (21 CFR 803) for 
+devices or postmarketing safety reporting (21 CFR 4, Subpart B) for combination products (see 
+https://www.fda.gov/CombinationProducts/GuidanceRegulatoryInformation/ucm597488.htm); good 
+manufacturing practice requirements as set forth in the quality systems (QS) regulation (21 CFR Part 820) 
+for devices or current good manufacturing practices (21 CFR 4, Subpart A) for combination products; and, if 
+applicable, the electronic product radiation control provisions (Sections 531-542 of the Act); 21 CFR 1000-
+1050. 
+ 
+Also, please note the regulation entitled, "Misbranding by reference to premarket notification" (21 CFR Part 
+807.97). For questions regarding the reporting of adverse events under the MDR regulation (21 CFR Part 
+803), please go to http://www.fda.gov/MedicalDevices/Safety/ReportaProblem/default.htm. 
+ 
+For comprehensive regulatory information about medical devices and radiation-emitting products, including 
+information about labeling regulations, please see Device Advice 
+(https://www.fda.gov/MedicalDevices/DeviceRegulationandGuidance/) and CDRH Learn 
+(http://www.fda.gov/Training/CDRHLearn). Additionally, you may contact the Division of Industry and 
+Consumer Education (DICE) to ask a question about a specific regulatory topic. See the DICE website 
+(http://www.fda.gov/DICE) for more information or contact DICE by email (DICE@fda.hhs.gov) or phone 
+(1-800-638-2041 or 301-796-7100). 
+ 
+Sincerely, 
+ 
+ 
+ 
+ 
+ 
+Thalia T. Mills, Ph.D. 
+Director 
+Division of Radiological Health 
+Office of In Vitro Diagnostics 
+ and Radiological Health 
+Center for Devices and Radiological Health 
+ 
+Enclosure

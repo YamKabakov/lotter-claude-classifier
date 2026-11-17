@@ -1,0 +1,368 @@
+U.S. Food & Drug Administration 
+10903 New Hampshire Avenue D o c I D # 0 4 0 1 7 . 0 4 . 2 6 
+Silver Spring, MD 20993 
+www.fda.gov 
+ 
+ 
+ 
+ 
+ 
+ 
+Nico.Lab B.V. July 8, 2021 
+℅ Ruojuan Zhang 
+RA Consultant 
+MD Squared B.V. 
+High Tech Campus 29 
+Eindhoven, Noord Brabant 5656 AE 
+THE NETHERLANDS 
+ 
+Re: K211788 
+Trade/Device Name: HALO 
+Regulation Number: 21 CFR 892.2080 
+Regulation Name: Radiological computer aided triage and notification software 
+Regulatory Class: Class II 
+Product Code: QAS 
+Dated: June 5, 2021 
+Received: June 9, 2021 
+ 
+Dear Ruojuan Zhang: 
+ 
+We have reviewed your Section 510(k) premarket notification of intent to market the device referenced 
+above and have determined the device is substantially equivalent (for the indications for use stated in the 
+enclosure) to legally marketed predicate devices marketed in interstate commerce prior to May 28, 1976, the 
+enactment date of the Medical Device Amendments, or to devices that have been reclassified in accordance 
+with the provisions of the Federal Food, Drug, and Cosmetic Act (Act) that do not require approval of a 
+premarket approval application (PMA). You may, therefore, market the device, subject to the general 
+controls provisions of the Act. Although this letter refers to your product as a device, please be aware that 
+some cleared products may instead be combination products. The 510(k) Premarket Notification Database 
+located at https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm identifies combination 
+product submissions. The general controls provisions of the Act include requirements for annual registration, 
+listing of devices, good manufacturing practice, labeling, and prohibitions against misbranding and 
+adulteration. Please note: CDRH does not evaluate information related to contract liability warranties. We 
+remind you, however, that device labeling must be truthful and not misleading. 
+ 
+If your device is classified (see above) into either class II (Special Controls) or class III (PMA), it may be 
+subject to additional controls. Existing major regulations affecting your device can be found in the Code of 
+Federal Regulations, Title 21, Parts 800 to 898. In addition, FDA may publish further announcements 
+concerning your device in the Federal Register. 
+ 
+Please be advised that FDA's issuance of a substantial equivalence determination does not mean that FDA 
+has made a determination that your device complies with other requirements of the Act or any Federal 
+statutes and regulations administered by other Federal agencies. You must comply with all the Act's 
+requirements, including, but not limited to: registration and listing (21 CFR Part 807); labeling (21 CFR Part 
+
+K211788 - Ruojuan Zhang Page 
+ 
+2 
+801); medical device reporting (reporting of medical device-related adverse events) (21 CFR 803) for 
+devices or postmarketing safety reporting (21 CFR 4, Subpart B) for combination products (see 
+https://www.fda.gov/combination-products/guidance-regulatory-information/postmarketing-safety-reporting-
+combination-products); good manufacturing practice requirements as set forth in the quality systems (QS) 
+regulation (21 CFR Part 820) for devices or current good manufacturing practices (21 CFR 4, Subpart A) for 
+combination products; and, if applicable, the electronic product radiation control provisions (Sections 531-
+542 of the Act); 21 CFR 1000-1050. 
+ 
+Also, please note the regulation entitled, "Misbranding by reference to premarket notification" (21 CFR Part 
+807.97). For questions regarding the reporting of adverse events under the MDR regulation (21 CFR Part 
+803), please go to https://www.fda.gov/medical-devices/medical-device-safety/medical-device-reporting-
+mdr-how-report-medical-device-problems. 
+ 
+For comprehensive regulatory information about medical devices and radiation-emitting products, including 
+information about labeling regulations, please see Device Advice (https://www.fda.gov/medical-
+devices/device-advice-comprehensive-regulatory-assistance) and CDRH Learn 
+(https://www.fda.gov/training-and-continuing-education/cdrh-learn). Additionally, you may contact the 
+Division of Industry and Consumer Education (DICE) to ask a question about a specific regulatory topic. See 
+the DICE website (https://www.fda.gov/medical-devices/device-advice-comprehensive-regulatory-
+assistance/contact-us-division-industry-and-consumer-education-dice) for more information or contact DICE 
+by email (DICE@fda.hhs.gov) or phone (1-800-638-2041 or 301-796-7100). 
+ 
+Sincerely, 
+ 
+ 
+ 
+ For 
+Thalia T. Mills, Ph.D. 
+Director 
+Division of Radiological Health 
+OHT7: Office of In Vitro Diagnostics 
+ and Radiological Health 
+Office of Product Evaluation and Quality 
+Center for Devices and Radiological Health 
+ 
+Enclosure 
+ 
+ 
+DEPARTMENT OF HEALTH AND HUMAN SERVICES Form Approved: OMB No. 0910-0120
+
+Indications for Use See PRA Statement below.
+
+510(k) Number (if known)
+K211788
+
+Device Name
+HALO
+
+Indications for Use (Describe)
+
+HALO 1s a notification only cloud-based image processing software application using artificial mtelligence algorithms to
+analyze patient imaging data in parallel to the standard of care imaging interpretation. Its intended use is to identify
+suggestive imaging patterns of a pre-specified clinical condition and to directly notify an appropriate medical specialist.
+
+HALO’s indication is to facilitate the evaluation of the brain vasculature on patients suspected of stroke by processing and
+analyzing CT angiograms of the brain acquired in an acute setting. After completion of the data analysis, HALO sends a
+notification if a pattern suggestive for a suspected intracranial Large Vessel Occlusion (LVO) of the anterior circulation
+(ICA, M1 or M2) has been identified in an image.
+
+The intended users of HALO are defined as medical specialists or a team of specialists that are involved in the diagnosis
+and care of stroke patients at emergency departments or other department where stroke patients are administered. They
+include physicians such as neurologists, radiologists, and/or other emergency department physicians.
+
+HALO’s output should not be used for primary diagnosis or clinical decisions; the final diagnosis is always decided upon
+by the medical specialist. HALO is indicated for CT scanners from GE Healthcare and Philips.
+
+Type of Use (Select one or both, as applicable)
+Prescription Use (Part 21 CFR 801 Subpart D) [_] Over-The-Counter Use (21 CFR 801 Subpart C)
+
+CONTINUE ON A SEPARATE PAGE IF NEEDED.
+
+This section applies only to requirements of the Paperwork Reduction Act of 1995.
+*DO NOT SEND YOUR COMPLETED FORM TO THE PRA STAFF EMAIL ADDRESS BELOW.*
+
+The burden time for this collection of information is estimated to average 79 hours per response, including the
+time to review instructions, search existing data sources, gather and maintain the data needed and complete
+and review the collection of information. Send comments regarding this burden estimate or any other aspect
+of this information collection, including suggestions for reducing this burden, to:
+
+Department of Health and Human Services
+Food and Drug Administration
+
+Office of Chief Information Officer
+Paperwork Reduction Act (PRA) Staff
+PRAStaff@fda.hhs.gov
+
+“An agency may not conduct or sponsor, and a person is not required to respond to, a collection of
+information unless it displays a currently valid OMB number.”
+
+FORM FDA 3881 (6/20) Page 1 of 1 PSC Publishing Services (301) 443-6740 EF
+
+51
+
+&/((,1 #!*"
+
+ %/'',2
+)78B 
+ : BD<<0AH >5 B054CH 0=3 45542C8E4=4BB 8=5>A<0C8>= 8B?A4?0A43 8= 022>A30=24 F8C7
+
+'I 
++)')  D=4 
+
+%,+,))  #$!+
+%00B74DE4;F46
+
+ %<BC4A30<
+)74#4C74A;0=3B
+) $).&%++
+)*&% 
+"4A4;>4AB
+$
+%7>=4
+
+
+
+<08;<1>4AB=82>;012><
+-   )A034#0<4 !$
+;0BB85820C8>=#0<4 '038>;>6820;><?DC4ABB8BBC43)A80640=3 
+#>C85820C8>=(>5CF0A4
+;0BB85820C8>='46D;0C8>= 
+'I  
+;0BB85820C8>=%0=4; '038>;>6H
+4E824;0BB ;0BB
+%A8<0AH%A>3D2C>34 &(
+) $).) +
+-  
+)A034#0<4 !$
+"0=D502CDA4A #$!+
+
+ :;40A0=24   #>E4<14A   
+;0BB85820C8>=#0<4 '038>;>6820;><?DC4ABB8BBC43)A80640=3 
+#>C85820C8>=(>5CF0A4
+;0BB85820C8>='46D;0C8>= 
+'I  
+;0BB85820C8>=%0=4; '038>;>6H
+4E824;0BB ;0BB
+%A>3D2C>34 &(
+Submission Number: K211788
+&/((,1 #!*"
+
+- *) '+ &%  $';E3@AF;8;53F;A@A@>K5>AG643E765>;@;53>EGBBADFFAA>I:;5:
+;67@F;8;7E;?397873FGD7E3@65A??G@;53F7EF:73@3>KE;ED7EG>FEFA3
+EB75;3>;EF;@B3D3>>7>FAF:7EF3@63D6A853D7IAD=8>AI 
+ $';E67E;9@76FABDA57EE+3@9;A9D3?EA8F:74D3;@3@6835;>;F3F7
+7H3>G3F;A@A8F:7E7;?397EGE;@93DF;8;5;3>;@F7>>;97@57FA67F75FB3FF7D@E
+EG997EF;H7A83@;@FD35D3@;3>>3D97H7EE7>A55>GE;A@$-'A8F:73@F7D;AD
+5;D5G>3F;A@ 
+5ABKA8F:7AD;9;@3>+;?397E;EE7@FFA $'5>AG6E7DH7DE8AD
+3GFA?3F;5;?397BDA57EE;@9 8F7D3@3>KL;@9F:7;?397E $'E7@6E3
+@AF;8;53F;A@D793D6;@93EGEB75F768;@6;@9FA3EB75;3>;EFD75A??7@6;@9
+D7H;7IA8F:7E7;?397E +:7EB75;3>;EF53@D7H;7IF:7D7EG>FED7?AF7>K;@
+35A?B3F;4>7!'%I74H;7I7D 
+% + &%*&)*  $';E3@AF;8;53F;A@A@>K5>AG643E76;?397BDA57EE;@9EA8FI3D7
+3BB>;53F;A@GE;@93DF;8;5;3>;@F7>>;97@573>9AD;F:?EFA3@3>KL7B3F;7@F
+;?39;@963F3;@B3D3>>7>FAF:7EF3@63D6A853D7;?39;@9;@F7DBD7F3F;A@ !FE
+;@F7@676GE7;EFA;67@F;8KEG997EF;H7;?39;@9B3FF7D@EA83BD7EB75;8;76
+5>;@;53>5A@6;F;A@3@6FA6;D75F>K@AF;8K3@3BBDABD;3F7?76;53>EB75;3>;EF 
+ $'QE;@6;53F;A@;EFA835;>;F3F7F:77H3>G3F;A@A8F:74D3;@H3E5G>3FGD7
+A@B3F;7@FEEGEB75F76A8EFDA=74KBDA57EE;@93@63@3>KL;@9+
+3@9;A9D3?EA8F:74D3;@35CG;D76;@3@35GF7E7FF;@9 8F7D5A?B>7F;A@A8
+F:763F33@3>KE;E $'E7@6E3@AF;8;53F;A@;83B3FF7D@EG997EF;H78AD3
+EGEB75F76;@FD35D3@;3>$3D97-7EE7>'55>GE;A@$-'A8F:73@F7D;AD
+5;D5G>3F;A@!%AD%:3E477@;67@F;8;76;@3@;?397 
++:7;@F7@676GE7DEA8 $'3D7678;@763E?76;53>EB75;3>;EFEAD3F73?
+A8EB75;3>;EFEF:3F3D7;@HA>H76;@F:76;39@AE;E3@653D7A8EFDA=7B3F;7@FE
+3F7?7D97@5K67B3DF?7@FEADAF:7D67B3DF?7@FEI:7D7EFDA=7B3F;7@FE3D7
+36?;@;EF7D76 +:7K;@5>G67B:KE;5;3@EEG5:3E@7GDA>A9;EFED36;A>A9;EFE
+3@6
+ADAF:7D7?7D97@5K67B3DF?7@FB:KE;5;3@E 
+ $'QEAGFBGFE:AG>6@AF47GE768ADBD;?3DK6;39@AE;EAD5>;@;53>
+675;E;A@EF:78;@3>6;39@AE;E;E3>I3KE675;676GBA@4KF:7?76;53>
+EB75;3>;EF  $';E;@6;53F768AD+E53@@7DE8DA? 73>F:53D 73@6
+(:;>;BE 
+%&#& #
+)+) *+ * 
++:7EG4<75F67H;57 $';EEG4EF3@F;3>>K7CG;H3>7@FFAF:7BD76;53F7
+67H;57F:7BD7H;AGE>K5>73D76H7DE;A@A8F:7 $'# !@
+5A?B3D;@9F:7F75:@A>A9;53>5:3D35F7D;EF;5E4AF:F:7EG4<75F3@6
+BD76;53F767H;57EBDA57EE+3@9;A9D3?EA8F:74D3;@3@6835;>;F3F7
+7H3>G3F;A@A8F:7E7;?397EGE;@93DF;8;5;3>;@F7>>;97@57FA67F75FB3FF7D@E
+EG997EF;H7A83@;@FD35D3@;3>>3D97H7EE7>A55>GE;A@$-'A8F:73@F7D;AD
+&/((,1 #! *"
+
+5;D5G>3F;A@ 8F7D3@3>KL;@9F:7;?397EF:767H;57E7@6E3@AF;8;53F;A@
+D793D6;@93EGEB75F768;@6;@9FA3EB75;3>;EFD75A??7@6;@9D7H;7IA8
+F:7E7;?397E .:7D7F:7EG4<75F3@6BD76;53F7A@>K6;887D;EF:3FF:7
+EG4<75F67H;57@AFA@>KBDA57EE;?397E8DA? 73>F:53D74GF3>EA
+(:;>;BEE53@@7DE 
++:7F75:@A>A9;53>5:3D35F7D;EF;5A8 $'3@6:AI;F;E5A?B3D34>7FA
+F:7BD76;53F767H;573D7EG??3D;L7647>AI 
+%' ('
+
+ 
+
+!"!'"! $3D97H7EE7>
+A55>GE;A@
+$3D97H7EE7>
+A55>GE;A@
+!'" %"!
+"!'%&'
+ 736 736
+ '$(&'"!
+#%"'""
++3@9;A9D3?;?397E
+A8F:74D3;@
++3@9;A9D3?;?397E
+A8F:74D3;@
+ !''"!"
+%"!"!'%&'
+&A67H;576A7E@AF
+?3D=:;9:>;9:FAD
+6;D75FGE7DEQ3FF7@F;A@
+FA3EB75;8;5>A53F;A@
+;@F:7AD;9;@3>;?397 
+&A67H;576A7E@AF
+?3D=:;9:>;9:FAD
+6;D75FGE7DEQ3FF7@F;A@
+FA3EB75;8;5>A53F;A@
+;@F:7AD;9;@3>;?397 
+"%"%'  DF;8;5;3>;@F7>>;97@57
+3>9AD;F:?I;F:
+63F343E7A8;?397E
+DF;8;5;3>;@F7>>;97@57
+3>9AD;F:?I;F:
+63F343E7A8;?397E
+ )('#('
+"''"!
++:7EA8FI3D7E7@6E3
+@AF;8;53F;A@7?3;>FA
+F:7EB75;3>;EF
+;67@F;8K;@9F:7EFG6K
+A8;@F7D7EF 
+66;F;A@3>>KF:7
+67H;57BDAH;67EGE7D
+I;F:3>;@=FA!'%
+.74H;7I7D3>>AI;@9
+GE7DED7H;7IF:7
+;?397E 
++:7EA8FI3D7E7@6E3
+@AF;8;53F;A@7?3;>FA
+F:7EB75;3>;EF
+;67@F;8K;@9F:7EFG6K
+A8;@F7D7EF 
+66;F;A@3>>KF:7
+67H;57BDAH;67EGE7D
+I;F:3>;@=FA!'%
+.74H;7I7D3>>AI;@9
+GE7DED7H;7IF:7
+;?397E 
+%')!&& &AF;8;53F;A@F;?7;E
+678;@763EF:7F;?7
+47FI77@GB>A36A8
+++;?397E
+3D7D757;H76;@F:7
+5>AG6FAF:7
+3H3;>34;>;FKA8!
+D7EG>FEGE7DD757;H7E
+3@AF;8;53F;A@FAH;7I
+&AF;8;53F;A@F;?7;E
+678;@763EF:7F;?7
+47FI77@GB>A36A8
+++;?397E
+3D7D757;H76;@F:7
+5>AG6FAF:7
+3H3;>34;>;FKA8!
+D7EG>FEGE7DD757;H7E
+3@AF;8;53F;A@FAH;7I
+&/((,1 #!
+*"
+
+F:7EGEB75F76
+8;@6;@9 
+F:7EGEB75F76
+8;@6;@9 
+!#!!'"
+&'!%"%
+*"%"*
+&A53E7E3D7D7?AH76
+8DA?IAD=>;EF
+&A53E7E3D7D7?AH76
+8DA?IAD=>;EF
+,$$).&# % #
+)&)$%+ 
+!@3?G>F;57@F7D5>;@;53>EFG6KF:7B7D8AD?3@57A8F:7 $'5>;@;53>
+675;E;A@EGBBADF3>9AD;F:?8AD$-'67F75F;A@I3ED7FDAEB75F;H7>K
+7H3>G3F76;@35A@E75GF;H7B3F;7@F5A:ADF36?;FF76FA,*5A?BD7:7@E;H7
+EFDA=757@F7DE 
++E53@EA8F:74D3;@I7D75A>>75F76 8F7D7J5>GE;A@
+B3F;7@FEI7D7;@5>G6768AD8GDF:7D3@3>KE7E DAG@6FDGF:I3E
+7EF34>;E:764K3@7JB7DFB3@7>5A@E;EF;@9A8@7GDAD36;A>A9;EFE ADF:7
+BD;?3DK7@6BA;@F53>5G>3F;A@A8F:7B7D8AD?3@57A8F:7 $'3>9AD;F:?
+E:AI763E7@E;F;H;FK3@6EB75;8;5;FK8AD$-'67F75F;A@A8D7EB75F;H7>K
+ !  3@6 !   )74
+0A40D=34AC742DAE4*8B 
+ADF:7E75A@63DK7@6BA;@FEF:7?76;3@@AF;8;53F;A@F;?78ADF:767F75F76
+$-'53E7EI3E?;@GF7EE75A@6EI;F:3?;@;?G?A83@6
+?3J;?3> 
++:7 $'B7D8AD?3@57I;F:D793D6FAE7@E;F;H;FK3@6EB75;8;5;FK3@6F:7
+@AF;8;53F;A@F;?73D74AF:7CG;H3>7@FFAF:3FA8F:7E7>75F76BD76;53F7
+67H;57 +:7D78AD7F:7 $'3>9AD;F:?8G>8;>EF:7D7CG;D7?7@FA83
+EG;F34>7E5D77@;@9FAA>FAEGBBADF6;39@AE;EA8$-'E4K8>399;@9F:7E7
+E53@E3ED7CG;D;@9GD97@FD36;A>A9;EFD7H;7I 
+,*+%+ #
+(, -#%
+&%#,* &% 
++:75>;@;53>B7D8AD?3@57F7EFEBDAH;676;@F:;E=BD7?3D=7F
+@AF;8;53F;A@67?A@EFD3F7 $';EEG4EF3@F;3>7CG;H3>7@57FA;FEBD76;53F7
+67H;57F:7BD7H;AGE>K5>73D76 $'#  $':3EF:7E3?7
+;@F7@676GE73@6E;?;>3D;@6;53F;A@EF75:@A>A9;53>5:3D35F7D;EF;5E3@6
+BD;@5;B>7EA8AB7D3F;A@3E;FEBD76;53F767H;57 +:7?;@AD6;887D7@57E;@
+;@6;53F;A@E6A@AF3>F7DF:7FD;397GE7A8F:767H;573@66A@AF38875F;FE
+E387FK3@678875F;H7@7EE 
