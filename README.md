@@ -21,7 +21,7 @@ message. Structured outputs make every answer fit the `Device` schema in
 | `fda_classifier/prompt.txt` | An earlier, simpler prompt, for comparison (`--prompt`) |
 | `fda_classifier/cache/text_cache/` | Full text of all 1,016 FDA summaries (`<submission>.txt`) |
 | `fda_classifier/fetch_fda.py` | Downloads summaries from accessdata.fda.gov and extracts their text (used by `prepare`) |
-| `fda_classifier/build_workbook.py` | Builds the comparison spreadsheet |
+| `fda_classifier/build_workbook.py` | Builds each run's `results.xlsx` |
 | `data/41746_2025_1800_MOESM2_ESM.xlsx` | The Lotter database: the device list and the reference labels |
 
 ## Setup
@@ -45,7 +45,7 @@ python fda_classifier/claude_runner.py estimate  # rough cost per model (no key 
 python fda_classifier/claude_runner.py smoke     # 2 live calls per model, a few cents in total
 python fda_classifier/claude_runner.py submit    # one batch per model, all devices
 python fda_classifier/claude_runner.py status    # most batches finish within 1 h, the limit is 24 h
-python fda_classifier/claude_runner.py collect   # JSONs, raw results, comparison workbook
+python fda_classifier/claude_runner.py collect   # downloads results, writes results.xlsx
 ```
 
 `smoke` prints how many output tokens each model really uses (thinking
@@ -55,6 +55,38 @@ figure before you `submit`.
 `prepare` only matters if summaries are missing from the text cache. It
 downloads and extracts them, and needs Tesseract OCR for scanned PDFs
 (`brew install tesseract` / `winget install UB-Mannheim.TesseractOCR`).
+
+### Without an API key: through a Claude subscription
+
+`fda_classifier/claude_code_runner.py` runs the same classification through
+[Claude Code](https://docs.claude.com/en/docs/claude-code) on a Claude
+Pro/Max/Team subscription. Each device is one headless `claude -p` call per
+model, with the same prompt, document text, output schema and effort. Claude
+Code's own system prompt, tools, settings, MCP servers and CLAUDE.md files are
+switched off, so the model sees the classification prompt and the document,
+plus a short environment note (~650 tokens) that Claude Code always adds.
+
+```bash
+claude                                                   # once: log in with the subscription (/login), then exit
+python fda_classifier/claude_code_runner.py smoke        # 2 devices per model
+python fda_classifier/claude_code_runner.py run          # all devices, cheapest model first
+python fda_classifier/claude_code_runner.py status       # progress (from another terminal, or after stopping)
+```
+
+- **Resumable:** `run` can be stopped (Ctrl+C) and started again at any time.
+  Finished devices are skipped, and devices that failed are retried.
+- **Usage limits:** subscriptions have per-5-hour and weekly limits. When a
+  limit is hit, the run waits for it to reset and carries on, so expect the full
+  run to take days. `--workers N` (default 2) sets how many calls run at once.
+- **Model order:** Haiku, then Sonnet, then Opus, then Fable, so results for
+  the cheaper models arrive first. Use `--models` to pick models.
+- **API key:** an `ANTHROPIC_API_KEY` in the environment is ignored, so the
+  subscription is always the one used.
+- **Output:** the same as the API runner (below). The run folder ends in
+  `_cc`, and its manifest records the Claude Code version.
+- **Methods note:** the calls don't use the Batches API, and structured output
+  goes through Claude Code's `--json-schema` option. The model, prompt, schema
+  and effort are the same as the API run.
 
 ### Cost and time
 
@@ -83,32 +115,18 @@ computer doesn't need to stay on while they run.
 
 ## Output
 
-All output goes under `fda_classifier/outputs/`:
+Each run gets one folder, `fda_classifier/outputs/claude_runs/<run_id>/`:
 
-- `claude_runs/<run_id>/` holds:
-  - `manifest.json`: the settings, a hash of the prompt and the batch IDs;
-  - a copy of the prompt;
-  - `results_<model>.jsonl`: one line per device with the labels, token usage,
-    stop reason and any error.
-- `json/<submission>_<model>.json` has one file per device and model:
+- **`results.xlsx`**: the combined result. One row per device, with Lotter's
+  labels and then each model's labels and confidence. A partial match is
+  yellow and no match is bold red.
+- `manifest.json`: the settings, a hash of the prompt and the batch IDs.
+- `prompt.txt`: a copy of the prompt.
+- `results_<model>.jsonl`: the raw log, one line per device with the labels,
+  the quoted indications for use, the model's notes, token usage and any error.
 
-  ```json
-  {
-    "ifu_quote": "the indications-for-use text the answer is based on",
-    "data_type": "Images",
-    "clinical_function": "Assessment",
-    "ai_function": ["Analysis"],
-    "ai_subclass": ["detection/diagnosis"],
-    "confidence": "high",
-    "notes": "short reasoning"
-  }
-  ```
-
-- `xlsx/comparison_<timestamp>.xlsx` puts Lotter's labels next to each model's.
-  A partial match is yellow and no match is bold red.
-
-Batch results stay available for 29 days, so `collect` can be run again any
-time before then.
+API batch results stay available for 29 days, so `collect` can be run again
+any time before then.
 
 ## Source
 

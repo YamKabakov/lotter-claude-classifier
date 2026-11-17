@@ -25,7 +25,7 @@ Requests are identical to the pilot's: the prompt as the system prompt and
 The answer is constrained to the Device schema with structured outputs.
 
 Each run lives in outputs/claude_runs/<run_id>/ (settings, batch ids, raw results).
-collect also writes outputs/json/<submission>_<model>.json and outputs/xlsx/comparison_<timestamp>.xlsx via build_workbook.
+collect also writes results.xlsx there: every model's labels next to Lotter's.
 """
 
 import argparse
@@ -42,13 +42,11 @@ from openpyxl import load_workbook
 
 from schema import PDF_DIR, TXT_DIR, Device
 from fetch_fda import pdf_to_txt
-from json_handling import json_path, save_json
 
 HERE = Path(__file__).parent
 LOTTER_XLSX = HERE.parent / "data" / "41746_2025_1800_MOESM2_ESM.xlsx"
 PROMPT_FILE = HERE / "prompt_updated.txt"
 RUNS_DIR = HERE / "outputs" / "claude_runs"
-JSON_DIR = HERE / "outputs" / "json"
 
 MODELS = ["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
 EFFORT = "medium"
@@ -301,7 +299,6 @@ def cmd_collect(a):
                     row["usage"] = msg.usage.to_dict()
                     dev, err = parse_message(msg)
                     if dev:
-                        save_json(dev, json_path(JSON_DIR, r.custom_id, m))
                         row["device"] = dev.model_dump()
                         ok += 1
                     else:
@@ -318,8 +315,7 @@ def cmd_collect(a):
             print(f"  failed: {' '.join(failed[:20])}{' ...' if len(failed) > 20 else ''}")
         collected.append(m)
     if collected:
-        print(f"\nWorkbook: {build_workbook(man['submissions'], collected)}")
-        print(f"Raw results: {rd.relative_to(HERE.parent)}/results_<model>.jsonl")
+        print(f"\nResults: {build_workbook(rd, man['submissions'], list(man['batches'])).relative_to(HERE.parent)}")
 
 
 def main():

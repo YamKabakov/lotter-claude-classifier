@@ -1,15 +1,16 @@
 """
-Build the comparison workbook from saved classification JSONs.
+Build a run's combined results workbook.
 
-    build_workbook(["K043341", "P940029"], ["claude-opus-5-5", "claude-haiku-5-5"])
+    build_workbook(run_dir, ["K043341", "P940029"], ["claude-opus-5-5", "claude-haiku-5-5"])
 
-Reads outputs/json/<submission>_<model>.json for each submission and model (written by
-claude_runner.py collect) and writes outputs/xlsx/comparison_<timestamp>.xlsx with one
-sheet: the original Lotter labels on the left, then one colored block per model.
-A model label that partly matches the original (some items in common, too many or
-too few listed) is highlighted yellow; one with nothing in common is bold red.
-Submissions with no JSON for any of the models are left out.
+Reads <run_dir>/results_<model>.jsonl for each model and writes <run_dir>/results.xlsx
+with one sheet: the original Lotter labels on the left, then one colored block per
+model. A model label that partly matches the original (some items in common, too
+many or too few listed) is highlighted yellow; one with nothing in common is bold
+red. Submissions with no result for any of the models are left out.
 """
+
+import json
 
 from datetime import datetime
 from pathlib import Path
@@ -19,12 +20,9 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from schema import Device
-from json_handling import json_path, load_json
 
 HERE = Path(__file__).parent
 XLSX = HERE.parent / "data" / "41746_2025_1800_MOESM2_ESM.xlsx"
-JSON_DIR = HERE / "outputs" / "json"
-XLSX_DIR = HERE / "outputs" / "xlsx"
 
 # (column in the Lotter workbook, attribute on Device)
 FIELDS = [
@@ -91,7 +89,7 @@ def read_lotter(path=XLSX, sheet="database"):
 
 def _write_comparison(ws, rows, models, results):
     """Original labels, then one block of columns per model (colored by model)."""
-    model_cols = [attr for _, attr in FIELDS] + ["confidence"]
+    model_cols = [attr for _, attr in FIELDS] + ["confidence", "notes"]
     blocks = [("Original (Lotter)", ORIGINAL_COLOR, [c for c, _ in FIELDS])]
     blocks += [
         (m, MODEL_COLORS[i % len(MODEL_COLORS)], model_cols)
@@ -139,7 +137,7 @@ def _write_comparison(ws, rows, models, results):
                 values = [""] * len(model_cols)
             else:
                 values = [_show(getattr(device, a)) for _, a in FIELDS]
-                values.append(device.confidence)
+                values += [device.confidence, device.notes]
             for k, v in enumerate(values):
                 cell = ws.cell(r, start + k, v)
                 cell.fill = _fill(color)
@@ -147,33 +145,39 @@ def _write_comparison(ws, rows, models, results):
                     _mark(cell, _relation(v, originals[k]))
 
     for c in range(1, col):
-        ws.column_dimensions[get_column_letter(c)].width = 24
+        ws.column_dimensions[get_column_letter(c)].width = 60 if ws.cell(2, c).value == "notes" else 24
     ws.column_dimensions["B"].width = 34
     ws.freeze_panes = "C3"
 
 
-def build_workbook(batch: list[str], models: list[str]) -> Path:
-    """Write the comparison workbook for the submissions in `batch` and return its path.
+def read_results(run_dir, models) -> dict:
+    """{(model, submission): Device} from the run's results_<model>.jsonl files."""
+    results = {}
+    for m in models:
+        path = Path(run_dir) / f"results_{m}.jsonl"
+        if not path.exists():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            row = json.loads(line) if line.strip() else {}
+            if "device" in row:
+                results[(m, row["submission_number"])] = Device.model_validate(row["device"])
+    return results
 
-    Only submissions with a saved JSON for at least one of `models` get a row.
-    """
+
+def build_workbook(run_dir, batch: list[str], models: list[str]) -> Path:
+    """Write <run_dir>/results.xlsx for the submissions in `batch` and return its path."""
     subs = [str(s).strip().upper() for s in batch]
     by_sub = read_lotter()
-    results = {
-        (m, s): load_json(p, Device)
-        for m in models
-        for s in subs
-        if (p := json_path(JSON_DIR, s, m)).exists()
-    }
+    results = read_results(run_dir, models)
+    models = [m for m in models if any(k[0] == m for k in results)]
     done = [s for s in subs if s in by_sub and any((m, s) in results for m in models)]
     wb = Workbook()
     ws = wb.active
     ws.title = "Comparison"
     _write_comparison(ws, [by_sub[s] for s in done], models, results)
-    XLSX_DIR.mkdir(parents=True, exist_ok=True)
-    path = XLSX_DIR / f"comparison_{datetime.now():%Y-%m-%d_%H%M}.xlsx"
+    path = Path(run_dir) / "results.xlsx"
     try:
         wb.save(path)
     except PermissionError:
-        print(f"  (couldn't save {path.name}; is it open in Excel? Close it.)")
+        print(f"  (couldn't save {path}; is it open in Excel? Close it and run again.)")
     return path
