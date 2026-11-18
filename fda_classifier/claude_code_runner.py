@@ -60,6 +60,18 @@ LIMIT_RE = re.compile(r"limit.{0,60}(reset|reached)|(usage|session|weekly|5-hour
 NOT_ON_PLAN_RE = re.compile(r"requires usage credits|switch to another model|not available on your plan|model.{0,40}not (available|found|supported)", re.I)
 
 
+# Environment variables passed to each `claude` call (see call_env); everything else is dropped.
+ENV_KEEP = {
+    "HOME", "USER", "LOGNAME", "PATH", "SHELL", "LANG", "LC_ALL", "TMPDIR", "TERM",
+    "CLAUDE_CONFIG_DIR",  # only if the login lives somewhere other than ~/.claude
+    "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",
+    "SSL_CERT_FILE", "NODE_EXTRA_CA_CERTS",
+    # Windows
+    "USERPROFILE", "APPDATA", "LOCALAPPDATA", "SYSTEMROOT", "SystemRoot", "WINDIR",
+    "COMSPEC", "PATHEXT", "TEMP", "TMP", "PROGRAMFILES", "ProgramFiles",
+}
+
+
 class ModelUnavailable(Exception):
     """The subscription can't use this model (it isn't a usage limit that will reset)."""
 
@@ -93,9 +105,12 @@ def claude_cmd(exe, model, effort, prompt):
 
 
 def call_env():
-    # Without this, an ANTHROPIC_API_KEY in the environment would be used (and billed)
-    # instead of the subscription login.
-    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    # Pass only what `claude` needs to start and find its login, so every call sees the
+    # same vanilla setup wherever the runner is launched from. Inheriting everything let an
+    # ANTHROPIC_API_KEY be used (and billed) instead of the subscription, and, when launched
+    # from inside Claude Code or its desktop app, passed on that session's CLAUDE_* and
+    # ANTHROPIC_BASE_URL variables, which add text to the model's context.
+    env = {k: v for k, v in os.environ.items() if k in ENV_KEEP}
     env["CLAUDE_CODE_DISABLE_CLAUDE_MDS"] = "1"
     return env
 
