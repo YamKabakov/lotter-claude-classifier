@@ -128,6 +128,52 @@ Each run gets one folder, `fda_classifier/outputs/claude_runs/<run_id>/`:
 API batch results stay available for 29 days, so `collect` can be run again
 any time before then.
 
+## Prompt-quality experiment (the prompt ladder)
+
+The full run showed Haiku, Sonnet and Opus within about 1 point of each other, so
+the experiment holds the model fixed and changes the prompt. The ladder in
+`fda_classifier/prompts/` has six prompts, each the one before plus one addition:
+
+| Step | Adds | Words |
+|---|---|---|
+| P0 | label names only | 100 |
+| P1 | the paper's definitions of every label | 470 |
+| P2 | task framing: label the AI component, quote the indications for use (= `prompt.txt`) | 630 |
+| P3 | no-repeat / be-conservative rules and 8 common mixups (= `prompt_updated.txt`) | 1,530 |
+| P4 | 16 worked examples with the reference labels | 2,250 |
+| P5 | the authors' labelling conventions and a decision order | 2,790 |
+
+P4's examples and P5's conventions were written only from the **dev** devices in
+`fda_classifier/split.json` (258 devices, stratified by subclass and including
+the 29 pilot devices; `prompt_ladder.py split` made it once and won't overwrite it). The headline accuracy is on the 758
+**test** devices, which no prompt was written from. P4 examples come from product
+families that have no device in the test set.
+
+```bash
+python fda_classifier/prompt_ladder.py show       # the ladder and which runs exist
+python fda_classifier/prompt_ladder.py smoke      # 2 devices per prompt (Haiku, subscription)
+python fda_classifier/prompt_ladder.py run        # all prompts x all devices, Haiku; resumable
+python fda_classifier/prompt_ladder.py run --backend ollama --models qwen3:4b-instruct   # local model
+python fda_classifier/prompt_ladder.py score      # writes outputs/prompt_ladder/results.xlsx
+```
+
+The P3 run already exists (the full Claude Code run), so `run` skips it. Each
+prompt's run also gets its own `results.xlsx` in `outputs/claude_runs/<run_id>/`.
+
+`score` combines them into `outputs/prompt_ladder/results.xlsx`:
+
+- **Accuracy**: per model and prompt, exact-match accuracy of each field (and of
+  all four together) on the test devices. `score` also prints, per step, how many
+  test devices' subclass the prompt fixed or broke compared with the previous
+  prompt, with an exact McNemar p-value.
+- **One sheet per model**, laid out like a run's `results.xlsx`: Lotter's labels,
+  then one block per prompt (yellow = partial match, bold red = no match), and a
+  `split` column (dev/test).
+
+`ollama_runner.py` (also `prompt_ladder.py smoke --backend ollama`) runs local models with the same prompt and schema
+(temperature 0, `--num-ctx` 32768 by default; rows cut off by the context limit
+are marked `truncated`).
+
 ## Source
 
 Singh, R., Bapna, M., Diab, A. R., Ruiz, E. S., & Lotter, W. (2025). How AI is
