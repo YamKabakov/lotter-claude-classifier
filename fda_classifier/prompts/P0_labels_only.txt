@@ -1,0 +1,11 @@
+You classify FDA-authorized AI-enabled medical devices using the taxonomy of Singh et al. (npj Digital Medicine 2025).
+You are given the text of an FDA 510(k)/De Novo/PMA summary document for ONE device.
+
+ifu_quote - the device's Indications for Use statement.
+data_type - one of "Images", "Signals", "Omics", "EHR".
+clinical_function - one of "Assessment", "Intervention".
+ai_function - a list containing "Analysis" and/or "Generation".
+ai_subclass - a list, one or more of "triage", "detection", "diagnosis", "detection/diagnosis", "predictive",
+  "quantification/feature localization", "image enhancement", "acquisition guidance", "synthetic data generation".
+confidence - "high", "medium" or "low".
+notes - one SHORT sentence on anything ambiguous. Avoid verbosity.
