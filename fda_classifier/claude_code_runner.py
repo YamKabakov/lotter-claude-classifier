@@ -16,7 +16,7 @@ a short environment/account note to the context (~650 tokens).
 
 Options:
     --models ...        default: cheapest first (haiku, sonnet, opus, fable), so early results come fast
-    --set pilot|all     29 pilot devices or all 1,016 (default all)
+    --set pilot|all|new 29 pilot devices, all 1,016, or the FDA-list devices Lotter lacks (default all)
     --effort LEVEL      default medium
     --prompt FILE       default prompt_updated.txt
     --workers N         calls in parallel (default 2); more finishes sooner but hits usage limits sooner
@@ -334,7 +334,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("step", choices=["smoke", "run", "status", "workbook"])
     p.add_argument("--models", nargs="+", default=CHEAPEST_FIRST)
-    p.add_argument("--set", choices=["pilot", "all"], default="all")
+    p.add_argument("--set", choices=["pilot", "all", "new"], default="all")
     p.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"], default=EFFORT)
     p.add_argument("--prompt", default=str(PROMPT_FILE))
     p.add_argument("--workers", type=int, default=2)

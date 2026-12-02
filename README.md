@@ -174,6 +174,26 @@ prompt's run also gets its own `results.xlsx` in `outputs/claude_runs/<run_id>/`
 (temperature 0, `--num-ctx` 32768 by default; rows cut off by the context limit
 are marked `truncated`).
 
+## New devices (on the FDA list, not in Lotter)
+
+The FDA's [AI-enabled device list](https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices)
+keeps growing after Lotter's cutoff (2024-09-27). `new_devices.py` downloads it
+and writes `data/fda_new_devices.csv`: every device Lotter doesn't have, with an
+`after_lotter_cutoff` column (a few older devices were added to the FDA list
+later). PMA supplements are left out because the FDA publishes no summary for
+them. These devices are classified with the best ladder prompt (P5) on Haiku.
+They have no reference labels, so the run gives labels but no accuracy.
+
+```bash
+python fda_classifier/new_devices.py                          # refresh the list
+python fda_classifier/claude_runner.py prepare --set new      # download + extract summaries
+python fda_classifier/claude_code_runner.py run --set new --new --models claude-haiku-5-5 \
+    --prompt fda_classifier/prompts/P5_conventions.txt
+```
+
+The Lotter columns of that run's `results.xlsx` are blank, and the prompt
+ladder's `score` ignores `--set new` runs.
+
 ## Source
 
 Singh, R., Bapna, M., Diab, A. R., Ruiz, E. S., & Lotter, W. (2025). How AI is

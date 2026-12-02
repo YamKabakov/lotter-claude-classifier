@@ -12,7 +12,7 @@ Steps, in order (only steps 3-6 need an API key):
 
 Options (any step):
     --models claude-opus-5-5 claude-haiku-5-5   default: MODELS below
-    --set pilot|all                             29 pilot devices or all 1,016 Lotter devices (default all)
+    --set pilot|all|new                         29 pilot, all 1,016 Lotter, or new FDA-list devices (default all)
     --effort low|medium|high|xhigh|max          thinking effort, same for every model (default EFFORT)
     --prompt path/to/prompt.txt                 default prompt_updated.txt (the pilot's Prompt 2)
     --run <run_id>                              status/collect a specific run (default: the latest)
@@ -86,6 +86,10 @@ def lotter_submissions() -> list[str]:
 
 
 def submissions_for(which: str) -> list[str]:
+    if which == "new":
+        from new_devices import new_submissions
+
+        return new_submissions()
     return PILOT_SUBMISSIONS if which == "pilot" else lotter_submissions()
 
 
@@ -322,7 +326,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("step", choices=["prepare", "estimate", "smoke", "submit", "status", "collect"])
     p.add_argument("--models", nargs="+", default=MODELS)
-    p.add_argument("--set", choices=["pilot", "all"], default="all")
+    p.add_argument("--set", choices=["pilot", "all", "new"], default="all")
     p.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"], default=EFFORT)
     p.add_argument("--prompt", default=str(PROMPT_FILE))
     p.add_argument("--run")

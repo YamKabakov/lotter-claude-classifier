@@ -1,0 +1,1073 @@
+‘ g PBN Us. Food & DRUG
+me U.S. FOOD & u
+
+EVALUATION OF AUTOMATIC CLASS III DESIGNATION FOR
+
+ArteraAI Prostate
+DECISION SUMMARY
+I Background Information:
+A De Novo Number
+DEN240068
+B_ Applicant
+Artera Inc.
+C Proprietary and Established Names
+ArteraAI Prostate
+D Regulatory Information
+Product : : Regulation
+Code(s) Classification Section Panel
+21 CFR 864.3755
+Software algorithm
+SFH Class II device analyzing 88 — PATHOLOGY
+digital images for
+cancer prognosis
+
+A Purpose for Submission:
+
+Submission/Device Overview:
+
+De Novo request for evaluation of automatic class III designation for ArteraAI Prostate.
+
+B Measurand:
+
+Scanned whole slide images (WSI) of Hematoxylin & Eosin (H&E)-stained prostate needle core
+
+biopsies.
+
+Food and Drug Administration
+10903 New Hampshire Avenue
+Silver Spring, MD 20993-0002
+
+www, fda.gov
+
+
+DEN240068 - Page 2 of 24 
+ 
+ C Type of Test: 
+ 
+Evaluation of scanned WSIs of H&E-stained prostate needle biopsies by Artificial 
+Intelligence/Machine Learning (AI/ML) based algorithm to provide cancer associated prognostic 
+10-year risk estimates of distant metastasis (DM) and prostate cancer specific mortality (PCSM). 
+ 
+III Indications for Use: 
+ 
+A. Indication(s) for Use: 
+ 
+ArteraAI Prostate is a software only device intended to analyze scanned histopathology whole 
+slide images (WSIs) from treatment-naïve prostate core needle biopsies prepared from formalin 
+fixed paraffin-embedded (FFPE) tissue and stained using Hematoxylin & Eosin (H&E) stains. 
+ArteraAI Prostate provides 10-year risks of distant metastasis and prostate cancer specific 
+mortality and is intended to assist physicians with prognostic risk-based decisions along with 
+other clinicopathological factors in non-metastatic prostate cancer patients. 
+ 
+ArteraAI Prostate is intended for males 55 years of age or older without clinically or 
+pathologically defined metastases, and who are candidates for curative intent management 
+(surgery, radiation therapy with or without systemic therapy, or active surveillance). 
+ArteraAI Prostate is intended to utilize WSIs acquired from an FDA-cleared interoperable 
+scanner with which ArteraAI Prostate has been authorized for use or a 510(k)-cleared scanner 
+that has been assessed in accordance with the Predetermined Change Control Plan (PCCP) for 
+qualifying additional interoperable scanners. 
+B Special Conditions for Use Statement(s): 
+Rx - For Prescription Use Only 
+Warnings 
+1. The ArteraAI Prostate should be used in conjunction with a complete standard of care 
+evaluation. 
+2. The ArteraAI Prostate patient report is to be utilized by trained physicians after being 
+released by the pathology laboratory user. 
+3. The ArteraAI Prostate results correctness is based on the quality requirements of the slide 
+images and appropriate whole slide imaging scanner usage. 
+4. Ensure proper traceability of the scanned images to the patient using an anonymized 
+patient ID. 
+ 
+Please refer to the labeling for a complete list of warnings and precautions. 
+ 
+ 
+ 
+C Special Instrument Requirements:
+Philips Ultra Fast Scanner (DEN160056)
+
+Device/System Characteristics:
+
+A Device Description:
+
+ArteraAI Prostate is a software only device that utilizes deep learning algorithms developed with
+WSI of H&E-stained prostate needle biopsies to assess risk of distant metastasis and prostate
+cancer specific mortality. The software performs an algorithmic assessment of features extracted
+from WSIs using self-supervised learning. ArteraAI Prostate consists of one algorithm,
+comprised of multiple building block models that intake image data to calculate ArteraAI raw
+scores. These raw scores are used to estimate risk categories (High, Intermediate, Low) for 10-
+year risk of DM and PCSM. The algorithm is locked; it is not a continuous learning (continual
+machine learning model) algorithm.
+
+ArteraAI Prostate includes the ArteraAI Platform (which includes the sub-components ArteraAI
+Web Portal and ArteraAI Back-End) and ArteraAI Prostate (which includes the sub-components
+ArteraAI Image Converter and the ArteraAI AI Engine). The ArteraAI Prostate interacts with the
+ArteraAlI Platform. The functions of the above components are provided in the Table 1 below.
+
+Table 1. ArteraAI Prostate Sub-Components Overview
+
+Sub-Component Description
+ArteraAI Platform
+ArteraAI Web Portal | Allows users to interact with the platform to perform the
+following functions:
+1. Select the test to be performed.
+
+2. Input data.
+
+3. Pass data to the Back-End component.
+
+4. Receive report generated for the given patient ID.
+
+5. Manage records from the previously executed tests.
+
+6. Access instructions for use and labeling information.
+The sub-component does not modify the data or take any action
+
+other than transmitting it to the back end.
+
+ArteraAI Back-End | Manages the task execution of other components and performs
+the following functions:
+
+1. Send and retrieve data associated with a given ID to/from
+the database.
+
+2. Start Image Converter jobs and pass the location of slide
+images to the Image Converter.
+
+DEN240068 - Page 3 of 24
+
+Sub-Component Description
+
+ArteraAI Platform
+
+3. Start AI jobs and pass location of slide images to the AI
+Engine.
+4. Compile PDF reports.
+5. Manage user authentication.
+The sub-component does not modify the data or take any action
+other than transmitting it to the AI Engine and Image Converter
+and populate the PDF report with results from the AI Engine.
+
+ArteraAI Prostate
+
+ArteraAI Image Converts images to a format usable by the AI Engine (iSyntax to
+Converter TIFF).
+
+ArteraAI AI Engine | Includes the AI/ML algorithm and performs the evaluation of
+WSIs that are uploaded and provides the device output as
+described in the intended use.
+
+Device Input:
+The only input to the device is WSIs of H&E-stained prostate needle biopsy. WSIs are
+
+generated from the FDA cleared Philips Ultra Fast Scanner with below Settings:
+Magnification: 40x
+Resolution: 0.25 um/pixel
+Compression: Proprietary of Philips
+File format: iSyntax, Philips proprietary file format with either RAW or iSyntax
+compression.
+
+All WSIs from prostate cancer biopsy slides with the same highest Gleason grade determined
+by the pathologist are uploaded to the ArteraAI web portal which are then analyzed by the
+ArteraAI Prostate device. The ArteraAI Prostate device initially calculates a raw score for a
+patient. Then two cutoffs C1 and C2 are applied to the raw score for determination of the
+ArteraAI Prostate risk categories:
+
+Raw Score > C2, then category=High
+C1<Raw Score <C2, then category=Intermediate
+Raw Score <C1, then category=Low
+
+The highest ArteraAI Prostate risk category is provided in the patient report.
+
+Device Output:
+The test output is a patient specific report, which includes the following:
+
+DEN240068 - Page 4 of 24
+
+DEN240068 - Page 5 of 24 
+ 
+• 10-year ArteraAI Prostate Categorical Risk for Distant Metastasis (High, 
+Intermediate, Low) 
+• Individual 10-year risk for Distant Metastasis (Low and Intermediate) 
+• 10-year ArteraAI Prostate Categorical Risk for Prostate Cancer Specific Mortality 
+(PCSM) (High, Intermediate, Low) 
+The ArteraAI Prostate patient report is intended to be interpreted by the physician to aid in 
+understanding the risk of DM or PCSM in the prostate cancer patient. The results are 
+provided to support risk-based decisions within the recommended professional guidelines. 
+ 
+B Principle of Operation 
+ 
+ArteraAI Prostate is intended to be operated within a pathology laboratory with digital scanning 
+capabilities. The ArteraAI Prostate workflow is depicted in Figure 1 below. 
+ 
+Figure 1. ArteraAI Prostate Workflow 
+ 
+ 
+The slide review and image selection procedure for uploading to the ArteraAI web portal is as 
+follows: 
+
+DEN240068 - Page 6 of 24 
+ 
+ 
+1. ArteraAI Prostate is performed on WSI images of prostate core biopsy specimen after a 
+patient’s diagnosis of prostate cancer per standard of care. A qualified pathologist must 
+have already determined that prostate cancer is present in the patient prostate core biopsy 
+specimen. ArteraAI Prostate is intended for use only with slide images that contain non-
+metastatic prostate cancer. If there is no prostate cancer in any of the biopsy cores, 
+ArteraAI Prostate should not be used. 
+2. The pathologist will identify the WSI(s) of the biopsy specimen containing the highest 
+Gleason score. The WSIs are obtained using the FDA-cleared Philips Ultra Fast scanner 
+at 40x magnification in accordance with the scanner’s Instructions for Use. 
+3. The WSIs are reviewed to verify that the image is not blurry, no defects are present and 
+the whole tissue region is included in the image. Additional image and other related 
+quality control steps are performed per the ArteraAI Prostate Instructions for Use. 
+4. The WSI(s) and a unique patient identifier are entered as data inputs to the ArteraAI web 
+portal that is then transferred to Artera’s back-end infrastructure. The patient identifier is 
+intended to provide end-to-end traceability while protecting patient health information 
+privacy. 
+5. During the WSI transfer process, a web worker (thread) which is a web browser feature, 
+is used to manage the upload of the WSI to parallelize the data transfer. This allows the 
+image and other data upload to proceed in the background, allowing the operator to 
+continue interacting with the system without interruption. 
+6. ArteraAI Prostate uses the uploaded WSI(s) as input. Additional clinical data, if entered 
+into the web portal, are not used as an input to ArteraAI Prostate but are only for the 
+purposes of including this information in the ArteraAI Prostate Test Report. 
+7. ArteraAI Prostate produces a test report that summarizes the ArteraAI Prostate results 
+and transfers the test report to the pathology laboratory via the ArteraAI web portal. 
+8. The pathologist will confirm the presence of cancer within the uploaded WSI, review and 
+approve the report in accordance with the local laboratory procedures and release the test 
+report to the requesting clinician. 
+ 
+C. ArteraAI Prostate Prognostic Model Development 
+ 
+The AI algorithm used in the ArteraAI Prostate was developed using deep learning machine 
+learning algorithms trained on WSIs of H&E- stained prostate needle biopsy slides from 
+multiple, multi-center, prospective randomized controlled clinical trials and clinical studies to 
+assess 10-year risk of DM and PCSM. As indicated in the Table 2 below the datasets included a 
+representative spectrum of cases with diagnostic variability including a range of Gleason scores, 
+tumor stages. The model was trained on the data summarized in Table 2 below using the ground 
+truth of actual metastasis or prostate cancer specific mortality events experienced by the patients 
+in the trials from which the data is extracted. There were 1,133 distant metastasis events and 931 
+prostate cancer specific mortality events in the dataset used to train the model. Additional 
+information about training dataset is presented in Table 2 below: 
+ 
+ 
+ 
+ 
+Table 2. Characteristics of Training Dataset
+
+Name
+Contempo
+Total © Canary RTOG?- RTOG- RTOG- RTOG- RTOG- RTOG- RTOG- RTOG- STAMPE rary
+aad = PASS 0126 0415 0521 «= 9202,-—S's«9408~=—S—«é3—i«i902—Ss—=—iéiSs—<Ct«é‘éiSE; ae
+10000 = N=97]' N=1110' N=714' N=351' N=125I' N=1721! N=946' N=335' N=981' N=1580! Cohort A
+N=
+Treatment Per
+Protocol?
+as’ on) (100%) 00%) |0(0%) (0(0%) (00%) |0(0%) 010%) |0(0%) 010%) 000%) 0)
+2,697 1110714 873
+RT*-only (27%) 0 (0%) (100%) | (100%) 0(0%) (00%) (51%) 0(0%) 0(0%) (0(0%) (00%) (0)
+2.898 619 848 946 485
+RI+SEADT! (59, 00%) 00%) |0(0%) 00%) Choe — Cagney | ci00%) 2%) 4g) 00%) 00)
+RT+IT-ADT® (50%) 0(0%) |0(0%) (0(0%) |0(0%) |0(0%) (000%) |0(0%) |0(0%) (1%) 00%) |o~
+RT+LEADT’ 98%) 00%) |0(0%) |0(0%) (ase) (1%) 0(0%) — |0 (0%) (31%) 000%) (00%) (0%
+RT+LEADT+ 344 181 163
+Ct (3.5%) 0(0%) (0(0%) (0(0%) (52%) 0(0%) (0(0%) (0(0%) (49%) 0(0%) (000%) (0)
+791 791
+ADT+/-RT (79%) 0(0%) |0(0%) 00%) 00%) 00%) 00%) 00%) 00%) 00%) oy 00)
+ADT + Chemo +/- 237 237
+Bat AOE WS gg) (010%) (000%) 000%) 000%) 000%) 00%) 00%) 00%) 00%) 0K
+Missing 40 0 0 0 0 0 0 0 0 0 0 40
+Age at time of
+Tae at Aime oF izati
+on
+69 63 7i 68 66 70 7i 70 66 71 68 64
+Median (Ql - Q3) (6473) |(58-67) |(65-74) |(62-73) (59-72) |(66-74) |(66-74) \(65-74) |(60-71) |(65-74) |(63-72) |(58-68)
+Min - Max 33-91 39-81 (33-87 45-84 48-83 43-88 147-91 144-87 42-81 46-88 41-86 |46-74
+Race
+; 1316 107 153 334 236 166
+menican (1305) __|68(7-0%) 115 (10%) (q50q) 34-7) |a906) _|ca9%) ase) 9? C7) arm) 0") _| 11.28%)
+; 6.171 866 960 584 306 1065. 1314 653 230 714
+White (68%) | (89%) __|(86%) (82%) (87%) | (85%) (76%) (69%) (69%) (79%) 24) 2 (63%)
+Ort 3% 37 B.8%) |21 (1.9%) 15 2.19%) |8 (2.3%) | 27 (2.2%) |70 (4.1%) |51 (5.4%) | 12 (3.6%) 40 (4.1%) |0(0%) | 4 (10%)
+ipakeree! (ies) 0.0%) | 14(1.3%) 8 (1.1%) |3(0.9%) |6(0.5%) |3(0.2%) 6 (0.6%) |1(03%) |1(0.1%) (100%) 0 (0%)
+PSA (ng/mL) at
+time of biopsy/
+Audlem
+ian (Q1 -93) 10461- /50G9- |76G4- [55@4- /15.7(73-/201 010/81 G8- (234026 /22905-|109 68-/40059 62 47-
+Median (Q1-Q3) 555) 16.6) 106) 71) 377) —‘|-397) |117) ~—'|-360) 407) (150) —‘|-803) 109)
+Min - Max 5870.0 03-195 |0.1-199 |0.1-10.0 M450 ooo 0.1-20.0 |21-97.6 18-964 06-729 3 8700 2.6-619
+Missing 10 0 0 0 0 0 0 0 0 10 0 0
+Tumor Stage
+5267 (964 952 671 1385 210 126 800
+Tr T?a (53%) __|(99%) (86%) (94%) 147 G34) 006) (ge, (2%) 38%) (82%) «(8 9%) 34 85%)
+1971 158 134 565 336 398 101 123 101
+Tee (20%) | 7 0-7) | (gag) 43. 6.0%) | 3904) | (450%) 20%) +~—«|(42%) ~—«| (30%) ~—=«(13%) ~—«(6.4%) «| 13%)
+442 184 138
+TBa Ga.aye) (00%) 000%) 00%) 45.13%) |S. 000%) 5.) |S0(15%) (250.5%) |00%) 0 0%)
+T3b-T4 Came) 00%) 000%) 000%) |55 (16%) |70. 000%) te (587%) [33.4% | ore 12.5%)
+Missing yD 0 0 0 0 0 0 0 0 0 2 0
+Gleason Grade
+3866. (894 169 713 472 1049255 IB
+; (39%) |(92%) —_|(15%) (100%) 0 (0%) (40%) |(62%) | (27%) 0 (0%) (28%) 29 (1.8%) | 12 (30%)
+
+DEN240068 - Page 7 of 24
+
+
+2.147 676 242 309 254 371
+
+118
+
+2 (22%) 77 (7.9%) (61%) 0(0%) |34 (9.7%) (21%) (18%) (27%) 55 (16%) (38%) (7.4%) 11 (28%)
+2/3 52 (0.5%) |0(0%) | 1(<0.1%) 0(0%) |1(0.3%) |25(2.1%) |10 (0.6%) 11 (1.2%) |0(0%) |4(0.4%) 0(0%) |0(0%)
+3 1,188 0 (0%) 264 0(0%) |22 (6.3%) | 132 (11%) 195 155 56 (17%) 224 175 (11%) | 5 (13%)
+
+(12%) (24%) ; (9.2%) | (16%) (23%)
+4 (ioe) 0(0%) (0%) (0(0%) |110(31%) 13%) (63%) a7) 115 (34%) 77 (7.8%) 7%) 6 (15%)
+1.459 184 141 109 109 $33
+5 (15%) 0(0%) |0(0%) (0(0%) (52%) (12%) 45 (2.7%) (12%) 33%) 32 (3.3%) (53%) 6 (15%)
+Missing 128 0 0 1 0 82 39 1 0 0 5 0
+NCCN risk group
+2,091 $28 670 577
+Low (21%) (85%) 0 (0%) (94%) 0(0%) |0(0%) (34%) 0(0%) |0(0%) (6(0.6%) |0(0%) |10(25%)
+. 3381 143 1,110 on |233 946 154 717
+Intermediate (34%) (15%) | (100%) 40 (5.6%) |1 (0.3%) (19%) (56%) | (16%) 1 (0.3%) (74%) 19 (1.2%) | 17 (43%)
+. 4.469 350 1,001 159 792 334 250 1,570
+a (45%) 00%) = 0.0%) ~— 0.0%) (100%) (81%) 9.5%) —|(84%) — |(100%) (26%) (99%) —| 13. 3%)
+Missing 68 0 0 4 0 17 39 0 0 8 0 0
+Distant Metastasis
+ram 8.836 966 1,017 709 281 982 1,580 753 292 933 1,323 00
+(89%) (99%) (92%) |(99%) (80%) |(78%) (92%) |(80%) |(87%) (95%) | (83%)
+1,133 269 141 193 266
+Yes (11%) __|9.0-5%) | 93 B.4%) |5.(0.7%) |70(20%) [oy 4) |g n%6) |c20%) | 43-13%) 48.49%) J 7—4,) 00)
+Missing 40 0 0 0 0 0 0 0 0 0 0 40
+
+Cancer-Specific
+
+Mortality
+No 8.067 00 1,050 711 305 996 1,604 716 305 951 1,369 00
+
+(90%) (95%) |(100%) |(87%) (80%) |(93%) (82%) |(91%) |(97%) |(86%)
+255 117 170 220
+Yes 931 (10%) |0 (-) 60 (5.4%) |3 (0.4%) | 46 (13%) (20%) (6.8%) (18%) 30 (9.0%) |30 (3.1%) (14%) oO
+Missing 1.011 971 0 0 0 0 0 0 0 0 0 40
+
+Follow-up time of
+
+the censored (year)
+
+. 8.7(6.0- |9.6(7.1- 13.2 (11.7 6.0(5.1- |10.5(9.5- 17.6 (9.1-|15.1 (7.3 - 13.8(7.2-|10.0(9.1-/93(82- 61(5.1-
+ss 11.8) 11.8) -145) |6.9) 11.6) 19.7) 17.9) 17.5) 11.8) 10.5) 7.5) -
+Min - Max 0.0-24.8 |0.3-248 |0.0-17.7 03-85 |0.2-129 04-22.0 |02-219 0.0-20.0 |04-133 00-124 |18-119 |-
+
+In (%). Note that some percentages may not add up to a hundred percent due to rounding: Treatment Per Protocol (e.g.. randomization assignment): 3
+
+Active Surveillance; * Radiation Therapy: ° Short Term Androgen Deprivation Therapy; ° Intermediate Term Androgen Deprivation Therapy: ’ Long Term
+
+Androgen Deprivation Therapy; ® Zoledronic Acid: ° Abiraterone: }° Enzalutamide; " Radiation Therapy Oncology Group
+
+D. Software and Cybersecurity
+
+ArteraAI Prostate software documentation and software verification and validation testing
+demonstrate that the device followed all recommendations for basic documentation level
+
+as outlined in the FDA guidance document, “Content of Premarket Submissions for
+Device Software Functions,” issued on June 14, 2023. A description of the testing
+protocols, including pass/fail criteria, and report of results was provided for the
+
+verification and validation activities and all testing results met design specifications and
+
+passed the acceptance criteria.
+
+ArteraAI Prostate cybersecurity documentation demonstrated that the device met the
+cybersecurity requirements as outlined in Section 524B of Federal Food, Drug, and
+
+Cosmetic Act (FD&C Act). This includes a threat model, software bill of materials, data
+security traiming, validation and mitigation of cybersecurity risks, cyber risk management,
+
+labeling, cyber testing, and post market cyber vulnerabilities and other information for
+safeguarding the algorithms.
+
+DEN240068 - Page 8 of 24
+
+DEN240068 - Page 9 of 24 
+ 
+V Standards/Guidance Documents Referenced: 
+ 
+1. Guidance for the Content of Premarket Submissions for Device Software 
+Functions; June 2023 
+2. CLSI document EP12-Ed3: Evaluation of Qualitative, Binary Output 
+Examination Performance; March 2023 
+3. Cybersecurity in Medical Devices: Quality System Considerations and 
+Content of Premarket Submissions; September 2023 
+4. The 510(k) Program: Evaluating Substantial Equivalence in Premarket 
+Notifications [510(k)]; July 2014 
+5. Guidance for Industry and FDA Staff: De Novo Classification Process 
+(Evaluation of Automatic Class III Designation); October 2021 
+6. Acceptance of Clinical Data to Support Medical Device Applications and 
+Submissions Frequently Asked Questions; February 2018 
+7. Guidance for Industry and Food and Drug Administration Staff - Factors to Consider 
+When Making Benefit-Risk Determinations in Medical Device Premarket Approval 
+and De Novo Classifications; August 2019 
+8. Guidance for Off-the-Shelf Software Use in Medical Devices; August 2023 
+9. ISO 14971 Third Edition 2019-12 Medical devices - Application of risk management to 
+medical devices 
+10. IEC 62304 Edition 1.1 2015-06 (2015). Medical device software – Software life cycle 
+processes 
+11. IEC 62366-1 Edition 1.1 2020-06 CONSOLIDATED VERSION – Medical devices – 
+Part 1: Application of usability engineering to medical devices 
+ 
+VI Performance Characteristics: 
+ 
+A. Analytical Performance: 
+ 
+The precision of ArteraAI device was evaluated in a between-site reproducibility study which 
+was performed at three laboratory sites in the United States. At each site, slides were scanned by 
+a single operator on a Philips Ultra Fast scanner at 40x objective, with one run per day and five 
+replicates per run, over five non-consecutive days (total number=15). Fifty-two samples 
+(including 6 borderline samples based on ArteraAI Prostate raw score cut-offs) were included in 
+the between-site reproducibility study and these samples were selected from patients with an age 
+at biopsy from 55 years and above, Gleason score 6 to 10, clinical stage T1 to T3, and spanning 
+the low-, intermediate-, and high-risk categories of the device output. The sample characteristics 
+are provided in Table 3 below. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Table 3. Characteristics of Samples Used in Analytical Studies
+
+Characteristic N=52
+Age (year), Median, (Min, Max) 66, (55, 86)
+PSA (ng/mL), Median, (Min, Max) 6.95, (1.14, 577.42)
+Tumor Stage, n (%)
+
+Tl 35.0 (67.3%)
+T2 15.0 (28.8%)
+T3 2.0 (3.8%)
+Gleason Grade Group, n (%)
+
+GG 1 14.0 (26.9%)
+GG 2 17.0 (32.7%)
+GG 3 11.0 (21.2%)
+GG4 5.0 (9.6%)
+GG 5 5.0 (9.6%)
+NCCN Risk Category, n (%)
+
+Very Low/Low 11.0 (21.2%)
+Intermediate 31.0 (59.6%)
+High/Very High 10.0 (19.2%)
+ArteraAI Risk Group (Case-Level Mode) n (%)
+
+Low Risk 17.0 (32.7%)
+Intermediate Risk 20.0 (38.5%)
+High Risk 15.0 (28.8%)
+Borderline Group (Case-Level Mean Within Borderline
+Threshold), n (%)
+
+Borderline 6.0 (11.5%)
+Non-Borderline 46.0 (88.5%)
+n (%). Note that some percentages may not add up to a hundred percent due to
+rounding
+
+Summary of Analytical Validation Study Results:
+
+a. Analysis of numeric values of the raw score was performed according to CLSI EP05-A3:
+Evaluation of Precision of Quantitative Measurement Procedures, 3rd Edition.
+Within-laboratory, between-site and reproducibility were calculated; in addition, a
+qualitative analysis (percent of each ArteraAI categories among 15 replicates) was
+performed and results of these analyses are presented in Table 4 below.
+
+b. Analysis of 10-year DM values for cases with Low- and Intermediate- risk categories was
+also performed according to the CLSI EP05-A3. Within-laboratory, between-site and
+reproducibility were calculated; in addition, a qualitative analysis (percent of each
+ArteraAI categories among 15 replicates) was performed and results of these analyses are
+presented in Table 5S.
+
+c. For ArteraAI raw scores, the %CV for the within-site precision (the same scanner on
+different days) ranged from 0.1% to 2.8%; the %CV for the between-site precision ranged
+from 0.0% to 6.0% and %CV for reproducibility ranged from 0.3% to 6.1%.
+
+DEN240068 - Page 10 of 24
+
+Table 4. Within-Site Precision and Reproducibility of ArteraAI Raw Score
+
+d. For ArteraAI DM scores, the %CV for the within-site precision (the same scanner on
+
+different days) ranged from 0.5% to 5.7%; the %CV for the between-site precision ranged
+from 0.0% to 12.3% and %CV for reproducibility ranged from 1.0% to 12.3%.
+
+= Percent Category Agreement
+sae| oe | Bors | eh serene
+
+“ ae sD “cv | sp | wcv | sp wcv | site | site2 | sites | Percent | | Percent =
+1 0.185 Low Non-Borderline | 0.001806 | 1.0 | 0.004039 | 22 | o.os42s | 24 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+2 0.205 Low Non-Borderline | 0.001309 | 06 | 0.002012 | 10 | o.02400 | 12 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+3 0212 Low Non-Borderline | 0.001271 | 06 | 0.00407 | 26 | o.oossss | 26 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+4 0214 Low Non-Borderline | 0.000956 | 04 | 0.007615 | 36 | 0.007675 | 36 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+5 0219 Low Non-Borderline | 0.001893 | 09 | 0.007039 | 32 | 0.007299 | 33 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+6 0.226 Low Non-Borderline | 0.004204 | 19 | 0.007521 | 33 | o.oosss: | 38 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+7 0.226 Low Non-Borderline | 0.000857 | 04 | 0.001573 | 07 | ooo171 | o8 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+8 0.229 Low Non-Borderline | 0.002214 | 1.0 | 0.000000 | 00 | ooo2214 | 1.0 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+9 0.230 Low Non-Borderline | 0.002779 | 12 | 0.005070 | 22 | o.oos7i | 25 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+10 0.238 Low Non-Borderline | 0.001154 | 05 | 0.002927 | 12 | ooo3i4s | 13 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+n 0.242 Low Non-Borderline | 0.001742 | 0.7 | 0.000497 | 02 | oooisi2 | 07 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+n 0.265 Low Non-Borderline | 0.001443 | 05 | 0.001743 | 07 | 0.002263 | 09 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+B 0.282 Low Non-Borderline | 0.002107 | 0.7 | 0.003652 | 13 | ooogs | 15 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+4 0.289 Low Non-Borderline | 0.002227 | 08 | 0.005834 | 20 | 0.006244 | 22 | 1000% | 100.0% | 100.0% | 100% 0% 0%
+15 0.290 Low Non-Borderline | 0.003115 | 11 | 0.003817 | 13 | 0.004927 | 1.7 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+16 0303 Low Borderline | 0.001772 | 0.6 | o.oosogs | 20 | o.0624s | 21 | 100.0% | 100.0% | 20.0% B% 27% 0%
+17 0.306 Low Borderline | 0.001559 | 05 | 0.003432 | 11 | 0.003769 | 12 | 200% | 60.0% | 100.0% 60% 40% 0%
+
+0312 | Intermed Border! ooosess | 28 | oooiser | os | ooossio | 28 | so0% | g00% | 1000% B% 87% 0%
+
+0314 | Intermed Border! ooo1o71 | 03 | 0.009040 | 32 | 0.009998 | 32 | 100.0% | 1000% | 0.0% 33% 67% 0%
+
+0325 | Intermed Non-Borderl 0.002732 | os | 000000 | 00 | 0.002732 | os | 100.0% | 100.0% | 100.0% 0% 100% 0%
+21 0328 | Intermed Non-Borderl 0.001701 | os | oo19si7 | 60 | oo19s90 | 61 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+n 0349 | Intermed Non-Borderl 0.003322 | 10 | 0013573 | 39 | 0013974 | 40 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+3B 0350 | Intermed Non-Borderl 0.002170 | 06 | 0001723 | os | 0002771 | os | 100.0% | 100.0% | 100.0% 0% 100% 0%
+4 0352 | Intermed Non-Borderl o.oosis7 | 12 | 0003820 | 11 | ooosess | 16 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+25 0355 | Intermed Non-Borderl 0.001203 | 03 | oooses1 | 16 | 0.005777 | 16 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+6 0371 | Intermed Non Border! oooisss | 05 | 0001776 | 05 | 0.002636 | 07 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+7 0371 | Intermed Non-Borderl o.oo1099 | 03 | 002040 | 05 | 0.002317 | 06 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+28 0384 | Intermed Non-Borderl 0.001453 | 04 | 0005302 | 14 | ooosses | 15 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+
+DEN240068 - Page 11 of 24
+
+
+Percent Category Agreement
+
+Risk Group Borderline Category Call Mode
+Sample} Raw | (Case-Level Cases
+
+0390 | Intermediate | Non-Borderline | 0.005359 | 14 | 0.004235 | 11 | 0.006831 | 18 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+
+0397 | Intermediate | NonBorderline | 0.001491 | 04 | o.00so10 | 13 | 0.005227 | 13 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+31 0.400 | Intermediate | Non-Borderline | 0.001195 | 03 | 0.003167 | 08 | 0.003385 | 08 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+32 0.407 | Intermediate | Non-Borderline | 0.001038 | 03 | 0.001365 | 03 | ooo171s | 04 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+33 0413 | Intermediate | Non-Borderline | 0.002663 | 06 | 0.003802 | 09 | 0.004642 | 11 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+34 0.420 | Intermediate | Non-Borderline | 0.002113 | 05 | oo14e43 | 35 | oo14795 | 35 | 100.0% | 100.0% | 40.0% 0% 80% 20%
+35 0.426 | Intermediate | Non-Borderline | 0.004043 | 1.0 | 0.000000 | 00 | 0.004043 | 10 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+36 0.436 | Intermediate Borderline 0.002847 | 07 | oo1gss | 34 | oo1si3s | 35 | g00% | 1000% | 0.0% 0% 60% 40%
+37 0.438 | Intermediate Borderline 0.002632 | 06 | 0006176 | 14 | ooos714 | 15 | 1000% | so0% | 0.0% 0% 60% 40%
+38 0.445 High Non-Borderline | 0.001581 | 04 | 0.007081 | 16 | 0.007255 | 16 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+39 0.448 High Non-Borderline | 0.004839 | 11 | 0.003849 | 09 | 0.006193 | 14 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+40 0.461 High Non-Borderline | 0.001674 | 04 | 0.014430 | 31 | oo14s27 | 31 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+4 0472 High Non-Borderline | 0.001756 | 04 | 0.004479 | o9 | o.ossi1 | 1.0 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+2 0.487 High Non-Borderline | 0.004797 | 10 | o.0o7s14 | 15 | o.oogsis | 18 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+B 0.507 High Non-Borderline | 0.001724 | 03 | o.ooissi | 04 | 0.002522 | o5 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+44 0513 High Non-Borderline | 0.002262 | 04 | 0.005683 | 11 | o.oos11s | 12 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+45 0.548 High Non-Borderline | 0.004224 | 08 | o.oo4s49 | 09 | 0.006431 | 12 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+46 0571 High Non-Borderline | 0.002129 | 04 | 0.003163 | 06 | 0.003813 | 0.7 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+47 0587 High Non-Borderline | 0.000962 | 02 | o.004616 | o8 | o.oo471s | o8 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+48 0.601 High Non-Borderline | 0.001474 | 02 | 0.002438 | 04 | o.oo2s49 | 05 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+49 0.619 High Non-Borderline | 0.000929 | 02 | 0.003225 | 05 | 0.003356 | o5 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+50 0.707 High Non-Borderline | 0.001207 | 02 | o.oosisa | 06 | 0.004326 | 06 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+51 0.717 High Non-Borderline | 0.000674 | 0.1 | 0.001893 | 03 | 0.002009 | 03 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+2 0.739 High Non-Borderline | 0.005590 | 08 | 0.006197 | 08 | o.00g34s | 11 | 100.0% | 100.0% | 100.0% 0% 0% 100%
+
+nm: 52
+
+DEN240068 - Page 12 of 24
+
+
+Table 5. Within-Site Precision and Reproducibility of ArteraAI Prostate DM Risk
+
+_—_ . Reproducibility Percent Category Agreement
+es |l ms [ese pec a
+Level Mode)
+sp |ecv | sp |ecv | sp |ocv | siter | site2 | sites | Percent | | Percent =
+1 0.022 Low Non-Borderline | 0.000238 | 11 | 0.000530 | 25 | o.000ss1 | 27 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+2 0.024 Low Non-Borderline | 0.000193 | 08 | 0.000299 | 12 | 0.000356 | 15 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+3 0.025 Low Non-Borderline | 0.000199 | 08 | 0.000847 | 33 | 0.00087 | 34 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+4 0.026 Low Non-Borderline | 0.000153 | 06 | 0.001217 | 47 | 0.001226 | 47 | 100.0% | 100.0% | 1000% |} 100% 0% 0%
+5 0.027 Low Non-Borderline | 0.000319 | 12 | ooo1ss | 43 | ooo1ss | 45 | 100.0% | 100.0% | 100.0% |} 100% 0% 0%
+6 0.028 Low Non-Borderline | 0.000783 | 28 | 0.001298 | 47 | ooo1s16 | 55 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+7 0.028 Low Non-Borderline | 0.000144 | 05 | 0.000266 | 10 | 0.000303 | 11 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+8 0.028 Low Non-Borderline | 0.000381 | 14 | 0.000000 | 00 | 0.000381 | 14 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+9 0.028 Low Non-Borderline | 0.000478 | 1.7 | 0.000874 | 31 | 0.000996 | 35 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+10 0.030 Low Non-Borderline | 0.000206 | 07 | 0.000533 | 18 | 0.000571 | 19 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+ul 0.031 Low Non-Borderline | 0.000324 | 11 | 0.000092 | 03 | 0.000337 | 11 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+R 0.035 Low Non-Borderline | 0.000308 | 09 | 0.000371 | 11 | 000082 | 14 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+1B 0.039 Low Non-Borderline | 0.000495 | 13 | 0.000862 | 22 | 0.000994 | 26 | 100.0% | 100.0% | 1000% | 100% 0% 0%
+4 0.041 Low Non-Borderline | 0.000561 | 14 | 0.001442 | 35 | o001s47 | 38 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+15 0.041 Low Non-Borderline | 0.000797 | 19 | 0.000960 | 23 | 0.001247 | 30 | 100.0% | 100.0% | 100.0% | 100% 0% 0%
+16 0.044 Low Borderline | 0.000476 | 11 | 001619 | 37 | ooo168s | 38 | 1000% | 1000% | 200% 3% 27% 0%
+17 0.045 Low Borderline | 0.000427 | 09 | 0.000929 | 21 | o.001023 | 23 | 200% | 60.0% | 100.0% 60% 40% 0%
+18 0.047 | Intermed Border 0.000314 | 07 | o.00r804 | 59 | 0002822 | s9 | 100.0% | 1000% | o0% 33% 67% 0%
+19 0.047 | Intermed Border 0.002657 | 57 | 0.000407 | 09 | oooress | ss | 800% | so0% | 100.0% B% 87% 0%
+20 0.051 | Intermed Non-Borderline | 0.000835 | 1.7 | 0.000000 | 00 | 0.000835 | 17 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+21 0.052 | Intermed Non-Borderl 0.000520 | 10 | 0.006351 | 123 | 0.006372 | 123 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+n 0.059 | Intermed Non-Borderl 0.001271 | 22 | 0004875 | 83 | 0.00038 | 86 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+3B 0.059 | Intermed Non-Borderl 0.001542 | 26 | 0.001350 | 23 | 0.002050 | 35 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+24 0.059 | Intermed Non-Borderl 0.000765 | 13 | 0.000608 | 10 | 0.000977 | 17 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+25 0.061 | Intermed Non-Borderline | 0.000428 | 07 | 0.002067 | 34 | oooz1 | 35 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+6 0.066 | Intermed Non-Borderline | 0.000774 | 12 | 0.000702 | 11 | ooo104s | 16 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+7 0.067 | Intermed Non-Borderline | 0.000435 | 0.7 | 0.000812 | 12 | 0.000921 | 14 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+28 0.072 | Intermed Non-Borderline | 0.000631 } 09 | 0.002338 | 32 | 0.002422 | 34 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+29 0.074 | Intermed Non-Borderl 0.002295 | 31 | o0o1s34 | 25 | 0.002038 | 39 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+30 0.078 | Intermed Non-Borderl 0.000682 | 09 | 0.002326 | 30 | 0.002424 | 31 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+31 0.079 | Intermed Non-Borderl o.o00s6s | 07 | 0.001490 | 19 | 0.001504 | 20 | 100.0% | 100.0% | 100.0% 0% 100% 0%
+
+DEN240068 - Page 13 of 24
+
+
+Within Site Between-Site ar Results based on Case-Level Percent Category Agreement Results
+on
+/ArteraAl Risk Clotal) Category Call Mode
+Sample Mean Group (Case-_ | Borderline Cases
+» Percent Percent Percent
+sD %~cv sD %~Cv sD wcv | siter | site2 | sites Tn ry
+32 0.082 Intermediate | Non-Borderline | 0.000506 | 06 | 0.000665 | og | 0.000836 | 1.0 | 1000% | 1000% | 100.0% 0% 100% 0%
+3 0.085 Intermediate | Non-Borderline | 0.001342 | 16 | 0.001908 | 22 | 0.002332 | 27 | 1000% | 1000% | 100.0% 0% 100% 0%
+34 0.089 Intermediate | Non-Borderline | 0.001160 | 13 | 0.007888 | 8s | 0.007972 | 89 | 1000% | 1000% | 40.0% 0% 80% 20%
+35 0.092 Intermediate | Non-Borderline | 0.002190 | 24 | 0.000000 | 00 | o.o02180 | 24 | 1000% | 1000% | 100.0% 0% 100% 0%
+36 0.098 Intermediate Bondestine 0.001628 | 1.7 | 0.008692 | s9 | 0.008943 | 90 | 00% | 1000% | 0.0% 0% 60% 40%
+37 0.099 Intermediate Bondestine 0.001563 | 16 | 0.003636 | 3.7 | 0.003958 | 40 | 100.0% | soo% | 0.0% 0% 60% 40%
+
+a 37
+
+B_ Clinical Performance:
+
+The clinical performance of the ArteraAI Prostate device was evaluated in a retrospective clinical
+study which included a total of 886 patients across three sites in the US. The dataset for pivotal
+clinical performance study included patients with non-metastatic prostate cancer diagnosed since
+2005 without clinically or pathologically defined metastases. Patients across 3 US sites were
+considered eligible if age at date of biopsy was 55 years of age and older with clinical T-stage
+T1-T4 (Tla, T1b, Tle, T1, T2a, T2b, T2c, T2, T3a, T3b, T3c, T4a, T4b, T4c, T4), baseline
+median PSA value closest to the biopsy were 6.2 ng/mL, and Gleason score at diagnosis was 6-
+10. The intended patient should also have been a candidate for curative intent management
+(surgery, radiation therapy with or without systemic therapy), or active surveillance. Patients
+were required to have non-metastatic prostate cancer and at least one H&E slide containing at
+least one FFPE biopsy core with the highest Gleason grade tumor as diagnosed by the
+pathologist. The slides were scanned to a digital image format using the Philips Ultra Fast
+Scanner. Patients with prior or concurrent malignancy (except non-melanoma skin cancer) within
+the 5 years prior to prostate cancer diagnosis, recurring cancer, metastatic disease at diagnosis or
+patients who received only palliative care were excluded from the study resulting in pivotal
+clinical performance cohort of N=886.
+
+The summary of patient characteristics for the pivotal clinical performance study is presented in
+Table 6 below.
+
+DEN240068 - Page 14 of 24
+
+
+Table 6. Summary of Clinical Validation Patient Cohort Characteristics
+
+Variables | Overall N = 886/
+
+Sites, n(%)
+
+Site 1 290 (33%)
+
+Site 2 444 (50%)
+
+Site 3 152 (17%)
+
+Treatment Per Protocol, n(%)
+
+Active Surveillance 314 (36%)
+
+Radiation Therapy 203 (23%)
+
+(With or without Androgen Deprivation Therapy)
+
+Radical Prostatectomy 354 (41%)
+
+Missing 15
+
+Age at time of biopsy
+
+Median (Q1 - Q3) 65 (61 - 70)
+
+Min - Max 55 - 98
+Race, n(%)
+
+Black 72 (8.1%)
+
+White 675 (76%)
+
+Other 133 (15%)
+
+Unknown 6 (0.7%)
+
+PSA (ng/mL) at time of biopsy
+Median (Q1 - Q3) 6.2 (4.6 - 9.6)
+Clinical Tumor Stage, n(%)
+
+Tla 3 (0.3%)
+
+Tlb 1 (0.1%)
+
+Tle 579 (65%)
+
+T2 2 (0.2%)
+
+T2a 178 (20%)
+
+T2b 48 (5.4%)
+
+T2¢ 46 (5.2%)
+
+T3a 20 (2.3%)
+
+T3b 6 (0.7%)
+
+T4 3 (0.3%)
+
+DEN7240068 - Page 15 of 24
+
+Variables | Overall N = 886!
+
+Gleason Grade Group at time of biopsy, n(%)
+
+1 372 (42%)
+2 220 (25%)
+3 132 (15%)
+4 97 (11%)
+5 64 (7.2%)
+Missing 1
+NCCN risk group (3-level), n(%)
+Low 313 (35%)
+Intermediate 358 (40%)
+High 206 (23%)
+N1-32 7 (0.8%)
+Missing 2
+Follow-up time of the censored (year)
+Median (Q1 - Q3) 8.2 (6.2 - 11.2)
+Min - Max 0.1 - 18.7
+
+1n (%). Note that some percentages may not add up to a 100% due to rounding
+Clinically node positive patients, not applicable for NCCN risk grouping
+
+Summary of Clinical Validation Results:
+
+a. 10-Year Risk of DM for ArteraAI Prostate Risk Categories (High, Intermediate, Low)
+
+The prognostic ability of the ArteraAI Prostate was evaluated for 10-year risk of DM.
+The estimates of 10-year risks of DM for ArteraAI Prostate Risk categories along with two-
+
+sided 95%CI are presented in Table 7 and Figure 2 below.
+The results of the pivotal clinical performance study support that:
+
+i. 10-year risk of DM for ArteraAI Prostate Risk category High (28.1%) is statistically
+significantly higher than the overall risk (8.1%) and this difference (20.0%) is clinically
+
+significant.
+
+ul. 10-year risk of DM for ArteraAI Prostate Risk category Low (3.3%), is statistically
+significantly lower than the overall risk (8.1%) and this difference (4.8%) is clinically
+
+significant.
+
+DEN240068 - Page 16 of 24
+
+
+Table 7. 10-Year Risks of DM for Artera AI Prostate Risk Categories
+
+ArteraAI Total Number | Estimated 10-year Risk | Percentage of Patients
+Prostate | Number of of DM (95% CI) * with the Risk
+Risk DM for Category (Total/886)
+Category 10
+years
+
+High 144 30 28.1% (19.4%-37.5%) 16.3%
+
+Intermediate | 214 12 6.6% (3.6%-10.8%) 24.2%
+
+Low 528 13 3.3% (1.8%-5.6%) 59.6%
+
+Total 886 55 Estimated overall risk (95% CI): 8.1% (6.1%-10.4%)
+
+* The estimated 10-year risk of DM and 95% CI were calculated by Kaplan- Meier survival analysis.
+
+Figure 2. Kaplan-Meier curves for 10-Year Risk of DM for ArteraAI Prostate
+Risk Categories (High, Intermediate, Low)
+
+ArteraAI Prostate Categories
+
+1004
+754
+S
+z
+“
+a
+Bs. 504
+2
+a
+2
+54
+——
+a er
+T T Tt T
+o 5 10 15
+Years from the biopsy
+ArteraAl High 144 (0) 26 (30)
+ArteraAl Int 214 (0) 60 (12)
+ArteraAl Low 528 (0) 169 (13)
+Number at risk
+ArteraAl High 28% (19%-37 %)
+
+ArteraAl Int Te (4%e-1 10)
+
+ArteraAl Low 3% (2%-6%)
+
+DEN240068 - Page 17 of 24
+
+b. 10-Year Risk of PCSM for ArteraAI Prostate Risk Categories (High, Intermediate, Low)
+
+The prognostic ability of the ArteraAI Prostate was evaluated for 10-year risk of PCSM.
+Estimates of 10-year risks of PCSM for ArteraAI Prostate Risk categories along with two-
+sided 95%CI are presented in Table 8 and Figure 3.
+
+The results of the pivotal clinical performance study support that:
+
+i. 10-year risk of PCSM for ArteraAI Prostate Risk category High (10.2%), is
+statistically significantly higher than the overall risk (2.3%) and this difference (7.9%)
+is clinically significant.
+
+ii. 10-year risk of PCSM for ArteraAI Prostate Risk category Low (0.6%), is statistically
+significantly lower than the overall risk (2.3%) and this difference (1.7%) is clinically
+significant.
+
+Table 8. 10-year Risk for PCSM for ArteraAI Prostate Risk Categories
+
+ArteraAI Total | Number | Estimated 10-year Risk | Percentage of Patients
+Prostate Number of of PCSM (95% CTI) * with the Risk
+Risk PCSM Category (Total/886)
+Category for 10
+years
+
+High 144 9 10.2% (4.7% - 18.2%) 16.3%
+
+Intermediate | 214 2 1.1% (0.2% - 3.7%) 24.2%
+
+Low 528 2 0.6% (0.1% - 2.0%) 59.6%
+
+Total 886 13 Estimated overall risk (95% CI): 2.3% (1.2% - 3.8%))
+
+* The estimated 10-year risk of DM and 95% CI were calculated by Kaplan- Meier survival analysis.
+
+DEN240068 - Page 18 of 24
+
+DEN240068 - Page 19 of 24 
+ 
+Figure 3. Kaplan-Meier curves for 10-Year Risk of PCSM for ArteraAI Prostate 
+Risk Categories (High, Intermediate, Low) 
+ 
+ ArteraAI Prostate Categories 
+ 
+ 
+c. Subgroup Analysis for 10-Year Risk of DM for ArteraAI Prostate Risk Categories (Low, 
+Intermediate, High) 
+ 
+i. African American Vs Non-African American 
+This subgroup analysis shows that the ArteraAI Prostate risk categories for 10-year risk 
+of distant metastasis outputs are validated between African American and Non-African 
+American patients. A higher 10-year DM risk estimates for African American patients 
+vs non-African American patients for ArteraAI categories High (35.6% vs 27.4%) and 
+Low (9.0% vs 2.9%,) and overall risk (13.5% vs 7.7%) was observed (Table 9). The 
+number of patients from African American patient group was limited (72) and this 
+should be taken in consideration when using the risk estimates provided by ArteraAI 
+Prostate for African American patients. 
+ 
+ 
+ 
+ 
+ 
+ 
+
+Table 9. 10-year Risk of DM for African American Patients
+
+African American Patients (N=72)
+ArteraAI Total Number of Estimated 10-year Percentage of
+Prostate Number DM for 10 Risk of DM, Patients with the
+Risk Category Years (95%CI) Risk Category
+High 10 2 35.6% (1.6%-77.2%) 13.9%
+Intermediate 26 2 8.7% (1.4%-24.8%) 36.1%
+Low 36 2 9.0% (1.3%-26.3%) 50.0%
+Total 72 6 Estimated overall 10-year DM risk, 95%CI:
+13.5% (5.1%-26.1%)
+
+Table 10. 10-year risk for DM for Non-African American Patients
+
+Non-African American Patients (N=814)
+ArteraAI Prostate Total Number of Percentage of
+Risk Category Number | DM for10 | Estimated 10-year Risk Patients with the
+
+years of DM, (95%CI) Risk Category
+High 134 28 27.4% (18.6%-36.9%) 16.5%
+Intermediate 188 10 6.3% (3.2%-10.8%) 23.1%
+Low 492 11 2.9% (1.5%-5.2%) 60.4%
+
+Total 814 49 Estimated overall 10-year DM risk, 95%CI: 7.7%
+(5.7%-10.0%)
+
+d. Different Treatment Groups
+This subgroup analysis shows that the ArteraAI Prostate risk categories for 10-year risk of
+distant metastasis outputs are validated across patients treated with all different treatment
+regimens related to nonmetastatic prostate cancer (Table 11). This subgroup analysis
+stratified by different types of treatment [Active surveillance (n=314), Radiation therapy
+(n=203) and radical prostatectomy (n=354)] was performed and ArteraAI Prostate risk
+estimates were acceptable for each treatment group.
+
+DEN7240068 - Page 20 of 24
+
+
+Table 11. 10-year risk of DM for patients with different treatments
+
+Treatment
+Subgroup ArteraAI Number of | Estimated 10-year Percentage of
+(N=871*) (all Prostate DM for 10 Risk of DM Patients with
+patients with Risk Years (95% CIT the Risk
+known treatment | Category (N) Category
+types) (N=871)
+Active High (N=24) 5 23.1% (8.0%-42.8%) 2.8%
+Surveillance
+(N=314) Intermediate 1 2.1% (0.2%-9.9%) 6.4%
+(N=56)
+Low (N=234) 3 2.4% (0.6%-6.7%) 26.9%
+Radiation High (N=64) 16 33.4% (19.6%-47.8%) 7.3%
+Therapy
+(N=203) Intermediate 5 13.6% (4.8%-26.8%) 54%
+(N=47)
+Low (N=92) 3 3.5% (0.9%-9.0%) 10.6%
+Radical High (N=53) 8 22.6% (9.8%-38.6%) 6.1%
+Prostatectomy
+(N=354) Intermediate 6 6.3% (2.6%-12.6%) 12.3%
+(N=107)
+Low (N=194) 6 3.8% (1.5%-7.8%) 22.3%
+
+* For 15 out 886 patients, treatment type information was not available.
+
+e. Additional study: Samples with more than one highest Gleason Grade slides
+
+In addition, a study was conducted for cases with multiple slides containing the highest
+Gleason grade, 15 cases including 14 cases with 2 slides and 1 case with 3 slides which had
+the same highest Gleason grade. One out of 15 cases (6.7%) had different ArteraAI Prostate
+risk categories. In real-life settings, all slides with same highest Gleason grade should be
+analyzed by the ArteraAI Prostate device and the highest risk category is provided in the
+patient ArteraAI report.
+
+DEN240068 - Page 21 of 24
+
+
+Pre-Determined Change Control Plan
+
+The ArteraAI Prostate includes a pre-determined change control plan (PCCP) approved by the
+US Food and Drug Administration (FDA). The PCCP provides an overview of the planned
+modifications which is to add additional FDA cleared WSI scanners as intended use components.
+As outlined in the PCCP, each modification is designed to address specific differences in device
+input, ensuring consistent performance and prognostic accuracy. Verification and validation
+testing will ensure that software updates made to add interoperability with additional FDA
+cleared scanners will not have an impact on existing interoperable scanners or other
+functionality. The verification/validation process for each additional scanner is same as the
+validation process used to show interoperability with the Philips Ultra Fast Scanner that is
+authorized as part of this De Novo submission.
+
+Specific validation study protocols and acceptance criteria are also detailed in the PCCP to
+ensure that device maintains the following performance characteristics for the stated
+modification:
+e Addition of additional FDA cleared whole slide image (WSJ) scanners as intended use
+components (Interoperability to an additional WSI scanner)
+
+Per ArteraAI’s change control procedure, a change request for the following changes will be
+created:
+i. | Update the User Interface to include an additional interoperable scanner in the file
+upload workflow.
+ii. Update the Back End to verify image metadata from files from the new
+interoperable scanner.
+iii. | Ifnecessary: Update the Image Converter component to convert compatible files
+from the new scanner to the expected format for the AI Engine.
+Upon successful validation, labeling will be updated in accordance with the authorized PCCP to
+provide users with current information regarding the device’s interoperable scanner.
+
+Proposed Labeling:
+The labeling supports the decision to grant the De Novo request for this device.
+
+Identified Risks and Mitigations:
+
+Risks to Health Mitigation Measures
+Risk of false positive, false negative, or Certain design verification and validation
+failure to provide a result. activities, including certain analytical and clinical
+studies.
+
+Certain labeling information, including certain
+performance information and limitations.
+
+Incorrect interpretation of test results by Certain design verification and validation
+the user. activities.
+
+Certain labeling information, including certain
+performance information and limitations.
+
+DEN240068 - Page 22 of 24
+
+DEN240068 - Page 23 of 24 
+ 
+ 
+X Benefit/Risk Assessment: 
+ 
+A Summary of the Assessment of Benefit: 
+ 
+ArteraAI Prostate device provides 10-year categorical risk (High, Intermediate, Low) 
+for DM and PCSM. The device also provides a 10-year individual risk estimate of DM for Low 
+and Intermediate risk groups. These risk estimates in the IU population are intended to help 
+physicians make more informed treatment decisions. The device may help in reducing under or 
+over treatment of patients by estimating the risk of DM. 
+ 
+B Summary of the Assessment of Risk: 
+ 
+The probable risks associated with the use of this device are mainly due to erroneous results and 
+incorrect use and interpretation of test results by the healthcare providers. Incorrect test results 
+may be due the prognostic ArteraAI Prostate 10-year categorical risk (High, Intermediate, Low) 
+for DM and PCSM being reported as higher or lower than true risk and the individual risk 
+estimate of DM for Low and Intermediate risk groups being reported as higher or lower than true 
+risk. In both scenarios above, there is probable risk of mismanagement of patient care in 
+accordance with professional guidelines, based on false test results from this test, or incorrect 
+interpretation of test results. 
+ 
+C Patient Perspectives: 
+ 
+This submission did not include specific information on patient perspectives for this device. 
+ 
+D Summary of the Assessment of Benefit-Risk: 
+ 
+The probable benefit of this device was demonstrated by analytical and clinical validation studies 
+(refer to Section VI Performance Characteristics for details). The clinical performance of 
+ArteraAI device was evaluated in a clinical study which included a total of 886 patients across 
+three sites in the US. The pivotal clinical performance study showed that the 10-year risk of DM 
+for ArteraAI Prostate risk category High (28.1%) is statistically significantly higher than the 
+overall risk (8.1%) and this difference (20.0%) is clinically significant. The 10-year risk of DM 
+for ArteraAI Prostate category Low (3.3%) is statistically significantly lower than the overall risk 
+(8.1%) and this difference (4.8%) is clinically significant. 
+ 
+False test results from this test, or incorrect interpretation of test results, could result in improper 
+medical management of patients. The probable risks associated with false test results includes 
+prognostic ArteraAI Prostate 10-year categorical risk (High, intermediate, Low) for DM and 
+PCSM and prognostic ArteraAI 10-year individual risk estimate of DM for Low and 
+Intermediate risk groups being reported as higher or lower than the true risk. These risks are 
+mitigated by adequate analytical and clinical performance of the device. The probable risks 
+associated with incorrect interpretation of test results are mitigated by inclusion of adequate 
+instructions in the labeling on proper use of the device within the clinical workflow. Further, the 
+DEN240068 - Page 24 of 24 
+ 
+test results are unlikely to be the only factor considered while making clinical decisions. These 
+results may support risk-based decisions within recommended guidelines. 
+ 
+While general controls are insufficient to ensure the safety and effectiveness of the device, in 
+light of the mitigations provided by the special controls, the probable benefits outweigh the 
+probable risks for the use of the ArteraAI Prostate device. 
+ 
+XI Conclusion: 
+ 
+The De Novo request is granted, and the device is classified under the following and subject to 
+the special controls identified in the letter granting the De Novo request: 
+ 
+Product Code(s): SFH 
+Device Type: Software algorithm device analyzing digital images for cancer prognosis 
+Class: II 
+Regulation: 21 CFR 864.3755
