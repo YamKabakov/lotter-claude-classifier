@@ -70,7 +70,9 @@ def manifests():
     for p in sorted(RUNS_DIR.glob("*")):
         m = p / "manifest.json"
         if m.exists() and not p.name.startswith("smoke_"):
-            yield p, json.loads(m.read_text())
+            man = json.loads(m.read_text())
+            if man.get("set") != "new":  # FDA-list devices Lotter lacks: no labels, not part of the ladder
+                yield p, man
 
 
 def runs_for(prompt_sha):

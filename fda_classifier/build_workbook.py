@@ -141,7 +141,7 @@ def _write_comparison(ws, rows, models, results):
             for k, v in enumerate(values):
                 cell = ws.cell(r, start + k, v)
                 cell.fill = _fill(color)
-                if device is not None and k < len(FIELDS):
+                if device is not None and k < len(FIELDS) and originals[k]:
                     _mark(cell, _relation(v, originals[k]))
 
     for c in range(1, col):
@@ -168,6 +168,11 @@ def build_workbook(run_dir, batch: list[str], models: list[str]) -> Path:
     """Write <run_dir>/results.xlsx for the submissions in `batch` and return its path."""
     subs = [str(s).strip().upper() for s in batch]
     by_sub = read_lotter()
+    # Devices from the current FDA list that Lotter lacks: no reference labels (blank columns).
+    from new_devices import new_device_rows
+
+    for s, rec in new_device_rows().items():
+        by_sub.setdefault(s, {**rec, **{c: None for c, _ in FIELDS}})
     results = read_results(run_dir, models)
     models = [m for m in models if any(k[0] == m for k in results)]
     done = [s for s in subs if s in by_sub and any((m, s) in results for m in models)]

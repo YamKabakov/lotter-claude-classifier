@@ -193,7 +193,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("step", choices=["smoke", "run", "status"])
     p.add_argument("--models", nargs="+", default=["qwen3:4b-instruct"], help="Ollama tags")
-    p.add_argument("--set", choices=["pilot", "all"], default="all")
+    p.add_argument("--set", choices=["pilot", "all", "new"], default="all")
     p.add_argument("--prompt", default=str(PROMPT_FILE))
     p.add_argument("--num-ctx", type=int, default=32768)
     p.add_argument("--host", default="http://localhost:11434")
