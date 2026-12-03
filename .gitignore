@@ -6,3 +6,8 @@ fda_classifier/.env
 fda_classifier/cache/pdf_cache/
 fda_classifier/outputs/missing_text.txt
 ~$*
+final_report/report.html
+final_report/figs/
+final_report/report_files/
+.quarto/
+final_report/.quarto/

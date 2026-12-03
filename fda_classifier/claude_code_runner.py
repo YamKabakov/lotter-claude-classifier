@@ -18,7 +18,7 @@ Options:
     --models ...        default: cheapest first (haiku, sonnet, opus, fable), so early results come fast
     --set pilot|all|new 29 pilot devices, all 1,016, or the FDA-list devices Lotter lacks (default all)
     --effort LEVEL      default medium
-    --prompt FILE       default prompt_updated.txt
+    --prompt FILE       default prompts/P3_rules_and_mixups.txt
     --workers N         calls in parallel (default 2); more finishes sooner but hits usage limits sooner
     --run RUN_ID        resume or inspect a specific run (default: the latest Claude Code run)
     --new               start a new run instead of resuming the latest

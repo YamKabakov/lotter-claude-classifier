@@ -6,9 +6,9 @@ accuracy between two steps is caused by that addition.
     P0 labels only        the field names and allowed labels, nothing else
     P1 + definitions      the paper's definition and an example for every label
     P2 + task framing     every device is AI; label the AI component, not the hardware;
-                          find and quote the indications for use first   (= prompt.txt)
+                          find and quote the indications for use first   (the pilot's Prompt 1)
     P3 + rules & mixups   no repeated labels, be conservative, 8 "common mixups"
-                                                                          (= prompt_updated.txt)
+                                                                          (the pilot's Prompt 2; the default prompt)
     P4 + worked examples  16 real devices with the reference labels (dev set only)
     P5 + conventions      how the authors label edge cases, plus a decision order
                           (written from dev-set errors only)
@@ -22,7 +22,7 @@ Commands:
 
 `run` takes --steps P0 P1 ... to run only some prompts, and --workers N like
 claude_code_runner.py. A prompt that was already run with the same model and
-effort is resumed, not rerun: P3 is prompt_updated.txt, so the earlier full run
+effort is resumed, not rerun: P3 is the default prompt, so the earlier full run
 already counts for it.
 
 results.xlsx has an Accuracy sheet and, per model, a comparison sheet laid out

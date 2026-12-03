@@ -17,8 +17,9 @@ message. Structured outputs make every answer fit the `Device` schema in
 |---|---|
 | `fda_classifier/claude_runner.py` | The runner: `prepare`, `estimate`, `smoke`, `submit`, `status`, `collect` |
 | `fda_classifier/schema.py` | The `Device` schema (the Lotter labels a model must return) |
-| `fda_classifier/prompt_updated.txt` | The prompt used by default |
-| `fda_classifier/prompt.txt` | An earlier, simpler prompt, for comparison (`--prompt`) |
+| `fda_classifier/prompts/` | The six prompts P0–P5; P3 is the default |
+| `fda_classifier/new_devices.py` | Builds the list of FDA-list devices Lotter lacks (`--set new`) |
+| `final_report/` | The final report draft (`report.qmd`) and the data it reads (`data_raw/`) |
 | `fda_classifier/cache/text_cache/` | Full text of all 1,016 FDA summaries (`<submission>.txt`) |
 | `fda_classifier/fetch_fda.py` | Downloads summaries from accessdata.fda.gov and extracts their text (used by `prepare`) |
 | `fda_classifier/build_workbook.py` | Builds each run's `results.xlsx` |
@@ -110,7 +111,7 @@ computer doesn't need to stay on while they run.
 | Models | `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | `--models ...` |
 | Devices | all 1,016 Lotter devices that have text | `--set pilot` for a 29-device subset that covers every label |
 | Effort (thinking depth) | `medium` for every model | `--effort low/medium/high/xhigh/max` |
-| Prompt | `prompt_updated.txt` | `--prompt file.txt` |
+| Prompt | `prompts/P3_rules_and_mixups.txt` | `--prompt file.txt` |
 | Run | the latest | `--run <run_id>` for `status` / `collect` |
 
 ## Output
@@ -138,8 +139,8 @@ the experiment holds the model fixed and changes the prompt. The ladder in
 |---|---|---|
 | P0 | label names only | 100 |
 | P1 | the paper's definitions of every label | 470 |
-| P2 | task framing: label the AI component, quote the indications for use (= `prompt.txt`) | 630 |
-| P3 | no-repeat / be-conservative rules and 8 common mixups (= `prompt_updated.txt`) | 1,530 |
+| P2 | task framing: label the AI component, quote the indications for use (the pilot's Prompt 1) | 630 |
+| P3 | no-repeat / be-conservative rules and 8 common mixups (the pilot's Prompt 2; the default prompt) | 1,530 |
 | P4 | 16 worked examples with the reference labels | 2,250 |
 | P5 | the authors' labelling conventions and a decision order | 2,790 |
 
@@ -193,6 +194,18 @@ python fda_classifier/claude_code_runner.py run --set new --new --models claude-
 
 The Lotter columns of that run's `results.xlsx` are blank, and the prompt
 ladder's `score` ignores `--set new` runs.
+
+## Final report
+
+`final_report/report.qmd` is the draft of the final course report (Quarto, R). It
+reads only `final_report/data_raw/`: the Lotter database, the FDA list snapshot,
+the new-device list, the dev/test split, the qwen/gemma pilot workbooks and the
+Claude runs' `results_*.jsonl` (renamed by model and prompt in `data_raw/runs/`).
+That folder is a self-contained copy, so the report also renders inside the team
+repo. `quarto render final_report/report.qmd` writes `report.html` (git-ignored).
+
+`fda_classifier/outputs/claude_runs/2026-12-01_202251_cc/verification_sample.csv`
+holds the 10 randomly sampled new devices we checked by hand (all 10 matched).
 
 ## Source
 

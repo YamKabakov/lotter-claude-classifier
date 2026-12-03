@@ -14,7 +14,7 @@ Options (any step):
     --models claude-opus-5-5 claude-haiku-5-5   default: MODELS below
     --set pilot|all|new                         29 pilot, all 1,016 Lotter, or new FDA-list devices (default all)
     --effort low|medium|high|xhigh|max          thinking effort, same for every model (default EFFORT)
-    --prompt path/to/prompt.txt                 default prompt_updated.txt (the pilot's Prompt 2)
+    --prompt path/to/prompt.txt                 default prompts/P3_rules_and_mixups.txt (the pilot's Prompt 2)
     --run <run_id>                              status/collect a specific run (default: the latest)
 
 The key is read from ANTHROPIC_API_KEY, or from fda_classifier/.env (a line
@@ -45,7 +45,7 @@ from fetch_fda import pdf_to_txt
 
 HERE = Path(__file__).parent
 LOTTER_XLSX = HERE.parent / "data" / "41746_2025_1800_MOESM2_ESM.xlsx"
-PROMPT_FILE = HERE / "prompt_updated.txt"
+PROMPT_FILE = HERE / "prompts" / "P3_rules_and_mixups.txt"
 RUNS_DIR = HERE / "outputs" / "claude_runs"
 
 MODELS = ["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
