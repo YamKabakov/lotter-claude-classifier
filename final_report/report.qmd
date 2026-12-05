@@ -1,6 +1,6 @@
 ---
 title: "Can AI Label AI? Classifying FDA AI-Enabled Devices with Language Models"
-subtitle: "Final Report (DRAFT)"
+subtitle: "Final Report"
 author: Aidan Schurr, Josh Shapo, and Yam Kabakov
 date: December 6, 2026
 format:
@@ -8,22 +8,10 @@ format:
     toc: true
     toc-location: right
     theme: flatly
-    self-contained: true
-    code-fold: true
-    code-summary: "Show code"
+    embed-resources: true
+execute:
+  echo: false
 ---
-
-<!--
-OUTLINE DRAFT. Structure, light text, and a plan for every figure.
-Text in [brackets] is a placeholder. Every "FIGURE" block says what the chart shows,
-its message, the data it reads, and the annotations it needs. Numbers quoted here
-are from the current runs; recompute them in R before submitting.
-
-Rubric reminders: narrative paragraphs, not bullet lists (the final text must be
-prose); at least 3 polished charts (visualizations are 30/70 points); all data in
-data_raw/ so the report reproduces from the team repo; data dictionaries + code
-appendix at the end.
--->
 
 ```{r}
 #| label: setup
@@ -33,6 +21,7 @@ library(readxl)
 library(jsonlite)
 
 knitr::opts_chunk$set(
+  echo = FALSE,
   warning = FALSE,
   message = FALSE,
   comment = "#>",
@@ -48,7 +37,7 @@ knitr::opts_chunk$set(
 #| label: load-data
 #| include: false
 
-# Everything the figures need, read from data_raw/ (paths relative to this folder).
+# Everything the report needs, read from data_raw/ (paths relative to this folder).
 
 raw <- function(...) file.path("data_raw", ...)
 
@@ -70,10 +59,11 @@ field_names <- c(
 )
 
 # Lotter: the reference labels
-lotter <- read_excel(
+lotter_raw <- read_excel(
   raw("41746_2025_1800_MOESM2_ESM.xlsx"),
   sheet = "database"
-) |>
+)
+lotter <- lotter_raw |>
   transmute(
     submission_number,
     year = decision_year,
@@ -83,6 +73,10 @@ lotter <- read_excel(
     ai_function = norm_col(AI_function),
     ai_subclass = norm_col(AI_function_subclass)
   )
+
+# FDA list snapshot (downloaded 2026-12-01)
+fda <- read_excel(raw("fda_ai_devices_2026-12-01.xlsx")) |>
+  mutate(year = year(mdy(`Date of Final Decision`)))
 
 split <- read_json(raw("split.json"))
 test_ids <- unlist(split$test)
@@ -102,7 +96,10 @@ read_run <- function(path) {
     }),
     ai_function = map_chr(rows, \(r) norm_set(r$device$ai_function)),
     ai_subclass = map_chr(rows, \(r) norm_set(r$device$ai_subclass)),
-    confidence = map_chr(rows, \(r) r$device$confidence)
+    confidence = map_chr(rows, \(r) r$device$confidence),
+    price = map_dbl(rows, \(r) {
+      if (is.null(r$list_price_usd)) 0 else r$list_price_usd
+    })
   ) |>
     slice_tail(n = 1, by = submission_number)
 }
@@ -182,8 +179,13 @@ long_subclass <- function(df) {
     mutate(group = factor(subclass_group(sub), levels = group_levels))
 }
 
-# Act 2: one labeller (Haiku + P5) for all 1,611 devices
+# One labeller (Haiku + P5) for all 1,611 devices
 new_devices <- read_csv(raw("fda_new_devices.csv"), show_col_types = FALSE)
+new_run <- read_run(raw("runs", "haiku_P5_new_devices.jsonl"))
+companies <- bind_rows(
+  select(lotter_raw, submission_number, company),
+  select(new_devices, submission_number, company)
+)
 combined <- bind_rows(
   runs |>
     filter(model == "Haiku", prompt == "P5") |>
@@ -192,7 +194,7 @@ combined <- bind_rows(
       by = "submission_number"
     ) |>
     mutate(source = "In Lotter database"),
-  read_run(raw("runs", "haiku_P5_new_devices.jsonl")) |>
+  new_run |>
     inner_join(
       transmute(
         new_devices,
@@ -203,217 +205,346 @@ combined <- bind_rows(
       by = "submission_number"
     ) |>
     mutate(source = "New (not in Lotter)")
+) |>
+  left_join(companies, by = "submission_number")
+
+# Pilot workbooks (qwen and gemma, 29 devices); two-row header, so name the columns
+pilot_cols <- c(
+  "submission_number",
+  "device",
+  paste0("lotter_", fields),
+  paste0("qwen_", c(fields, "confidence")),
+  paste0("gemma_", c(fields, "confidence"))
 )
+read_pilot <- function(file) {
+  read_excel(raw(file), sheet = "Comparison", skip = 2, col_names = pilot_cols)
+}
+pilot1 <- read_pilot("pilot_prompt1_qwen_gemma.xlsx")
+pilot <- read_pilot("pilot_prompt2_qwen_gemma.xlsx")
 ```
 
 ```{r}
 #| label: style
 #| include: false
 
-# Shared look: one accent colour for the finding, greys for everything else,
-# no grids or legends, the finding stated in the title.
+# Shared look for every chart: plain bars or lines, one highlight colour,
+# grey for everything else, values printed on the marks.
 font <- if ("Avenir Next" %in% systemfonts::system_fonts()$family) {
   "Avenir Next"
 } else {
   "sans"
 }
 accent <- "#E8590C"
+grey <- "#B3B3B3"
 ink <- "#222222"
-mid <- "#8C8C8C"
-light <- "#D9D9D9"
+mid <- "#7F7F7F"
+local_col <- "#2F6FB3" # the laptop models
 
-theme_story <- function(base_size = 13) {
-  theme_minimal(base_size = base_size, base_family = font) +
+theme_clean <- function() {
+  theme_minimal(base_size = 12, base_family = font) +
     theme(
       panel.grid = element_blank(),
-      plot.title = element_text(
-        face = "bold",
-        size = rel(1.4),
-        color = ink,
-        margin = margin(b = 4)
-      ),
-      plot.subtitle = element_text(
-        color = mid,
-        size = rel(0.92),
-        margin = margin(b = 16),
-        lineheight = 1.1
-      ),
+      plot.title = element_text(face = "bold", size = rel(1.2), color = ink),
+      plot.subtitle = element_text(color = mid, margin = margin(b = 12)),
       plot.title.position = "plot",
       plot.caption.position = "plot",
-      plot.caption = element_text(
-        color = mid,
-        size = rel(0.72),
-        hjust = 0,
-        margin = margin(t = 12)
-      ),
+      plot.caption = element_text(color = mid, size = rel(0.8), hjust = 0),
+      axis.text = element_text(color = ink),
       axis.title = element_blank(),
-      axis.text = element_text(color = mid),
       legend.position = "none",
-      plot.margin = margin(14, 18, 10, 14)
+      plot.margin = margin(10, 15, 10, 10)
     )
 }
-label_text <- function(...) geom_text(family = font, ...)
+value_label <- function(...) geom_text(family = font, color = ink, size = 3.8, ...)
 pct <- function(x, acc = 1) scales::percent(x, accuracy = acc)
+pts <- function(x) format(round(100 * x, 1), nsmall = 1)
+comma <- function(x) scales::comma(x)
+one_in <- function(x) paste0("1 in ", round(1 / x))
+note <- function(..., color = ink, size = 3.5) {
+  annotate("text", family = font, color = color, size = size, lineheight = 0.95, ...)
+}
+```
+
+```{r}
+#| label: numbers
+#| include: false
+
+# Every number quoted in the text, computed once here so the prose can cite
+# results that are charted further down.
+
+# Counts behind the data chain
+n_fda <- nrow(fda)
+n_since_2023 <- sum(fda$year >= 2023)
+n_not_lotter <- sum(!fda$`Submission Number` %in% lotter$submission_number)
+n_after_cutoff <- sum(new_devices$after_lotter_cutoff == 1)
+n_added_later <- sum(new_devices$after_lotter_cutoff == 0)
+n_pma_supp <- n_not_lotter - nrow(new_devices)
+n_new <- nrow(new_run)
+n_missing_pdf <- nrow(new_devices) - n_new
+n_all <- nrow(combined)
+
+# Accuracy on the held-out test set
+acc_of <- function(m, p, f = "All four") {
+  accuracy$acc[accuracy$model == m & accuracy$prompt == p & accuracy$field == f]
+}
+ladder <- accuracy |>
+  filter(field == "All four", model == "Haiku") |>
+  mutate(step = as.integer(str_remove(prompt, "P")))
+p0 <- acc_of("Haiku", "P0")
+p3 <- acc_of("Haiku", "P3")
+p5 <- acc_of("Haiku", "P5")
+best_big <- max(acc_of("Sonnet", "P3"), acc_of("Opus", "P3"))
+gain_prompt <- p5 - p0
+gain_model <- best_big - p3
+
+# Exact McNemar test on paired held-out devices
+mcnemar_p <- function(a, b) binom.test(sum(a & !b), sum(xor(a, b)))$p.value
+paired <- scored |>
+  filter(set == "test") |>
+  mutate(run = paste(model, prompt)) |>
+  select(run, submission_number, all_four_ok) |>
+  pivot_wider(names_from = run, values_from = all_four_ok)
+p_size <- c(
+  mcnemar_p(paired$`Haiku P3`, paired$`Sonnet P3`),
+  mcnemar_p(paired$`Haiku P3`, paired$`Opus P3`),
+  mcnemar_p(paired$`Sonnet P3`, paired$`Opus P3`)
+)
+p_haiku_opus <- p_size[2]
+p_h5_o3 <- mcnemar_p(paired$`Haiku P5`, paired$`Opus P3`)
+
+# List price of each full run (1,016 devices), and of the new-device run
+cost <- runs |>
+  filter(prompt == "P3") |>
+  summarise(cost = sum(price), .by = model) |>
+  deframe()
+cost_new <- sum(new_run$price)
+
+# Pilot: AI subclass (and AI function) matches out of 29
+pilot_match <- function(p, m, f = "ai_subclass") {
+  sum(norm_col(p[[paste0(m, "_", f)]]) == norm_col(p[[paste0("lotter_", f)]]))
+}
+haiku_pilot <- scored |>
+  filter(
+    model == "Haiku",
+    prompt == "P3",
+    submission_number %in% pilot$submission_number
+  )
+pilot_n <- nrow(pilot)
+pilot_p3 <- function(m) {
+  sum(scored$ai_subclass_ok[
+    scored$model == m & scored$prompt == "P3" &
+      scored$submission_number %in% pilot$submission_number
+  ])
+}
+sonnet_pilot <- pilot_p3("Sonnet")
+opus_pilot <- pilot_p3("Opus")
+
+# Why the AI subclass is hard: broad labels vs subclass, model agreement,
+# the overlapping detection labels, devices with two subclasses, and year.
+p3_test <- filter(accuracy, prompt == "P3")
+broad_min <- min(filter(p3_test, field %in% field_names[1:3])$acc)
+sub_p3 <- range(filter(p3_test, field == "AI subclass")$acc)
+p3_wide <- scored |>
+  filter(set == "test", prompt == "P3") |>
+  select(model, submission_number, ai_subclass, ai_subclass_lotter) |>
+  pivot_wider(names_from = model, values_from = ai_subclass) |>
+  mutate(
+    same3 = Haiku == Sonnet & Sonnet == Opus,
+    haiku_wrong = Haiku != ai_subclass_lotter
+  )
+models_agree <- mean(p3_wide$same3)
+united_wrong <- sum(p3_wide$same3 & p3_wide$haiku_wrong)
+haiku_p3_wrong <- sum(p3_wide$haiku_wrong)
+merge_dd <- function(x) {
+  map_chr(str_split(x, fixed("|")), \(z) {
+    norm_set(if_else(z %in% c("detection", "diagnosis", "detection/diagnosis"), "dd", z))
+  })
+}
+h5_merged <- scored |>
+  filter(model == "Haiku", prompt == "P5", set == "test") |>
+  mutate(
+    sub_m = merge_dd(ai_subclass) == merge_dd(ai_subclass_lotter),
+    all_m = data_type_ok & clinical_function_ok & ai_function_ok & sub_m
+  )
+two_sub <- filter(h5_merged, str_detect(ai_subclass_lotter, fixed("|")))
+by_era <- h5_merged |>
+  filter(year >= 2016) |>
+  mutate(era = if_else(year <= 2021, "early", "late")) |>
+  summarise(sub = mean(ai_subclass_ok), .by = era) |>
+  deframe()
+
+# Remaining subclass disagreements (held-out, single expert subclass)
+short_sub <- function(x) {
+  case_when(
+    str_detect(x, fixed("|")) ~ "two subclasses",
+    x == "quantification/feature localization" ~ "quantification",
+    x == "synthetic data generation" ~ "synthetic data",
+    .default = x
+  )
+}
+h5_test <- scored |> filter(model == "Haiku", prompt == "P5", set == "test")
+error_rows <- h5_test |>
+  filter(!str_detect(ai_subclass_lotter, fixed("|")), !ai_subclass_ok) |>
+  mutate(
+    pair = paste0(short_sub(ai_subclass_lotter), "  →  ", short_sub(ai_subclass))
+  )
+errors <- count(error_rows, pair, sort = TRUE)
+n_errors <- sum(errors$n)
+top_pair <- filter(error_rows, pair == errors$pair[1])
+triage_test <- filter(h5_test, ai_subclass_lotter == "triage")
+
+# Confidence calibration and the new devices' confidence mix
+calib <- h5_test |> summarise(acc = mean(all_four_ok), .by = confidence)
+conf_acc <- deframe(calib)
+new_mix <- new_run |> count(confidence) |> mutate(share = n / sum(n))
+new_share <- deframe(select(new_mix, confidence, share))
+expected_new <- sum(new_mix$share * conf_acc[new_mix$confidence])
+spot_n <- 10 # random new devices labelled by hand; all 10 matched Haiku
+spot_lower <- binom.test(spot_n, spot_n)$conf.int[1]
+
+# Subclass mix by year, all devices labelled by Haiku + P5
+subclass_mix <- function(df) {
+  df |>
+    filter(year >= 2018) |>
+    long_subclass() |>
+    summarise(n = sum(w), .by = c(year, group)) |>
+    complete(year, group, fill = list(n = 0)) |>
+    mutate(share = n / sum(n), .by = year)
+}
+mix <- subclass_mix(combined) |>
+  mutate(
+    role = case_when(
+      group == "Triage" ~ "triage",
+      group == "Quantification" ~ "quant",
+      .default = "other"
+    )
+  )
+tri <- filter(mix, group == "Triage")
+peak <- slice_max(filter(tri, year <= 2023), share, n = 1, with_ties = FALSE)
+latest <- filter(tri, year == 2025)
+quant_range <- range(filter(mix, group == "Quantification", year >= 2019)$share)
+dd <- filter(mix, group == "Detection & diagnosis")
+dd_at <- function(y) dd$share[dd$year == y]
+ie_range <- range(filter(mix, group == "Image enhancement", year >= 2020)$share)
+
+# Is the triage decline driven by one company?
+triage_devices <- filter(combined, str_detect(ai_subclass, "triage"), year >= 2018)
+is_aidoc <- str_detect(str_to_lower(triage_devices$company), "aidoc")
+tri_no_aidoc <- combined |>
+  filter(!str_detect(str_to_lower(company), "aidoc")) |>
+  subclass_mix() |>
+  filter(group == "Triage")
+tri_no_aidoc_at <- function(y) tri_no_aidoc$share[tri_no_aidoc$year == y]
+
+# Share of devices with a Generation AI function
+generation <- combined |>
+  filter(year >= 2018) |>
+  summarise(share = mean(str_detect(ai_function, "generation")), .by = year)
+gen_at <- function(y) generation$share[generation$year == y]
+gen_since_2021 <- range(filter(generation, year >= 2021)$share)
 ```
 
 # Introduction
 
-<!-- Q1 and Q2 of the story. ~4 paragraphs for a general reader, prose only. -->
+The U.S. Food and Drug Administration (FDA) has now authorized more than 1,600 medical devices that use artificial intelligence, and the pace is accelerating: `r comma(n_since_2023)` of the `r comma(n_fda)` authorizations on its public list were granted in 2023 or later. These range from software that outlines a tumor on a CT scan to algorithms that read a smartwatch's heart rhythm or tell a technician where to place an ultrasound probe. For patients, clinicians and policymakers, the obvious question is what all of this AI actually does. The FDA's list cannot answer it. It records who made each device, when it was authorized and which FDA review panel examined it, but not whether the AI reads images or signals, whether it detects disease, measures anatomy or decides which scan a radiologist should read first. Even the review panel is a weak guide: hip and shoulder surgery systems, for example, are listed under Neurology.
 
-## AI medical devices, and what their records leave out
-
-[Q1. The FDA has authorized more than 1,600 AI-enabled medical devices, about 60%
-of them since 2023 (977 of 1,614). Its public list records who made each device,
-when it was authorized and which review panel looked at it, but not what the AI
-*does*: whether it reads images or heart signals, detects disease or measures
-anatomy, informs a diagnosis or guides a treatment. Existing ways of grouping
-these devices (review panel, product code, specialty counts in reviews such as
-Golshani & Joseph 2026) are not precise enough to answer that: the review panel
-is not even a reliable guide to specialty (e.g. hip and shoulder surgery systems
-listed under Neurology).]
-
-## One taxonomy stood out, and it stops in 2024
-
-[Q2. Others have tried to classify these devices; Singh et al. (2025), from
-William Lotter's group, stood out: four labels (data type, clinical function, AI
-function, AI subclass) for each of 1,016 authorizations. Its limits: it was done by
-hand, it stops at September 2024, and some labels sit on boundaries where readers
-could reasonably disagree. They also tried language models, and in their words
-"these methods proved insufficient given the nuances and variability of the
-data", while suggesting that "in-context learning with LLMs" from their database
-might work in future. Two years of model progress later, we ask whether it does.]
-
-<!-- Writer's notes for Q2:
-- Timing: Lotter's data ends Sept 2024 and the paper is from 2025, so it is about
-  two years, not three, since their LLM attempt. Say "two years".
-- Their conclusion was "insufficient", not "cannot be done": quote it rather than
-  paraphrase, since they explicitly invite future LLM work.
-- "Some disagreements": if this means disagreements within their own labelling,
-  find the passage in the paper (Methods) and cite it; otherwise describe it as
-  overlapping subclass definitions, which the paper does discuss. -->
+Singh et al. (2025), from William Lotter's group, built the most detailed answer so far. They read the FDA summary of each of 1,016 authorizations and assigned four labels: the type of data the AI uses, the clinical function of its output, the AI function (analysing data or generating it), and a more specific AI subclass. We call this the Lotter taxonomy. It has two limits. It was done by hand, and it stops in September 2024, so every device authorized since then is unlabelled. The authors did try language models, but concluded that "these methods proved insufficient given the nuances and variability of the data", while suggesting that "in-context learning with LLMs" based on their database might work in the future. Language models have improved a great deal in the two years since. This report asks whether that future has arrived: can a language model now apply the Lotter taxonomy well enough to keep it current, and if so, what does the updated picture of medical AI look like? @fig-growth shows why the question matters. Most of the devices the FDA has ever authorized arrived in the last few years, and `r n_after_cutoff` of them came after the expert labels stopped.
 
 ```{r}
 #| label: fig-growth
-#| fig-cap: "FDA AI-enabled device authorizations per year; orange devices are not in the Lotter database."
-#| fig-width: 8.5
-#| fig-height: 4.6
-#| fig-alt: "Bar chart of authorizations per year from 18 in 2016 to 332 in 2025; nearly all devices from late 2024 on are orange, meaning not in the expert database."
+#| fig-cap: "Total number of AI-enabled devices the FDA has authorized, counted from its list, January 2018 to June 2026. The orange part of the line is the devices authorized after the Lotter database ends (September 2024)."
+#| fig-width: 8
+#| fig-height: 4.4
+#| fig-alt: "Line chart of the running total of FDA AI device authorizations, rising from about 140 at the start of 2018 to about 1,600 in June 2026. The last 576, after September 2024, are orange."
 
-cutoff_n <- sum(new_devices$after_lotter_cutoff == 1)
-growth <- combined |>
-  filter(year >= 2016) |>
-  count(year, source) |>
-  mutate(source = fct_relevel(source, "New (not in Lotter)"))
-totals <- growth |> summarise(n = sum(n), .by = year)
+cutoff <- as.Date("2024-09-27")
+growth <- fda |>
+  transmute(
+    submission_number = `Submission Number`,
+    date = mdy(`Date of Final Decision`)
+  ) |>
+  filter(submission_number %in% combined$submission_number) |>
+  arrange(date) |>
+  mutate(total = row_number())
+n_before <- sum(growth$date <= cutoff)
+n_late <- nrow(growth) - n_before
+start_total <- sum(growth$date < as.Date("2018-01-01"))
+shown <- filter(growth, date >= as.Date("2018-01-01"))
 
-ggplot(growth, aes(factor(year), n)) +
-  geom_col(aes(fill = source), width = 0.72) +
-  label_text(
-    data = totals,
-    aes(label = n),
-    vjust = -0.5,
-    size = 3.8,
-    color = mid
+ggplot(shown, aes(date, total)) +
+  geom_vline(xintercept = cutoff, linetype = "dashed", color = mid) +
+  geom_line(data = filter(shown, date <= cutoff), color = grey, linewidth = 1.3) +
+  geom_line(data = filter(shown, date >= cutoff), color = accent, linewidth = 1.3) +
+  note(
+    x = cutoff - 40, y = 1550, hjust = 1, color = mid,
+    label = "Lotter research\nstops here\n(September 2024)"
   ) +
-  annotate(
-    "text",
-    x = "2025",
-    y = 395,
-    family = font,
-    size = 4.4,
-    fontface = "bold",
-    color = accent,
-    lineheight = 0.95,
-    hjust = 0.75,
-    label = "Not in the expert database:\nlabelled here for the first time"
-  ) +
-  scale_fill_manual(
-    values = c(`New (not in Lotter)` = accent, `In Lotter database` = "#C8C8C8")
-  ) +
-  scale_x_discrete(labels = c(2016:2025, "2026\nJan–Jun")) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  scale_x_date(date_breaks = "1 year", date_labels = "%Y", expand = expansion(add = c(10, 20))) +
+  scale_y_continuous(labels = comma, limits = c(0, NA), expand = expansion(mult = c(0, 0.08))) +
   labs(
     title = paste0(
-      "The FDA authorized ",
-      cutoff_n,
-      " AI devices after the expert labels stopped"
+      "FDA-authorized AI devices grew from ", start_total, " to ",
+      comma(nrow(growth)), " in eight and a half years"
     ),
-    subtitle = "FDA authorizations of AI-enabled devices per year. The Lotter database ends in September 2024.",
-    caption = "Thin orange slivers before 2024: older devices the FDA added to its list after the Lotter database was built."
+    subtitle = "Total AI-enabled medical devices authorized by the FDA to date"
   ) +
-  theme_story() +
-  theme(axis.text.y = element_blank(), axis.text.x = element_text(color = ink))
+  theme_clean() +
+  theme(
+    panel.grid.major.y = element_line(color = "#EBEBEB"),
+    axis.ticks.x = element_line(color = mid)
+  )
 ```
 
-[1 paragraph to close the introduction with the key findings, one sentence each:
-small local models were not enough; a bigger Claude model was no better than a
-small one; a better prompt added 21 points and reached 79% exact agreement on
-all four labels; the labeller is about as confident on the 595 new devices as on
-the ones it was tested on; and with the taxonomy extended to mid-2026, triage
-tools fell from 1 in 6 new devices to 1 in 16.]
+Our answer is yes, with a caveat about how. Small models that run on a laptop were not good enough: on a 29-device pilot they matched the experts' AI subclass on at most `r pilot_match(pilot, "gemma")` devices. Bigger frontier models were not the fix either. Claude Opus costs about `r round(cost[["Opus"]] / cost[["Haiku"]])` times as much as the smallest Claude model, Haiku, to run, yet scored only `r pts(acc_of("Opus", "P3") - p3)` points higher, a difference within chance. What worked was the prompt. Giving Haiku definitions, worked examples and the authors' own labelling conventions raised the share of held-out devices with all four labels exactly right from `r pct(p0, 0.1)` to `r pct(p5, 0.1)`. The model also reports when it is unsure, and that self-reported confidence tracks its accuracy, which lets us estimate how well it does on the `r n_new` new devices that have no expert labels. Applied to all `r comma(n_all)` authorizations through June 2026, the updated taxonomy shows that measurement tools still make up about half of each year's devices, while triage tools, which flag urgent scans so they are read first, fell from `r one_in(peak$share)` new devices in `r peak$year` to `r one_in(latest$share)` in 2025.
 
 # Research Questions
 
-**Main question:** Is it now possible to use large language models to classify
-FDA-authorized AI medical devices into the Lotter taxonomy, accurately enough to
-keep it up to date?
+Our main question is: **can a large language model classify FDA-authorized AI medical devices into the Lotter taxonomy accurately enough to keep it up to date, and what does the updated taxonomy reveal about how medical AI has changed since 2024?** We break it into six sub-questions, each answered by one part of the results.
 
-1. **What kind of model do we need?** Can small models that run on a laptop do
-   the job?
-2. **Are bigger models necessary?** Does a larger frontier model (Claude Haiku vs.
-   Sonnet vs. Opus) label more accurately?
-3. **How does the prompt affect the outcome?** How much does adding definitions,
-   rules, worked examples and labelling conventions change accuracy?
-4. **How does the labeller fare on new devices?** Can we trust its labels for the
-   devices authorized after the Lotter database ends?
-5. **What is the state of AI in approved medical devices?** With all 1,611
-   authorizations labelled, how has what medical AI does changed through mid-2026?
+1. **What kind of model is needed?** Can small models that run on a laptop label devices as the experts did?
+2. **Are bigger models necessary?** Does a larger, more expensive frontier model (Claude Haiku, Sonnet or Opus) label devices more accurately?
+3. **How much does the prompt matter?** How much do definitions, rules, worked examples and labelling conventions change accuracy when the model is held fixed?
+4. **Why is the AI subclass so hard?** Is the remaining disagreement a model problem, or does it come from the taxonomy and the documents themselves?
+5. **Extending the taxonomy.** Applying the best setup to the devices the Lotter database does not cover, how far can its labels be relied on?
+6. **What does medical AI do now?** With all authorizations through mid-2026 labelled the same way, how has the mix of AI subclasses changed?
 
 # Data Sources
 
-<!-- One subsection per source: what, where (URL), original or processed, who
-collected it and how, missing data, biases. Most text can be adapted from the
-initial report, rewritten so this report stands on its own. -->
+We use four data sources: the expert labels we score against, the FDA list of devices, the FDA documents the models read, and the model outputs we generated. Data dictionaries for every file are in the [Appendix](#data-dictionaries). All files are saved in the report's `data_raw/` folder so the report can be reproduced without downloading anything.
 
-## Lotter taxonomy database (the reference labels)
-[Singh et al. 2025 Supplementary Data; 1,016 authorizations, 1995 to Sept 2024;
-four hand-assigned labels. Secondary and curated: the labels reflect human judgment,
-the authors sometimes used sources beyond the summary, and some subclass
-definitions overlap. We use it as the reference, not as absolute truth.]
+## The Lotter taxonomy database
 
-## FDA AI-Enabled Medical Device List
-[Original FDA data; Excel export downloaded Dec 1, 2026 (page updated Sept 4,
-2026; decisions to June 29, 2026); 1,614 rows. 600 of them are not in Lotter:
-576 after Lotter's cutoff, 20 older devices the FDA added to the list later, and
-4 PMA supplements we drop because the FDA publishes no summary for them. Limits:
-the list counts authorizations, not products; it is updated irregularly; and the
-lead panel only approximates specialty.]
+Our reference labels are Supplementary Data 1 of Singh, R., Bapna, M., Diab, A. R., Ruiz, E. S., & Lotter, W. (2025), "How AI is used in FDA-authorized medical devices: A taxonomy across 1,016 authorizations," *npj Digital Medicine*, 8, 388 ([https://doi.org/10.1038/s41746-025-01800-1](https://doi.org/10.1038/s41746-025-01800-1)). We downloaded the [Excel file](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41746-025-01800-1/MediaObjects/41746_2025_1800_MOESM2_ESM.xlsx) from the journal's supplementary materials and use it unmodified (`41746_2025_1800_MOESM2_ESM.xlsx`). Each of its `r comma(nrow(lotter))` rows is one FDA authorization from `r min(lotter$year)` to September 2024. Alongside the FDA's own fields, the authors added the four taxonomy labels by hand after reading each device's FDA summary, sometimes consulting similar devices or manufacturer websites when a summary was unclear.
 
-## FDA decision summaries (the model input)
-[Original government PDFs prepared by manufacturers and reviewed by the FDA;
-downloaded by submission number, text extracted with OCR for scanned pages. 1,611
-of 1,612 retrieved (P010034 has none online). Detail varies a lot between
-summaries, so a vague summary limits any labeller, human or model.]
+This is a secondary, curated dataset, so its labels reflect human judgment. Some subclass definitions overlap, such as triage versus detection or quantification versus prediction, and a different reader could reasonably label some devices differently. We therefore treat the Lotter labels as the reference we measure agreement against, not as absolute truth. The database has no devices after September 2024, which are exactly the devices we want to label.
 
-## Model outputs (data we generated)
-[Pilot workbooks (qwen/gemma, 29 devices); Claude runs as one row per device per
-run (labels, quoted indications for use, confidence, notes, tokens); the dev/test
-split. Generated by us. Settings: medium effort, temperature/structured output
-details, run IDs.]
+To prevent our prompts from being tuned to the answers they are scored on, we split the database once, at random and stratified by AI subclass (seed 4572, saved in `split.json`), into `r length(dev_ids)` development devices and `r length(test_ids)` held-out test devices. Prompt examples and conventions were written only from development devices, and every accuracy figure in this report uses the `r length(test_ids)` held-out devices.
 
-<!-- Repo note: copy these into 3-final-report/data_raw/ so the team repo can
-reproduce the report: the Lotter xlsx, the FDA list snapshot
-(data/fda_ai_devices_2026-12-01.xlsx, the 1,614-row snapshot all the counts
-come from; the FDA may update the live list), fda_new_devices.csv,
-split.json, the 2 pilot comparison xlsx files, and the results_*.jsonl files for runs
-2026-11-17_223806_cc (P3, three models), 2026-11-29_* (P0, P1, P2, P4, P5) and
-2026-12-01_202251_cc (new devices). jsonlite::stream_in() reads the jsonl files. -->
+## The FDA AI-Enabled Medical Device List
+
+The [FDA's list of AI-enabled medical devices](https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices) tells us which authorizations exist. We downloaded the [Excel version](https://www.fda.gov/media/178540/download?attachment) on December 1, 2026, and saved it unmodified (`fda_ai_devices_2026-12-01.xlsx`). The page was last updated on September 4, 2026, and the file has `r comma(n_fda)` rows covering decisions through June 29, 2026, each with the decision date, submission number, device, company, lead review panel and product code. This is original data, compiled by the FDA from its own authorization records.
+
+`r n_not_lotter` of these authorizations are not in the Lotter database: `r n_after_cutoff` were authorized after its September 2024 cutoff, `r n_added_later` are older devices the FDA added to its list later, and `r n_pma_supp` are premarket approval supplements, which we drop because the FDA publishes no summary for them. The remaining `r nrow(new_devices)` devices are saved, with an `after_lotter_cutoff` flag, in `fda_new_devices.csv`, which we derived from the FDA list. The list has limits. The FDA updates it irregularly, so the newest months may be incomplete. It counts authorizations, not products, so a device updated several times appears several times. It shows that a device may be marketed, not that anyone uses it. And because inclusion depends on the FDA identifying a device as AI-enabled, devices whose AI is not described in their submissions may be missing.
+
+## FDA decision summaries
+
+The models read the same document the experts read: the decision summary the FDA publishes for each authorization. We download it as a PDF from the FDA's [510(k)](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm), [De Novo](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/denovo.cfm) and [premarket approval](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpma/pma.cfm) databases by submission number, extract the text (with optical character recognition for scanned pages), and cache it so every model and prompt sees identical input. We retrieved `r comma(n_all)` of the `r comma(n_all + n_missing_pdf)` summaries we needed; one (P010034) is not available online. These summaries are too large to include in the report folder, but the code that downloads them is in the [project repository](https://github.com/YamKabakov/lotter-claude-classifier).
+
+These are original government documents, but they were not written for classification. Manufacturers prepare them and the FDA reviews them, so the level of detail varies widely. Some never describe the AI component directly, and a vague summary limits what any labeller, human or model, can conclude. Text extraction from scanned pages can also introduce errors.
+
+## Model outputs
+
+The rest of our data we generated ourselves. The pilot workbooks (`pilot_prompt1_qwen_gemma.xlsx` and `pilot_prompt2_qwen_gemma.xlsx`) hold the labels two small local models gave to 29 pilot devices under two prompts, next to the Lotter labels. The `runs/` folder holds one file per Claude run, with one line per device: the four labels, a quoted indication for use, a self-reported confidence (high, medium or low), the model's notes, token usage and list price. All Claude runs used the Claude Code command-line interface with medium reasoning effort and a fixed output schema. Six runs label all `r comma(nrow(lotter))` Lotter devices with Haiku under prompts P0 to P5, two more use Sonnet and Opus with prompt P3, and one labels the `r n_new` new devices with Haiku and P5. Because a language model's output can vary between runs, a repeated run would not give identical labels.
 
 # Results
 
 ## How the labelling works
 
+@fig-pipeline shows the pipeline. For each authorization on the FDA list, we download its decision summary, extract the text and give it to a language model together with a prompt describing the taxonomy. The model returns the four labels in a fixed format. If the device is in the Lotter database, we score the labels against the experts'; if it is not, the labels are new.
+
 ```{mermaid}
+%%| label: fig-pipeline
+%%| fig-cap: "The labelling pipeline, from the FDA list to scored or new labels."
 flowchart LR
   A[FDA AI device list<br/>1,614 authorizations] --> B[Download decision<br/>summary PDF]
   B --> C[Extract text<br/>+ OCR scanned pages]
@@ -424,602 +555,506 @@ flowchart LR
   F -- no --> H[New labels<br/>for 2024–2026 devices]
 ```
 
-[1 paragraph: what the four labels mean, with one example device walked through.
-"Exact match" means the set of labels equals Lotter's, so an extra or missing
-label counts as wrong. Explain the dev/test split once here (258 dev devices that
-prompts may learn from, 758 held-out test devices that all headline numbers use).]
+Each device receives four labels. The data type is the kind of input the AI uses, mostly images or signals such as an ECG. The clinical function is whether the output informs an assessment (such as a diagnosis) or supports an intervention (such as surgical planning). The AI function is whether the AI analyses existing data or generates new data, and the AI subclass narrows this down: an analysis device may detect, diagnose, triage, quantify or predict, and a generation device may enhance images, guide image acquisition or generate synthetic data. For example, Hologic's ImageChecker M1000, an early mammography system that marks suspicious regions for a radiologist's second look, is labelled Images, Assessment, Analysis and detection. A device can have more than one AI function or subclass, so we score each label by exact match: the model's set of labels must equal the experts' set, and an extra or missing label counts as wrong. The headline measure, "all four", requires all four labels to match.
 
-## What kind of model do we need?
+## What kind of model is needed?
 
-[Q3. **Josh to complete.** At first we expected local models to be enough: two
-~4B-parameter models (qwen3:4b-instruct, gemma4:e4b) on a laptop GPU through
-Ollama, free to run. Showcase them on the 29 pilot devices chosen so every label
-appears at least twice, with Prompt 1 (definitions) and Prompt 2 (adds rules for
-repeated labels, conservative labelling and common mix-ups; present the table of
-changes here). They were somewhat accurate, with AI function nearly solved for
-gemma (26 of 29), but AI subclass, the most informative label, stayed at 7 and 12
-of 29. Given the same Prompt 2, Claude Haiku got 17. Explain the caveat in the
-caption: the pilot pipeline cut summaries at 12 pages, so part of Claude's lead
-comes from reading the whole document. Possible example: Edwards' Acumen AFM
-(K233984), where both local models disagreed with Lotter and the summary arguably
-supports them.]
+We first expected small, free models to be enough. We ran two models of about 4 billion parameters, qwen3:4b-instruct and gemma4:e4b, on a laptop GPU through Ollama, on 29 pilot devices chosen so that every label appears at least twice. Prompt 1 gave them the taxonomy definitions from the Lotter paper. They over-labelled and confused neighbouring subclasses, so Prompt 2 added rules: each label at most once, one AI function and subclass unless the summary describes separate AI features, AI function decided before subclass, and explicit warnings about common mix-ups such as triage versus detection.
+
+The small models handled the broad labels reasonably well. With Prompt 2, gemma matched the experts' AI function on `r pilot_match(pilot, "gemma", "ai_function")` of `r pilot_n` devices. The AI subclass, the most informative label, was a different story. Prompt 2 raised qwen from `r pilot_match(pilot1, "qwen")` to `r pilot_match(pilot, "qwen")` correct subclasses and gemma from `r pilot_match(pilot1, "gemma")` to `r pilot_match(pilot, "gemma")`, still fewer than half. @fig-pilot sets these results next to the three Claude models, which labelled all `r comma(nrow(lotter))` Lotter devices with the same prompt (Prompt 2 is P3 in the prompt ladder below) and are scored on the `r length(test_ids)` held-out devices. On the three broad labels the gap is modest: every Claude model is at `r pct(broad_min)` or above, and gemma reaches 83% to 97%. On the AI subclass it is large, `r pct(sub_p3[1])` to `r pct(sub_p3[2])` for Claude against `r pct(pilot_match(pilot, "gemma") / pilot_n)` for gemma and `r pct(pilot_match(pilot, "qwen") / pilot_n)` for qwen, and so on all four labels together the laptop models get only a third of devices right or fewer. That gap is what led us to switch to frontier models. The two groups were scored on different devices, so the comparison is indicative, but on the same 29 pilot devices Claude Haiku also matched `r sum(haiku_pilot$ai_subclass_ok)` subclasses, Sonnet `r sonnet_pilot` and Opus `r opus_pilot`. Part of Claude's lead has a mundane cause: our pilot pipeline cut summaries at 12 pages to fit the small models' memory, while Claude read every document in full.
 
 ```{r}
 #| label: fig-pilot
-#| fig-cap: "AI subclass agreement with the experts on the 29 pilot devices, same prompt for all three models."
-#| fig-width: 8
-#| fig-height: 3.4
-#| fig-alt: "Bar chart: qwen3 4B got 7 of 29 subclasses right, gemma4 4B 12, Claude Haiku 17."
+#| fig-cap: "Share of devices where each model's label matched the experts', for each of the four labels and for all four together. The laptop models (blue) were tested on the 29 pilot devices, the Claude models (orange) on the 758 held-out devices; every model was given the same prompt (P3). Below each Claude model: the cost of labelling all 1,016 Lotter devices."
+#| fig-width: 9
+#| fig-height: 4.2
+#| fig-alt: "Five small panels, one per label. Claude Haiku, Sonnet and Opus score 94 to 97 percent on data type, clinical function and AI function, and about 82 percent on AI subclass. qwen3 scores 93, 76, 59 and 24 percent, gemma4 97, 83, 90 and 41 percent. On all four labels, qwen3 17 percent, gemma4 34 percent, Claude 75 to 77 percent."
 
-pilot_cols <- c(
-  "submission_number",
-  "device",
-  paste0("lotter_", fields),
-  paste0("qwen_", c(fields, "confidence")),
-  paste0("gemma_", c(fields, "confidence"))
+pilot_all <- function(p, m) {
+  sum(reduce(
+    map(fields, \(f) {
+      norm_col(p[[paste0(m, "_", f)]]) == norm_col(p[[paste0("lotter_", f)]])
+    }),
+    `&`
+  ))
+}
+model_labels <- c(
+  qwen = "qwen3 4B\nlaptop, free",
+  gemma = "gemma4 4B\nlaptop, free",
+  Haiku = paste0("Claude Haiku\n", scales::dollar(cost[["Haiku"]])),
+  Sonnet = paste0("Claude Sonnet\n", scales::dollar(cost[["Sonnet"]])),
+  Opus = paste0("Claude Opus\n", scales::dollar(cost[["Opus"]]))
 )
-pilot <- read_excel(
-  raw("pilot_prompt2_qwen_gemma.xlsx"),
-  sheet = "Comparison",
-  skip = 2,
-  col_names = pilot_cols
-)
-pilot_ids <- pilot$submission_number
-haiku_pilot <- scored |>
-  filter(model == "Haiku", prompt == "P3", submission_number %in% pilot_ids)
+laptop <- expand_grid(m = c("qwen", "gemma"), f = c(fields, "all_four")) |>
+  mutate(
+    acc = map2_dbl(m, f, \(m, f) {
+      if (f == "all_four") pilot_all(pilot, m) / pilot_n else pilot_match(pilot, m, f) / pilot_n
+    }),
+    field = field_names[f],
+    family = "laptop"
+  )
+claude <- accuracy |>
+  filter(prompt == "P3") |>
+  transmute(m = model, field = as.character(field), acc, family = "claude")
+compare <- bind_rows(laptop, claude) |>
+  mutate(
+    field = factor(field, levels = field_names),
+    model = factor(model_labels[m], levels = rev(model_labels))
+  )
 
-pilot_bars <- tibble(
-  model = c(
-    "qwen3 · 4B · laptop",
-    "gemma4 · 4B · laptop",
-    "Claude Haiku · frontier"
-  ),
-  correct = c(
-    sum(norm_col(pilot$qwen_ai_subclass) == norm_col(pilot$lotter_ai_subclass)),
-    sum(
-      norm_col(pilot$gemma_ai_subclass) == norm_col(pilot$lotter_ai_subclass)
-    ),
-    sum(haiku_pilot$ai_subclass_ok)
-  ),
-  frontier = c(FALSE, FALSE, TRUE)
-) |>
-  mutate(model = fct_inorder(model) |> fct_rev())
-
-ggplot(pilot_bars, aes(y = model)) +
-  geom_col(aes(x = 29), fill = "#F2F2F2", width = 0.62) +
-  geom_col(aes(x = correct, fill = frontier), width = 0.62) +
-  label_text(
-    aes(x = correct, label = paste(correct, "of 29"), color = frontier),
-    hjust = -0.12,
-    size = 5.2,
-    fontface = "bold"
+ggplot(compare, aes(acc, model, color = family)) +
+  geom_rect(
+    data = tibble(field = factor("AI subclass", levels = field_names)),
+    aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf),
+    inherit.aes = FALSE, fill = "#F4F4F4"
   ) +
-  scale_fill_manual(values = c(`TRUE` = accent, `FALSE` = "#A6A6A6")) +
-  scale_color_manual(values = c(`TRUE` = accent, `FALSE` = mid)) +
-  scale_x_continuous(limits = c(0, 29), expand = c(0, 0)) +
+  geom_segment(aes(x = 0, xend = acc, yend = model), linewidth = 1, alpha = 0.5) +
+  geom_point(size = 2.8) +
+  geom_text(
+    aes(label = pct(acc)), hjust = -0.3,
+    family = font, size = 3.1, color = ink
+  ) +
+  facet_wrap(~field, nrow = 1) +
+  scale_color_manual(values = c(laptop = local_col, claude = accent)) +
+  scale_x_continuous(limits = c(0, 1.32), expand = c(0, 0)) +
   labs(
-    title = "Laptop-sized models got most subclasses wrong",
-    subtitle = "Pilot devices whose AI subclass matched the experts' label.\nAll three models were given the same prompt.",
-    caption = "The pilot pipeline cut summaries at 12 pages. 13 of the 29 are longer, and only Claude read them in full,\nso part of its lead comes from reading the whole document."
+    title = "Every model is good at the broad labels; the AI subclass separates them",
+    subtitle = "Devices labelled the same as the experts. Laptop models: 29 pilot devices. Claude: 758 held-out\ndevices. Same prompt for every model."
   ) +
-  theme_story() +
+  theme_clean() +
   theme(
     axis.text.x = element_blank(),
-    axis.text.y = element_text(color = ink, size = 12)
+    axis.text.y = element_text(lineheight = 0.9, size = 10),
+    strip.text = element_text(face = "bold", color = ink, size = 10.5, hjust = 0),
+    panel.spacing.x = unit(1.2, "lines")
   )
 ```
+
+Not every disagreement was the small models' fault. The experts label Edwards' Acumen Assisted Fluid Management software (K233984) as quantification with an intervention function, while qwen and gemma independently labelled it predictive with an assessment function. Its summary describes a "predictive core AFM algorithm" evaluated "in predicting a patient's fluid responsiveness," with sensitivity and specificity, the metrics of a classifier rather than a measurement tool. When two models reach the same label from the document alone and that label fits the written definition, the disagreement looks more like ambiguity in the reference labels than a model error. Even so, the small models were wrong far too often on clear-cut devices to replace an expert, so we moved to frontier models.
 
 ## Are bigger models necessary?
 
-[Q4. We ran all 1,016 Lotter devices through three Claude models of increasing
-size and price (Haiku, Sonnet, Opus) with the same prompt (P3) and effort. We
-expected the larger models to clearly outperform the smallest. They did not:
-74.8%, 76.6% and 76.6% of the 758 held-out devices had all four labels right,
-and none of the differences is statistically significant (exact McNemar tests,
-p = 0.11 to 1.0). Data type and AI function were above 93% for all three; AI
-subclass is where all of them lose points. Since model size did not move
-accuracy, we turned to the other variable we control: the prompt.]
+We ran all `r comma(nrow(lotter))` Lotter devices through three Claude models of increasing size and price, Haiku, Sonnet and Opus, with the same prompt (P3) and the same settings. We expected the larger models to clearly beat the smallest. They did not. Haiku got all four labels right on `r pct(p3, 0.1)` of the held-out devices, Sonnet on `r pct(acc_of("Sonnet", "P3"), 0.1)` and Opus on `r pct(acc_of("Opus", "P3"), 0.1)`. None of the pairwise differences is statistically significant (exact McNemar tests on the same devices, p = `r round(min(p_size), 2)` to `r round(max(p_size), 2)`), even though the Opus run cost `r scales::dollar(cost[["Opus"]])` against Haiku's `r scales::dollar(cost[["Haiku"]])`. As the orange rows of @fig-pilot show, all three models were at `r pct(broad_min)` or above on the three broad labels; the AI subclass is where all of them lost points. Since model size did not move accuracy, we turned to the other variable we control: the prompt.
 
-```{r}
-#| label: fig-model-size
-#| fig-cap: "All-four exact match on 758 held-out devices for Haiku, Sonnet and Opus with the same prompt."
-#| fig-width: 8
-#| fig-height: 4.6
-#| fig-alt: "Bar chart: Haiku 74.8 percent, Sonnet 76.6 percent, Opus 76.6 percent of held-out devices with all four labels right."
 
-size <- accuracy |>
-  filter(prompt == "P3", field == "All four") |>
-  mutate(
-    model = factor(model, levels = c("Haiku", "Sonnet", "Opus")),
-    price = c(Haiku = "1x", Sonnet = "20x", Opus = "40x")[as.character(model)],
-    label = paste0(model, "\n", price, " the price")
-  ) |>
-  arrange(model)
+## How much does the prompt matter?
 
-pair_test <- scored |>
-  filter(prompt == "P3", set == "test") |>
-  select(model, submission_number, all_four_ok) |>
-  pivot_wider(names_from = model, values_from = all_four_ok)
-mcnemar_p <- function(a, b) binom.test(sum(a & !b), sum(xor(a, b)))$p.value
-p_haiku_opus <- mcnemar_p(pair_test$Haiku, pair_test$Opus)
+Holding the model fixed at Haiku, we wrote six prompts, each adding one level of detail to the one before (the prompts are summarised in the [Appendix](#prompts)). P0 gives only the label names, P1 adds the paper's definitions, P2 frames the task, P3 adds rules and common mix-ups, P4 adds 16 worked examples, and P5 adds the labelling conventions the authors appear to follow and an order in which to decide. P4 and P5 were written only from development devices. This last pair is the in-context learning that Singh et al. proposed.
 
-ggplot(size, aes(fct_inorder(label), acc)) +
-  geom_col(aes(fill = model == "Haiku"), width = 0.6) +
-  label_text(
-    aes(label = pct(acc, 0.1)),
-    vjust = -0.6,
-    size = 5.4,
-    fontface = "bold",
-    color = ink
-  ) +
-  scale_fill_manual(values = c(`TRUE` = "#A6A6A6", `FALSE` = "#C8C8C8")) +
-  scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
-  labs(
-    title = "Opus costs 40 times more than Haiku and scored 1.8 points higher",
-    subtitle = paste0(
-      "Share of 758 held-out devices with all four labels exactly right, same prompt (P3) for all three.\n",
-      "Haiku vs. Opus: 1.8 points apart, exact McNemar p = ",
-      round(p_haiku_opus, 2),
-      ", within chance."
-    ),
-    caption = "Price = list price per token relative to Haiku."
-  ) +
-  theme_story() +
-  theme(
-    axis.text.y = element_blank(),
-    axis.text.x = element_text(color = ink, size = 12, lineheight = 1)
-  )
-```
-
-## How does the prompt affect the outcome?
-
-[Q5. Holding the model fixed (Haiku), we wrote six prompts, each the previous one
-plus one more level of detail: P0 label names only, P1 the paper's definitions,
-P2 task framing, P3 rules and common mix-ups, P4 16 worked examples, P5 the
-authors' labelling conventions and a decision order. P4 and P5 were written only
-from dev devices, so the test score isn't the prompt remembering its answers.
-All-four accuracy rose from 59% to 79%, a 21-point gain, ten times the effect of
-model size. Definitions gave the biggest single jump; task framing slightly hurt;
-worked examples and conventions (the in-context learning Singh et al. proposed)
-carried Haiku past the bigger models (Haiku-P5 vs. Opus-P3, exact McNemar
-p = 0.038; Opus was not run with P5, so always name both prompts). Put the
-per-field numbers in a small table: subclass 68% to 86%; data type, clinical
-function and AI function were already above 90%.]
+@fig-prompt-vs-model shows the result. All-four accuracy rose from `r pct(p0, 0.1)` with label names alone to `r pct(p5, 0.1)` with the full prompt, a gain of `r pts(gain_prompt)` points, more than ten times the `r pts(gain_model)` points gained by switching to a bigger model. The definitions gave the largest single jump. Task framing slightly hurt, and every later step helped. With P5, Haiku beat Opus with P3 (exact McNemar p = `r round(p_h5_o3, 3)`); we did not run Opus with P5, so this compares a cheap model with a good prompt against an expensive model with a weaker one.
 
 ```{r}
 #| label: fig-prompt-vs-model
-#| fig-cap: "All-four exact match on 758 held-out devices: the prompt ladder on Haiku vs. switching to Sonnet or Opus."
-#| fig-width: 8.5
-#| fig-height: 5.2
-#| fig-alt: "Line chart of Haiku accuracy rising from 59 percent with P0 to 79 percent with P5; a grey point shows Sonnet or Opus with P3 only 2 points above Haiku with P3."
-
-all_four <- accuracy |> filter(field == "All four")
-ladder <- all_four |>
-  filter(model == "Haiku") |>
-  mutate(step = as.integer(str_remove(prompt, "P")))
-bigger <- all_four |> filter(model != "Haiku")
-
-p0 <- ladder$acc[ladder$step == 0]
-p3 <- ladder$acc[ladder$step == 3]
-p5 <- ladder$acc[ladder$step == 5]
-best_big <- max(bigger$acc)
-gain_prompt <- round(100 * (p5 - p0))
-gain_model <- round(100 * (best_big - p3))
+#| fig-cap: "All-four exact match on the 758 held-out devices for Claude Haiku as each prompt adds one ingredient to the one before. The grey numbers along the bottom are the change from the previous prompt, in percentage points."
+#| fig-width: 8
+#| fig-height: 4.4
+#| fig-alt: "Line chart of Haiku accuracy by prompt: 58.7 percent with P0, 72.6 with P1, 69.7 with P2, 74.8 with P3, 77.0 with P4 and 79.3 with P5."
 
 step_labels <- c(
-  "Labels\nonly",
-  "+ Defini-\ntions",
+  "Label names\nonly",
+  "+ Definitions",
   "+ Task\nframing",
   "+ Rules &\nmix-ups",
   "+ Worked\nexamples",
   "+ Labelling\nconventions"
 )
+ladder_steps <- ladder |>
+  arrange(step) |>
+  mutate(
+    change = acc - lag(acc),
+    change_label = if_else(change > 0, paste0("+", trimws(pts(change))), trimws(pts(change))),
+    mid_x = step - 0.5,
+    mid_y = (acc + lag(acc)) / 2
+  )
 
-ggplot(ladder, aes(step, acc)) +
-  # model-size comparison at P3, in grey
-  annotate(
-    "segment",
-    x = 3,
-    xend = 3,
-    y = p3,
-    yend = best_big,
-    color = ink,
-    linewidth = 0.7
-  ) +
-  annotate("point", x = 3, y = best_big, color = ink, size = 3.4) +
-  annotate(
-    "text",
-    x = 2.88,
-    y = best_big + 0.022,
-    hjust = 1,
-    family = font,
-    size = 3.9,
-    color = ink,
-    lineheight = 0.95,
-    label = paste0(
-      "+",
-      gain_model,
-      " pts: Sonnet or Opus\ninstead of Haiku (same P3 prompt)"
+ggplot(ladder_steps, aes(step, acc)) +
+  geom_line(color = accent, linewidth = 1.2) +
+  geom_point(color = accent, size = 3.4) +
+  value_label(
+    aes(
+      label = pct(acc, 0.1),
+      fontface = if_else(step == 5, "bold", "plain"),
+      vjust = if_else(step == 0, 0.5, -1.2),
+      hjust = if_else(step == 0, 1.3, 0.5)
     )
   ) +
-  # the prompt ladder, in the accent colour
-  geom_line(color = accent, linewidth = 2) +
-  geom_point(color = accent, size = 3.4) +
-  label_text(
-    data = filter(ladder, step %in% c(0, 5)),
-    aes(label = pct(acc), vjust = if_else(step == 0, 1.9, -1.1)),
-    size = 5,
-    fontface = "bold",
-    color = accent
-  ) +
-  annotate(
-    "segment",
-    x = 5.45,
-    xend = 5.45,
-    y = p0,
-    yend = p5,
-    color = accent,
-    linewidth = 0.8
-  ) +
-  annotate(
-    "text",
-    x = 5.6,
-    y = (p0 + p5) / 2,
-    hjust = 0,
-    family = font,
-    size = 5.2,
-    fontface = "bold",
-    color = accent,
-    lineheight = 0.95,
-    label = paste0("+", gain_prompt, " pts\nfrom the\nprompt")
+  geom_text(
+    data = filter(ladder_steps, !is.na(change)),
+    aes(mid_x, 0.56, label = paste(change_label, "pts")),
+    family = font, size = 3.3, color = mid
   ) +
   scale_x_continuous(
     breaks = 0:5,
     labels = paste0("P", 0:5, "\n", step_labels),
-    expand = expansion(mult = c(0.05, 0.3))
+    expand = expansion(add = c(0.75, 0.4))
   ) +
-  scale_y_continuous(limits = c(0.5, 0.85)) +
+  scale_y_continuous(
+    limits = c(0.55, 0.85),
+    breaks = seq(0.6, 0.85, 0.05),
+    labels = \(x) pct(x)
+  ) +
   labs(
-    title = paste0(
-      "The prompt added ",
-      gain_prompt,
-      " points. A bigger model added ",
-      gain_model,
-      "."
-    ),
-    subtitle = "Share of 758 held-out devices where Claude Haiku got all four labels exactly right,\nas each prompt adds one ingredient to the one before."
+    title = paste0("A better prompt raised Haiku from ", pct(p0, 0.1), " to ", pct(p5, 0.1)),
+    subtitle = "Held-out devices where Claude Haiku got all four labels right, as each prompt\nadds one ingredient to the one before"
   ) +
-  theme_story() +
+  theme_clean() +
   theme(
-    axis.text.y = element_blank(),
-    axis.text.x = element_text(color = ink, size = 10, lineheight = 0.95)
+    panel.grid.major.y = element_line(color = "#EBEBEB"),
+    axis.text.x = element_text(lineheight = 0.9)
   )
 ```
 
-[1 paragraph on what is left. On held-out devices with one expert subclass, Haiku
-+ P5 disagrees on 84. No single mix-up dominates: the largest is image enhancement
-read as quantification (12), which also crosses AI function; then a second label
-added to quantification (7) and the detection / diagnosis family. Triage is nearly
-perfect (76 of 77). Walk through one held-out disagreement and say whether the
-summary supports the model or the experts.]
+@tbl-fields breaks the gain down by label. Data type, clinical function and AI function were above 90% even with the bare P0 prompt, so nearly all of the improvement came from the AI subclass, which rose from `r pct(acc_of("Haiku", "P0", "AI subclass"))` to `r pct(acc_of("Haiku", "P5", "AI subclass"))`.
+
+```{r}
+#| label: tbl-fields
+#| tbl-cap: "Exact match with the experts on the 758 held-out devices, by label, model and prompt."
+
+accuracy |>
+  mutate(
+    Run = paste0(model, " + ", prompt),
+    model = factor(model, levels = c("Haiku", "Sonnet", "Opus")),
+    acc = pct(acc, 0.1)
+  ) |>
+  arrange(model, prompt) |>
+  select(Run, field, acc) |>
+  pivot_wider(names_from = field, values_from = acc) |>
+  knitr::kable(align = "lrrrrr")
+```
+
+## Why is the AI subclass so hard?
+
+Every model we tried, small or large, with any prompt, did worst on the AI subclass. That pattern suggests the difficulty is not only in the models. Four observations point to the taxonomy and the documents as well.
+
+First, the frontier models disagree with the experts in the same way. With prompt P3, Haiku, Sonnet and Opus chose the same subclass on `r pct(models_agree)` of held-out devices. Of Haiku's `r haiku_p3_wrong` subclass disagreements with the experts, `r united_wrong` are devices where all three models independently chose the same other label. Three models of different sizes converging on one answer from the same document looks less like random error and more like a reading of the summary that differs from the experts' reading.
+
+Second, the subclasses overlap by design. The taxonomy has a detection subclass, a diagnosis subclass and a combined detection/diagnosis subclass, and the line between them depends on how a summary words a device's output. Treating those three as one label raises Haiku + P5's subclass agreement from `r pct(mean(h5_merged$ai_subclass_ok), 0.1)` to `r pct(mean(h5_merged$sub_m), 0.1)`, and all-four agreement from `r pct(p5, 0.1)` to `r pct(mean(h5_merged$all_m), 0.1)`. Devices with two expert subclasses are harder still: they are `r pct(nrow(two_sub) / nrow(h5_merged))` of held-out devices, and Haiku matched both subclasses on only `r pct(mean(two_sub$ai_subclass_ok))` of them.
+
+Third, the experts read more than the summary. Singh et al. sometimes consulted similar devices or manufacturer websites when a summary was unclear, while the models saw only the summary. The scanners described below are the clearest case. Fourth, the reference labels may not be uniform over time. Subclass agreement is `r pct(by_era[["early"]])` for devices authorized from 2016 to 2021 but `r pct(by_era[["late"]])` for 2022 to 2024. Newer devices may simply be more complex, or the labelling conventions may have shifted as the database was built; we cannot tell which from the data. Either way, part of what we measure as model error is disagreement about a label that is not fully determined by the document.
+
+@fig-errors shows where the disagreement falls. For each subclass the experts assigned, it shows how often Haiku with P5 chose the same one, and, when it did not, which label it chose most often instead. Of the held-out devices with a single expert subclass, Haiku disagreed on `r n_errors`, and the misses fall between neighbouring subclasses: detection, diagnosis and detection/diagnosis are confused with each other, and image enhancement with quantification. The largest single mix-up, image enhancement read as quantification (`r nrow(top_pair)` devices), is instructive. All `r nrow(top_pair)` are imaging systems, mostly MRI and PET scanners such as GE's SIGNA Hero (K213668), and Haiku labelled every one of them with low confidence. Their summaries mention "reconstruction algorithms" without describing an AI feature, and the experts appear to have labelled the scanner's AI reconstruction as image enhancement, perhaps from sources beyond the summary. Haiku, reading only the summary, said in its notes that it found no specific AI feature and fell back to a generic label. Here the document, not the model, is the limit. By contrast, triage, the subclass at the centre of our trend analysis below, was almost always right: `r sum(triage_test$ai_subclass_ok)` of `r nrow(triage_test)` held-out triage devices.
 
 ```{r}
 #| label: fig-errors
-#| fig-cap: "The 84 held-out devices where Haiku + P5 chose a different AI subclass than the experts, by pair."
-#| fig-width: 8.5
-#| fig-height: 4.6
-#| fig-alt: "Bar chart of subclass mix-ups; the largest is image enhancement read as quantification (12), followed by pairs of 5 to 7 and 43 spread over 22 other pairs."
+#| fig-cap: "For each AI subclass the experts assigned, the share of held-out devices where Haiku + P5 chose the same subclass. The text on the right names the label Haiku most often chose instead when it disagreed."
+#| fig-width: 8
+#| fig-height: 4.4
+#| fig-alt: "Dot chart of agreement by expert subclass: triage 76 of 77, quantification 376 of 407, predictive 8 of 9, detection 41 of 48, diagnosis 37 of 45, acquisition guidance 9 of 11, image enhancement 69 of 89 (most often read as quantification, 12 devices) and detection/diagnosis 30 of 44 (most often read as detection)."
 
-short_sub <- function(x) {
-  case_when(
-    str_detect(x, fixed("|")) ~ "two labels",
-    x == "quantification/feature localization" ~ "quantification",
-    x == "synthetic data generation" ~ "synthetic data",
-    .default = x
-  )
-}
-errors <- scored |>
-  filter(
-    model == "Haiku",
-    prompt == "P5",
-    set == "test",
-    !str_detect(ai_subclass_lotter, fixed("|")),
-    !ai_subclass_ok
-  ) |>
+by_subclass <- h5_test |>
+  filter(!str_detect(ai_subclass_lotter, fixed("|"))) |>
+  mutate(expert = short_sub(ai_subclass_lotter), said = short_sub(ai_subclass))
+top_miss <- by_subclass |>
+  filter(expert != said) |>
+  count(expert, said, sort = TRUE) |>
+  slice_head(n = 1, by = expert)
+agree <- by_subclass |>
+  summarise(n = n(), right = sum(expert == said), .by = expert) |>
+  filter(n >= 5) |>
+  mutate(share = right / n) |>
+  left_join(top_miss, by = "expert", suffix = c("", "_miss")) |>
   mutate(
-    pair = paste0(
-      short_sub(ai_subclass_lotter),
-      "  →  ",
-      short_sub(ai_subclass)
-    )
-  ) |>
-  count(pair, sort = TRUE)
-
-n_errors <- sum(errors$n)
-top_n_pairs <- 6
-error_bars <- bind_rows(
-  slice_head(errors, n = top_n_pairs),
-  tibble(
-    pair = paste0("the other ", nrow(errors) - top_n_pairs, " mix-ups"),
-    n = sum(slice_tail(errors, n = -top_n_pairs)$n)
-  )
-) |>
-  mutate(
-    pair = fct_inorder(pair) |> fct_rev(),
-    highlight = case_when(
-      row_number() == 1 ~ "top",
-      row_number() == n() ~ "rest",
-      .default = "pair"
+    expert = fct_reorder(expert, share),
+    miss = if_else(
+      is.na(said), "",
+      paste0(said, " (", n_miss, ")")
     )
   )
 
-ggplot(error_bars, aes(n, pair)) +
-  geom_col(aes(fill = highlight), width = 0.65) +
-  label_text(
-    aes(label = n, color = highlight),
-    hjust = -0.25,
-    size = 4.6,
-    fontface = "bold"
+ggplot(agree, aes(share, expert)) +
+  geom_segment(aes(x = 0.5, xend = share, yend = expert), color = "#E6E6E6", linewidth = 1.2) +
+  geom_point(aes(color = share < 0.85), size = 3.6) +
+  geom_text(
+    aes(label = paste0(right, " of ", n)),
+    hjust = 1.35, family = font, size = 3.4, color = ink
   ) +
-  scale_fill_manual(
-    values = c(top = accent, pair = "#BFBFBF", rest = "#E8E8E8")
+  geom_text(aes(x = 1.05, label = miss), hjust = 0, family = font, size = 3.4, color = mid) +
+  note(x = 1.05, y = nrow(agree) + 0.75, hjust = 0, color = mid, size = 3.2, fontface = "bold",
+       label = "When wrong, Haiku most often said") +
+  scale_color_manual(values = c(`TRUE` = accent, `FALSE` = grey)) +
+  scale_x_continuous(
+    limits = c(0.5, 1.5),
+    breaks = c(0.5, 0.75, 1),
+    labels = \(x) pct(x),
+    expand = c(0, 0)
   ) +
-  scale_color_manual(values = c(top = accent, pair = mid, rest = "#B0B0B0")) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +
   labs(
-    title = "No single mix-up dominates what's left",
-    subtitle = paste0(
-      "The ",
-      n_errors,
-      " held-out devices where Haiku + P5 chose a different AI subclass than the experts.\n",
-      "Read each row as: experts' label  →  model's label. The largest, image enhancement read as\n",
-      "quantification, also crosses AI function (Generation vs. Analysis)."
-    )
+    title = "Haiku's misses come from a few neighbouring subclasses",
+    subtitle = "Each row is one subclass the experts assigned. The dot is the share of those held-out\ndevices where Haiku + P5 chose the same subclass (orange: below 85%)."
   ) +
-  theme_story() +
+  scale_y_discrete(expand = expansion(add = c(0.6, 1.2))) +
+  coord_cartesian(clip = "off") +
+  theme_clean() +
   theme(
-    axis.text.x = element_blank(),
-    axis.text.y = element_text(color = ink, size = 11.5)
+    panel.grid.major.x = element_line(color = "#F0F0F0"),
+    axis.text.y = element_text(size = 11)
   )
 ```
 
-## How does the labeller fare on new devices?
+## Extending the taxonomy to the devices Lotter missed
 
-[Q6. We ran the best setup (Haiku + P5) on the 595 devices the Lotter database
-does not have; none failed. There are no expert labels to score them against, so
-we used two checks. First, Haiku reports a confidence for every device, and on
-held-out devices that confidence tracks accuracy (92% of high-confidence answers
-fully right, 75% of medium, 53% of low). The new devices get a similar mix
-(40% high, 51% medium, 10% low), which projects to about 80% if the relationship
-holds. Second, we labelled 10 random new devices by hand and matched Haiku on all
-10. Ten is a spot check, not an accuracy estimate (95% CI lower bound about 69%).
-The low-confidence 10% are the ones to check by hand first.]
+Having shown that a small model with a good prompt can apply the Lotter taxonomy, we used it for what the database cannot do: label the devices it does not cover. We ran Haiku with P5 on all `r n_new` of them, `r n_after_cutoff` authorized after September 2024 and `r n_new - n_after_cutoff` older devices the FDA added to its list later. The whole run cost `r scales::dollar(cost_new)` at list price. Together with the Lotter devices, this gives one consistent set of labels for `r comma(n_all)` authorizations through June 2026, which the next section uses to map the market.
+
+These new labels cannot be scored against experts, so we used two indirect checks. The first is the model's own confidence. On held-out devices, that confidence tracks accuracy closely: `r pct(conf_acc[["high"]])` of high-confidence answers had all four labels right, against `r pct(conf_acc[["medium"]])` of medium and `r pct(conf_acc[["low"]])` of low (@fig-confidence). The new devices receive a similar mix of confidence (`r pct(new_share[["high"]])` high, `r pct(new_share[["medium"]])` medium and `r pct(new_share[["low"]])` low), which projects to about `r pct(expected_new)` all-four accuracy if the relationship holds for newer devices. The second check is a spot check: we labelled `r spot_n` randomly chosen new devices by hand, and Haiku matched us on all `r spot_n`. Ten devices is a sanity check rather than an accuracy estimate, since its 95% confidence interval still reaches down to `r pct(spot_lower)`. In practice, the `r round(new_share[["low"]] * n_new)` low-confidence new devices are the ones a human reviewer should check first.
 
 ```{r}
 #| label: fig-confidence
-#| fig-cap: "All-four exact match on held-out devices by Haiku's reported confidence, with the confidence mix of the 595 new devices."
-#| fig-width: 8.5
-#| fig-height: 4.2
-#| fig-alt: "Bar chart: high-confidence answers 92 percent right, medium 75 percent, low 53 percent; 40, 51 and 10 percent of new devices fall in each level."
+#| fig-cap: "All-four exact match on the 758 held-out devices, grouped by the confidence Haiku + P5 reported for each device."
+#| fig-width: 8
+#| fig-height: 3
+#| fig-alt: "Dot chart: high-confidence answers were 92 percent right (319 devices), medium 75 percent (341), low 53 percent (98)."
 
-conf_levels <- c("high", "medium", "low")
-calib <- scored |>
-  filter(model == "Haiku", prompt == "P5", set == "test") |>
-  summarise(acc = mean(all_four_ok), .by = confidence)
-conf_mix <- combined |>
-  count(source, confidence) |>
-  mutate(share = n / sum(n), .by = source)
-new_mix <- filter(conf_mix, source == "New (not in Lotter)")
-expected_new <- sum(
-  new_mix$share * calib$acc[match(new_mix$confidence, calib$confidence)]
-)
-
-conf_plot <- calib |>
-  left_join(select(new_mix, confidence, share, n), by = "confidence") |>
+conf_plot <- h5_test |>
+  summarise(acc = mean(all_four_ok), n = n(), .by = confidence) |>
   mutate(
-    confidence = factor(confidence, levels = rev(conf_levels)),
-    name = paste0(
-      str_to_title(confidence),
-      " confidence\n",
-      n,
-      " new devices (",
-      pct(share),
-      ")"
-    )
-  )
+    confidence = factor(confidence, levels = c("low", "medium", "high")),
+    label = paste0(str_to_title(confidence), " confidence\n", n, " devices")
+  ) |>
+  arrange(confidence) |>
+  mutate(label = fct_inorder(label))
 
-ggplot(conf_plot, aes(acc, fct_reorder(name, acc))) +
-  geom_col(aes(x = 1), fill = "#F2F2F2", width = 0.62) +
-  geom_col(aes(fill = acc), width = 0.62) +
-  label_text(
-    aes(label = pct(acc)),
-    hjust = 1.2,
-    size = 5.2,
-    fontface = "bold",
-    color = "white"
-  ) +
-  scale_fill_gradient(low = "#F4B183", high = accent) +
+ggplot(conf_plot, aes(acc, label)) +
+  geom_segment(aes(x = 0, xend = acc, yend = label), color = accent, linewidth = 1.2) +
+  geom_point(color = accent, size = 4) +
+  value_label(aes(label = pct(acc)), hjust = -0.5, fontface = "bold") +
   scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
   labs(
-    title = "The model knows when it is unsure",
-    subtitle = paste0(
-      "All four labels right on held-out devices, by the confidence Haiku + P5 reported.\n",
-      "The new devices get a similar confidence mix, which projects to about ",
-      pct(expected_new),
-      " accuracy on them if that holds."
-    )
+    title = "When Haiku says it is unsure, it is right only about half the time",
+    subtitle = "Held-out devices with all four labels right, by the confidence Haiku + P5 reported"
   ) +
-  theme_story() +
-  theme(
-    axis.text.x = element_blank(),
-    axis.text.y = element_text(color = ink, size = 11.5, lineheight = 1)
-  )
+  theme_clean() +
+  theme(axis.text.x = element_blank(), axis.text.y = element_text(lineheight = 0.95))
 ```
 
-## What is the state of AI in approved medical devices?
+## What does medical AI do now?
 
-[Q7. With one labeller for all 1,611 authorizations (Haiku + P5 for the Lotter
-devices as well, so trends don't jump where human labels stop), two things stand
-out. Quantification (measuring anatomy or features) stays about half of every
-year's devices. The clearest change is triage, software that flags urgent scans so
-they are read first: about 1 in 6 new devices in 2020 and 2022, 1 in 16 in 2025.
-In absolute numbers triage held roughly flat (about 26 devices in 2022, 21 in
-each of 2024 and 2025) while total authorizations doubled, so it stalled rather
-than collapsed. Triage is also the subclass the labeller gets right most often
-(76 of 77 held-out devices), so the trend is unlikely to be a labelling artifact.
-Check whether a few companies drive it, and mention in one sentence that
-Generation's share rose until 2021 and has been flat since.]
+With the taxonomy extended, we can look at how medical AI has changed through mid-2026. To keep the trend consistent, we use Haiku's P5 labels for all `r comma(n_all)` authorizations, including those in the Lotter database, so the series does not jump where human labels end. @fig-mix shows the whole market: what share of each year's new devices falls into each AI subclass. Quantification, which measures anatomy or locates features, is the largest subclass every year, at `r pct(quant_range[1])` to `r pct(quant_range[2])` of devices since 2019. Detection and diagnosis, which find or classify disease, is the growing part of the market, from `r pct(dd_at(2018))` of devices in 2018 to `r pct(dd_at(2025))` in 2025. Image enhancement, mostly AI image reconstruction in scanners, has held at `r pct(ie_range[1])` to `r pct(ie_range[2])` since 2020, and acquisition guidance and the rarer subclasses stay small. The one subclass that shrank is triage, software that flags urgent scans, such as a suspected stroke, so they are read first: it made up `r one_in(peak$share)` new AI devices in `r peak$year`, but only `r one_in(latest$share)` in 2025.
 
 ```{r}
-#| label: fig-triage
-#| fig-cap: "Share of each year's FDA AI authorizations by AI subclass, 2018 to mid-2026, all labelled by Haiku + P5."
-#| fig-width: 8.5
-#| fig-height: 5
-#| fig-alt: "Line chart of subclass shares by year; quantification stays near 50 percent while triage, highlighted, falls from 16 percent in 2020 to 6 percent in 2025."
+#| label: fig-mix
+#| fig-cap: "What each year's FDA AI authorizations do, as shares of the year's devices by AI subclass, 2018 to June 2026, all labelled by Claude Haiku + P5. A device with two subclasses counts half in each."
+#| fig-width: 8
+#| fig-height: 4.8
+#| fig-alt: "Stacked area chart of AI subclass shares by year. Quantification is about half every year. Detection and diagnosis grows from 13 percent in 2018 to 23 percent in 2025. Triage peaks near 16 percent in 2020 and 2022, then falls to 6 percent. Image enhancement is around 10 to 13 percent."
 
-mix <- combined |>
-  filter(year >= 2018) |>
-  long_subclass() |>
-  summarise(n = sum(w), .by = c(year, group)) |>
-  complete(year, group, fill = list(n = 0)) |>
-  mutate(share = n / sum(n), .by = year) |>
+# Muted fills; the end labels use darker shades of the same hues for contrast.
+mix_cols <- c(
+  "Quantification" = "#9DB4CF",
+  "Detection & diagnosis" = "#A8CDB4",
+  "Triage" = "#E8B293",
+  "Image enhancement" = "#BCB0D6",
+  "Acquisition guidance" = "#E9D49A",
+  "Other (predictive, synthetic data)" = "#D3D3D3"
+)
+mix_text <- c(
+  "Quantification" = "#4A6A8F",
+  "Detection & diagnosis" = "#4C8160",
+  "Triage" = "#B5653A",
+  "Image enhancement" = "#6C5D96",
+  "Acquisition guidance" = "#9A7E2C",
+  "Other (predictive, synthetic data)" = "#8A8A8A"
+)
+mix_plot <- mix |>
+  mutate(group = factor(group, levels = rev(group_levels)))
+mix_end <- mix_plot |>
+  filter(year == 2026) |>
+  arrange(match(group, group_levels)) |>
   mutate(
-    role = case_when(
-      group == "Triage" ~ "triage",
-      group == "Quantification" ~ "quant",
-      .default = "other"
+    y = cumsum(share) - share / 2,
+    name = if_else(str_starts(group, "Other"), "Other", as.character(group)),
+    label = paste0(name, "  ", pct(share)),
+    y = case_when(
+      name == "Other" ~ 1.0,
+      name == "Acquisition guidance" ~ 0.945,
+      .default = y
     )
   )
 
-tri <- filter(mix, group == "Triage")
-peak <- slice_max(filter(tri, year <= 2023), share, n = 1, with_ties = FALSE)
-latest <- filter(tri, year == 2025)
-one_in <- function(x) paste0("1 in ", round(1 / x))
-
-ggplot(mix, aes(year, share, group = group)) +
-  geom_line(
-    data = filter(mix, role == "other"),
-    color = light,
-    linewidth = 0.8
+ggplot(mix_plot, aes(year, share, fill = group)) +
+  geom_area(color = "white", linewidth = 0.4) +
+  geom_text(
+    data = mix_end,
+    aes(x = 2026.15, y = y, label = label, color = group),
+    hjust = 0, family = font, size = 3.4, fontface = "bold"
   ) +
-  geom_line(
-    data = filter(mix, role == "quant"),
-    color = "#9E9E9E",
-    linewidth = 1.1
-  ) +
-  geom_line(data = tri, color = accent, linewidth = 2) +
-  geom_point(
-    data = filter(tri, year %in% c(peak$year, 2025)),
-    color = accent,
-    size = 3.4
-  ) +
-  label_text(
-    data = bind_rows(peak, latest),
-    aes(
-      label = paste0(
-        pct(share),
-        "\n(",
-        c(one_in(peak$share), one_in(latest$share)),
-        ")"
-      )
-    ),
-    vjust = -0.45,
-    size = 4.1,
-    fontface = "bold",
-    color = accent,
-    lineheight = 0.9
-  ) +
-  annotate(
-    "text",
-    x = 2026.15,
-    y = filter(mix, role == "quant", year == 2026)$share,
-    hjust = 0,
-    label = "Quantification",
-    family = font,
-    color = "#7A7A7A",
-    size = 3.8
-  ) +
-  annotate(
-    "text",
-    x = 2026.15,
-    y = tri$share[tri$year == 2026],
-    hjust = 0,
-    label = "Triage",
-    family = font,
-    color = accent,
-    size = 4.2,
-    fontface = "bold"
-  ) +
-  annotate(
-    "text",
-    x = 2026.15,
-    y = 0.11,
-    hjust = 0,
-    lineheight = 0.9,
-    label = "Other\nsubclasses",
-    family = font,
-    color = "#B5B5B5",
-    size = 3.5
-  ) +
+  scale_fill_manual(values = mix_cols) +
+  scale_color_manual(values = mix_text) +
   scale_x_continuous(
     breaks = 2018:2026,
     labels = c(2018:2025, "2026*"),
-    expand = expansion(mult = c(0.02, 0.17))
+    limits = c(2018, 2028.9),
+    expand = c(0, 0)
   ) +
-  scale_y_continuous(labels = pct, breaks = c(0, 0.25, 0.5)) +
+  scale_y_continuous(
+    breaks = c(0, 0.25, 0.5, 0.75, 1),
+    labels = \(x) pct(x),
+    expand = c(0, 0)
+  ) +
   coord_cartesian(clip = "off") +
   labs(
-    title = paste0(
-      "Triage went from ",
-      one_in(peak$share),
-      " new AI devices to ",
-      one_in(latest$share)
-    ),
-    subtitle = "Share of each year's FDA AI authorizations by AI subclass, all labelled by Claude Haiku + P5.\nTriage tools flag urgent cases so they are read first.",
-    caption = "* 2026 covers January to June. A device with two subclasses counts half to each."
+    title = "Measurement is half of medical AI; detection is growing, triage shrinking",
+    subtitle = "Share of each year's FDA AI authorizations by AI subclass",
+    caption = "* January to June 2026. Labels at the right are 2026 shares."
   ) +
-  theme_story() +
-  theme(
-    axis.text.x = element_text(color = ink),
-    panel.grid.major.y = element_line(color = "#EFEFEF")
-  )
+  theme_clean() +
+  theme(panel.grid.major.x = element_line(color = "#F0F0F0"))
 ```
+
+In absolute numbers, triage did not collapse; it stalled. About `r round(tri$n[tri$year == 2022])` triage devices were authorized in 2022 and `r round(latest$n)` in 2025, while total authorizations doubled. Three checks suggest the trend is real rather than an artifact. First, triage is the subclass the labeller gets right most reliably, `r sum(triage_test$ai_subclass_ok)` of `r nrow(triage_test)` held-out devices. Second, it is not one company's story: Aidoc, the largest triage maker, accounts for `r sum(is_aidoc)` of the `r nrow(triage_devices)` triage devices since 2018, and without Aidoc triage still falls from `r pct(tri_no_aidoc_at(peak$year), 0.1)` of devices in `r peak$year` to `r pct(tri_no_aidoc_at(2025), 0.1)` in 2025. Third, the decline continues into the first half of 2026. Meanwhile, the share of devices that generate data rather than analyse it rose from `r pct(gen_at(2018))` in 2018 to `r pct(gen_at(2021))` in 2021 and has stayed between `r pct(gen_since_2021[1])` and `r pct(gen_since_2021[2])` since.
 
 # Conclusions
 
-[2 paragraphs, prose. (1) Yes, it is now possible: two years after Singh et al.
-found LLMs insufficient, a small frontier model with a carefully built prompt
-matches all four expert labels on about 4 of 5 held-out devices and the AI
-subclass on 86%, for about $2 per 600 devices at list price. The lesson is about
-how, not just whether: laptop models were not enough, a bigger frontier model
-added nothing measurable, and the prompt (definitions, worked examples and the
-authors' own conventions) did the work. (2) With the taxonomy extended to mid-2026,
-quantification still dominates and triage has stalled while the field doubled.
-Limits: one set of reference labels; exact match is strict; labels after 2024 rest
-on the model; one model family. Next steps: audit a sample of disagreements to see
-how many are label ambiguity; re-run as the FDA list grows; link subclasses to
-disease burden; try other model families with the P5 prompt.]
+Two years after Singh et al. found language models insufficient for this task, a small frontier model with a carefully built prompt now matches all four expert labels on about four out of five held-out devices, and the AI subclass on `r pct(acc_of("Haiku", "P5", "AI subclass"))`, for about `r scales::dollar(cost_new)` to label `r n_new` new devices. The main lesson is about how this became possible. Laptop-sized models were not enough, and a bigger, much more expensive frontier model added nothing measurable. The prompt did the work: definitions, worked examples and the authors' own labelling conventions, which is the in-context learning Singh et al. anticipated. The model's self-reported confidence is also useful in practice, since it identifies which labels a human should check. With the taxonomy extended to mid-2026, measurement tools still dominate medical AI, and triage tools have stalled while the field as a whole doubled.
+
+These results have limits. We measured agreement with one set of human labels, and some disagreements, like the scanners above, reflect what the summaries leave out rather than model error. Exact match is a strict measure. The labels after September 2024 rest on the model, checked only through its confidence and a 10-device spot check, and we tested one family of models. Next, we would audit a sample of disagreements to measure how many come from ambiguous labels, re-run the pipeline as the FDA list grows, and test other model families with the P5 prompt. Our original motivation also points to new data: linking AI subclasses and specialties to disease burden data, such as the CDC's leading causes of death or the Global Burden of Disease study, would show whether the AI the FDA authorizes matches the conditions that most affect patients.
 
 # Attribution
 
-[To fill in with Aidan and Josh.]
+**[TO FILL IN before submitting: one or two sentences per team member on what they contributed, or "All members contributed equally."]**
 
 # References
 
-[Singh et al. 2025; FDA list (accessed Dec 1, 2026); Golshani & Joseph 2026;
-Loganathan et al. 2026; Morey et al. 2025; Anthropic model docs for model
-versions; Ollama/qwen/gemma model cards.]
+Golshani, P., & Joseph, M. S. (2026). Three decades of Food and Drug Administration authorizations of artificial intelligence/machine learning-enabled medical devices: Persistent specialty concentration and the care-delivery gap (1995–2025). *Cureus*. [https://doi.org/10.7759/cureus.112583](https://doi.org/10.7759/cureus.112583)
+
+Loganathan, A., Friedman, M., Waseem, T., Wahl-Cox, K., Kodu, S., Sideeka, Z., Shectman, S., Watson, A., Shehata, A., Stanciu, N., Rutenberg, M., Gailloud, L., Melucci, N., Shpigel, D. I., & Meltzer, A. C. (2026). Current state of Food and Drug Administration-approved artificial intelligence/machine learning medical devices: Pathways, transparency, and evidence gaps. *Journal of Medical Artificial Intelligence, 9*, Article 38. [https://doi.org/10.21037/jmai-2025-196](https://doi.org/10.21037/jmai-2025-196)
+
+Morey, J., Schupbach, J., Jones, D., Walker, L., Lindor, R., Loufek, B., Mullan, A., & Cabrera, D. (2025). FDA-reviewed artificial intelligence-enabled products applicable to emergency medicine. *The American Journal of Emergency Medicine, 89*, 241–246. [https://doi.org/10.1016/j.ajem.2024.12.062](https://doi.org/10.1016/j.ajem.2024.12.062)
+
+Singh, R., Bapna, M., Diab, A. R., Ruiz, E. S., & Lotter, W. (2025). How AI is used in FDA-authorized medical devices: A taxonomy across 1,016 authorizations. *npj Digital Medicine, 8*, Article 388. [https://doi.org/10.1038/s41746-025-01800-1](https://doi.org/10.1038/s41746-025-01800-1)
+
+U.S. Food and Drug Administration. (2026). *Artificial intelligence-enabled medical devices* [Data set]. Retrieved December 1, 2026, from [https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices](https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/list-artificial-intelligence-enabled-medical-devices)
 
 # Appendix
 
 ## Data dictionaries
-[One table each: Lotter `database` sheet (from its `schema` sheet); FDA list;
-`fda_new_devices.csv`; model results (jsonl fields: submission_number, model,
-device.{data_type, clinical_function, ai_function, ai_subclass, confidence,
-ifu_quote, notes}, usage, duration_s); pilot comparison workbooks; `split.json`.]
+
+### Lotter taxonomy database
+
+`data_raw/41746_2025_1800_MOESM2_ESM.xlsx`, sheet `database`, one row per authorization (`r comma(nrow(lotter))` rows). The descriptions come from the file's own `schema` sheet.
+
+```{r}
+#| label: dict-lotter
+read_excel(raw("41746_2025_1800_MOESM2_ESM.xlsx"), sheet = "schema") |>
+  knitr::kable()
+```
+
+### FDA AI-Enabled Medical Device List
+
+`data_raw/fda_ai_devices_2026-12-01.xlsx`, one row per authorization (`r comma(n_fda)` rows).
+
+```{r}
+#| label: dict-fda
+tribble(
+  ~Column, ~Description,
+  "Date of Final Decision", "Date of the FDA's decision (MM/DD/YYYY)",
+  "Submission Number", "FDA submission number; the prefix shows the pathway: K = 510(k), DEN = De Novo, P = premarket approval",
+  "Device", "Device name",
+  "Company", "Company name",
+  "Panel (Lead)", "FDA lead review panel for the submission",
+  "Primary Product Code", "FDA code for the device's product type"
+) |>
+  knitr::kable()
+```
+
+### New devices
+
+`data_raw/fda_new_devices.csv`, derived from the FDA list: one row per authorization on the list that is not in the Lotter database, excluding premarket approval supplements (`r nrow(new_devices)` rows).
+
+```{r}
+#| label: dict-new
+tribble(
+  ~Column, ~Description,
+  "submission_number", "FDA submission number",
+  "decision_date", "Date of the FDA's decision (YYYY-MM-DD)",
+  "device", "Device name",
+  "company", "Company name",
+  "lead_panel", "FDA lead review panel for the submission",
+  "primary_product_code", "FDA code for the device's product type",
+  "after_lotter_cutoff", "1 if authorized after the Lotter database's cutoff (2024-09-27), 0 if an older device added to the FDA list later"
+) |>
+  knitr::kable()
+```
+
+### Development and test split
+
+`data_raw/split.json`, the random split of the Lotter devices.
+
+```{r}
+#| label: dict-split
+tribble(
+  ~Field, ~Description,
+  "seed", "Random seed used for the split (4572)",
+  "dev_fraction", "Share of devices assigned to development (0.25)",
+  "stratified_by", "Lotter column the split is stratified by (AI_function_subclass)",
+  "dev", "Submission numbers of the 258 development devices, which prompts may learn from",
+  "test", "Submission numbers of the 758 held-out test devices, used for every accuracy figure"
+) |>
+  knitr::kable()
+```
+
+### Claude runs
+
+`data_raw/runs/*.jsonl`, one file per run named by model and prompt (for example `haiku_P5.jsonl`), and one JSON object per line per device.
+
+```{r}
+#| label: dict-runs
+tribble(
+  ~Field, ~Description,
+  "submission_number", "FDA submission number",
+  "model", "Claude model ID (claude-haiku-5-5, claude-sonnet-5-5 or claude-opus-5-5)",
+  "via", "How the model was called (claude-code: the Claude Code command-line interface)",
+  "usage", "Token counts reported by the API (input, cached and output tokens)",
+  "stop_reason", "Why the model stopped (tool_use when it returned the structured labels)",
+  "duration_s", "Time taken for the device, in seconds",
+  "list_price_usd", "List price of the call in US dollars, from the token counts",
+  "device.data_type", "Data type label: Images, Signals or another taxonomy value",
+  "device.clinical_function", "Clinical function label: Assessment or Intervention",
+  "device.ai_function", "List of AI function labels: Analysis and/or Generation",
+  "device.ai_subclass", "List of AI subclass labels, e.g. detection, triage, quantification/feature localization",
+  "device.confidence", "The model's self-reported confidence: high, medium or low",
+  "device.ifu_quote", "The indications for use, quoted from the summary",
+  "device.notes", "The model's short explanation of its labels"
+) |>
+  knitr::kable()
+```
+
+### Pilot comparison workbooks
+
+`data_raw/pilot_prompt1_qwen_gemma.xlsx` (Prompt 1) and `data_raw/pilot_prompt2_qwen_gemma.xlsx` (Prompt 2), sheet `Comparison`, one row per pilot device (29 rows). The files have a two-row header, so these are the names the report assigns to the columns.
+
+```{r}
+#| label: dict-pilot
+tribble(
+  ~Column, ~Description,
+  "submission_number", "FDA submission number",
+  "device", "Device name",
+  "lotter_data_type, qwen_data_type, gemma_data_type", "Data type, from the Lotter labels or the named model",
+  "lotter_clinical_function, qwen_clinical_function, gemma_clinical_function", "Clinical function of the AI output",
+  "lotter_ai_function, qwen_ai_function, gemma_ai_function", "AI function; multiple values are separated by |",
+  "lotter_ai_subclass, qwen_ai_subclass, gemma_ai_subclass", "AI subclass; multiple values are separated by |",
+  "qwen_confidence, gemma_confidence", "The model's self-reported confidence"
+) |>
+  knitr::kable()
+```
 
 ## Prompts
-[Links to P0–P5 in the repo, plus a short table of what each step adds.]
+
+The six prompts of the prompt ladder are in the project repository's [`fda_classifier/prompts/`](https://github.com/YamKabakov/lotter-claude-classifier/tree/main/fda_classifier/prompts) folder. Each contains everything in the one before it.
+
+```{r}
+#| label: tbl-prompts
+#| tbl-cap: "The prompt ladder. Each prompt adds one ingredient to the one before."
+tribble(
+  ~Prompt, ~`What it adds`, ~`All four (held-out)`,
+  "P0", "The label names only", pct(acc_of("Haiku", "P0"), 0.1),
+  "P1", "The taxonomy definitions from Singh et al. (2025)", pct(acc_of("Haiku", "P1"), 0.1),
+  "P2", "Task framing: the device is confirmed AI-enabled, quote its indications for use, label the AI component rather than the whole system", pct(acc_of("Haiku", "P2"), 0.1),
+  "P3", "Rules (each label once, be conservative, AI function first) and common mix-ups", pct(acc_of("Haiku", "P3"), 0.1),
+  "P4", "16 worked examples from development devices", pct(acc_of("Haiku", "P4"), 0.1),
+  "P5", "The authors' labelling conventions and a decision order, from development devices", pct(acc_of("Haiku", "P5"), 0.1)
+) |>
+  knitr::kable()
+```
 
 ## Code
 
