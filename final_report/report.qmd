@@ -1027,12 +1027,25 @@ outside_year <- spec_dev |>
     by = "year"
   ) |>
   arrange(year)
+# Pooled 2018-2025: radiology vs other specialties, all devices vs detection & diagnosis
+split_bars <- bind_rows(
+  spec_dev |>
+    filter(year <= 2025) |>
+    count(rad) |>
+    mutate(bar = "All AI devices"),
+  dd_year |>
+    filter(year <= 2025) |>
+    summarise(n = sum(n), .by = rad) |>
+    mutate(bar = "Detection & diagnosis devices")
+) |>
+  mutate(share = n / sum(n), total = sum(n), .by = bar)
+split_at <- function(b) {
+  split_bars$share[split_bars$bar == b & split_bars$rad == "Other specialties"]
+}
 dd_alt <- paste0(
-  "Line chart, 2018 to 2025, of the share of devices from outside radiology. For all AI devices it ranges from ",
-  pct(min(outside_year$all)), " to ", pct(max(outside_year$all)), " (", pct(outside_year$all[outside_year$year == 2025]), " in 2025). ",
-  "For detection and diagnosis devices it ranges from ", pct(min(outside_year$dd)), " to ", pct(max(outside_year$dd)),
-  " (", pct(outside_year$dd[outside_year$year == 2025]), " in 2025)",
-  if_else(min(outside_year$dd) >= 0.5, ", never below half.", ".")
+  "Two horizontal bars, 2018 to 2025, each split into other specialties and radiology. ",
+  "Other specialties make ", pct(split_at("All AI devices")), " of all AI devices but ",
+  pct(split_at("Detection & diagnosis devices")), " of detection and diagnosis devices."
 )
 mix_alt <- spec_mix |>
   filter(group == "Detection & diagnosis") |>
@@ -1056,64 +1069,48 @@ Medical AI is also concentrated in one specialty, a pattern Golshani and Joseph 
 
 ```{r}
 #| label: fig-spec-dd
-#| fig-cap: "Share of each year's FDA AI authorizations that come from outside radiology (FDA lead review panel), for all AI devices and for detection and diagnosis devices only, 2018 to 2025, labelled by Claude Haiku + P5. The detection, diagnosis and detection/diagnosis subclasses are combined; a device with two subclasses counts half. The first half of 2026 is left out."
+#| fig-cap: "FDA AI authorizations from 2018 to 2025 split by FDA lead review panel: radiology against all other specialties, for all AI devices and for detection and diagnosis devices only, labelled by Claude Haiku + P5. The detection, diagnosis and detection/diagnosis subclasses are combined; a device with two subclasses counts half. The first half of 2026 is left out."
 #| fig-width: 8
-#| fig-height: 4.2
+#| fig-height: 3.2
 #| fig-alt: !expr dd_alt
 
-outside_plot <- bind_rows(
-  outside_year |> transmute(year, share = all, series = "All AI devices"),
-  outside_year |> transmute(year, share = dd, series = "Detection & diagnosis")
-)
-outside_cols <- c(
-  "Detection & diagnosis" = sub_cols[["Detection & diagnosis"]],
-  "All AI devices" = grey
-)
-outside_end <- filter(outside_plot, year == 2025)
+split_plot <- split_bars |>
+  mutate(
+    rad = factor(rad, levels = c("Radiology", "Other specialties")),
+    row = factor(
+      paste0(bar, "\n(", comma(round(total)), " devices)"),
+      levels = rev(unique(paste0(bar, "\n(", comma(round(total)), " devices)")))
+    ),
+    # Name and share where it fits; the share alone in a narrow segment
+    label = if_else(share >= 0.3, paste0(rad, "  ", pct(share)), pct(share))
+  )
+split_cols <- c("Other specialties" = "#4D4D4D", "Radiology" = "#D9D9D9")
+split_text <- c("Other specialties" = "white", "Radiology" = ink)
 
-ggplot(outside_plot, aes(year, share, color = series)) +
-  geom_hline(yintercept = 0.5, linetype = "dashed", color = mid) +
-  note(
-    x = 2018,
-    y = 0.53,
-    hjust = 0,
-    color = mid,
-    size = 3.2,
-    label = "Half"
-  ) +
-  geom_line(linewidth = 1.1) +
-  geom_point(size = 2.6, color = "white") +
-  geom_point(size = 1.8) +
+ggplot(split_plot, aes(share, row, fill = rad)) +
+  geom_col(width = 0.62, color = "white", linewidth = 0.8) +
   geom_text(
-    data = outside_end,
-    aes(label = paste0(series, "  ", pct(share))),
-    x = 2025.2,
-    hjust = 0,
+    aes(label = label, color = rad),
+    position = position_stack(vjust = 0.5),
     family = font,
     size = 3.8,
     fontface = "bold"
   ) +
-  scale_color_manual(values = outside_cols) +
-  scale_x_continuous(
-    breaks = 2018:2025,
-    limits = c(2018, 2028.2),
-    expand = c(0.01, 0)
-  ) +
-  scale_y_continuous(
-    limits = c(0, 1),
-    breaks = seq(0, 1, 0.25),
-    labels = \(x) pct(x),
-    expand = c(0, 0)
-  ) +
-  coord_cartesian(clip = "off") +
+  scale_fill_manual(values = split_cols) +
+  scale_color_manual(values = split_text) +
+  scale_x_continuous(expand = c(0, 0)) +
   labs(
-    title = "Other specialties: few AI devices, but half or more of detection AI",
-    subtitle = "Share of each year's devices from outside radiology"
+    title = paste0(
+      "Other specialties make ", pct(split_at("All AI devices")),
+      " of AI devices but ", pct(split_at("Detection & diagnosis devices")),
+      " of detection AI"
+    ),
+    subtitle = "Devices authorized 2018 to 2025, by FDA review panel"
   ) +
   theme_clean() +
   theme(
-    panel.grid.major.y = element_line(color = "#F0F0F0"),
-    axis.text.y = element_text(color = mid)
+    axis.text.x = element_blank(),
+    axis.text.y = element_text(size = rel(1), lineheight = 1.1)
   )
 ```
 
