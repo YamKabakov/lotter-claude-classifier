@@ -554,7 +554,7 @@ In short, the answer is yes, and the prompt mattered more than the model. Small 
 
 # Research Questions
 
-Our main question is: **can a language model sort FDA-authorized AI devices into the Lotter taxonomy accurately enough to keep it up to date, and what do the updated labels show about how medical AI has changed since 2024?** We split it into six questions, each answered by one part of the results.
+Our main question is: **can a language model label new FDA-authorized AI devices well enough to keep the Lotter taxonomy up to date?** The first five questions below answer it. The sixth uses the updated labels to see how medical AI has changed since 2024.
 
 1. **What kind of model is needed?** Can small models that run on a laptop label devices as well as the experts?
 2. **Do bigger models help?** Are larger, more expensive Claude models (Haiku, Sonnet, Opus) more accurate?
@@ -610,14 +610,7 @@ flowchart LR
   F -- no --> H[New labels<br/>for 2024–2026 devices]
 ```
 
-Each device gets four labels:
-
-- **Data type:** the input the AI uses, mostly images or signals such as an ECG.
-- **Clinical function:** whether the output helps with an assessment (such as a diagnosis) or an intervention (such as surgical planning).
-- **AI function:** whether the AI analyses existing data or generates new data.
-- **AI subclass:** what exactly the AI does. An analysis device may detect, diagnose, triage, quantify (measure) or predict. A generation device may enhance images, guide image capture or create synthetic data.
-
-For example, Hologic's ImageChecker M1000, an early mammography system that marks suspicious areas for a radiologist to look at again, is labelled Images, Assessment, Analysis and detection. A device can have more than one AI function or subclass. A label counts as correct only if the model's set of labels matches the experts' set exactly, so an extra or missing label counts as wrong. Our main measure, "all four", requires all four labels to be correct.
+Each device gets four labels. The data type is the input the AI uses, mostly images or signals such as an ECG. The clinical function is whether the output helps with an assessment (such as a diagnosis) or an intervention (such as surgical planning). The AI function is whether the AI analyses existing data or generates new data. The AI subclass says what exactly the AI does: an analysis device may detect, diagnose, triage, quantify (measure) or predict, and a generation device may enhance images, guide image capture or create synthetic data. For example, Hologic's ImageChecker M1000, an early mammography system that marks suspicious areas for a radiologist to look at again, is labelled Images, Assessment, Analysis and detection. A device can have more than one AI function or subclass. A label counts as correct only if the model's set of labels matches the experts' set exactly, so an extra or missing label counts as wrong. Our main measure, "all four", requires all four labels to be correct.
 
 ## What kind of model is needed?
 
@@ -627,7 +620,7 @@ The small models did reasonably well on the three broad labels but poorly on the
 
 ```{r}
 #| label: fig-pilot
-#| fig-cap: "Share of devices where each model's labels matched the experts', for each label and for all four together. The laptop models (dark grey) were tested on 29 pilot devices and the Claude models (orange) on 758 held-out devices, all with the same prompt (P3). Under each Claude model: the cost of labelling all 1,016 Lotter devices."
+#| fig-cap: "Share of devices where each model's labels matched the experts', for each label and for all four together. The laptop models (dark grey) were tested on 29 pilot devices and the Claude models (orange) on 758 held-out devices, all with the same prompt (P3). Next to each Claude model: the cost of labelling all 1,016 Lotter devices."
 #| fig-width: 9
 #| fig-height: 4.2
 #| fig-alt: "Five small panels, one per label. Claude Haiku, Sonnet and Opus score 94 to 97 percent on data type, clinical function and AI function, and about 82 percent on AI subclass. qwen3 scores 93, 76, 59 and 24 percent, gemma4 97, 83, 90 and 41 percent. On all four labels, qwen3 17 percent, gemma4 34 percent, Claude 75 to 77 percent."
@@ -641,11 +634,11 @@ pilot_all <- function(p, m) {
   ))
 }
 model_labels <- c(
-  qwen = "qwen3 4B\nlaptop, free",
-  gemma = "gemma4 4B\nlaptop, free",
-  Haiku = paste0("Claude Haiku\n", scales::dollar(cost[["Haiku"]])),
-  Sonnet = paste0("Claude Sonnet\n", scales::dollar(cost[["Sonnet"]])),
-  Opus = paste0("Claude Opus\n", scales::dollar(cost[["Opus"]]))
+  qwen = "qwen3 4B, free\n29 pilot devices",
+  gemma = "gemma4 4B, free\n29 pilot devices",
+  Haiku = paste0("Claude Haiku, ", scales::dollar(cost[["Haiku"]]), "\n758 held-out devices"),
+  Sonnet = paste0("Claude Sonnet, ", scales::dollar(cost[["Sonnet"]]), "\n758 held-out devices"),
+  Opus = paste0("Claude Opus, ", scales::dollar(cost[["Opus"]]), "\n758 held-out devices")
 )
 laptop <- expand_grid(m = c("qwen", "gemma"), f = c(fields, "all_four")) |>
   mutate(
@@ -693,7 +686,7 @@ ggplot(compare, aes(acc, model, color = family)) +
   scale_x_continuous(limits = c(0, 1.32), expand = c(0, 0)) +
   labs(
     title = "Every model is good at the broad labels; the AI subclass separates them",
-    subtitle = "Devices labelled the same as the experts. Laptop models: 29 pilot devices. Claude: 758 held-out\ndevices. Same prompt for every model."
+    subtitle = "Share of devices labelled the same as the experts, with the same prompt for every model"
   ) +
   theme_clean() +
   theme(
@@ -817,11 +810,11 @@ agree <- by_subclass |>
   mutate(share = right / n) |>
   left_join(top_miss, by = "expert", suffix = c("", "_miss")) |>
   mutate(
-    expert = fct_reorder(expert, share),
+    expert = fct_reorder(str_to_sentence(expert), share),
     miss = if_else(
       is.na(said),
       "",
-      paste0(said, " (", n_miss, ")")
+      paste0(str_to_sentence(said), " (", n_miss, ")")
     )
   )
 
@@ -1112,9 +1105,7 @@ ggplot(outside_plot, aes(year, share, color = series)) +
   coord_cartesian(clip = "off") +
   labs(
     title = paste0(
-      "Other specialties have about ",
-      one_in(non_rad_n / nrow(spec_dev)),
-      " AI devices, but half or more of detection AI"
+      "Other specialties have a small share of AI devices, but half or more of detection AI"
     ),
     subtitle = "Share of each year's devices that come from outside radiology"
   ) +
