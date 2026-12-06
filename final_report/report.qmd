@@ -814,11 +814,6 @@ agree <- by_subclass |>
   mutate(share = right / n) |>
   left_join(top_miss, by = "expert", suffix = c("", "_miss")) |>
   mutate(
-    highlight = case_when(
-      expert %in% c("detection", "diagnosis", "detection/diagnosis") ~ "dd",
-      expert == "image enhancement" ~ "ie",
-      .default = "other"
-    ),
     expert = fct_reorder(str_to_sentence(expert), share),
     miss = if_else(
       is.na(said),
@@ -833,7 +828,7 @@ ggplot(agree, aes(share, expert)) +
     color = "#E6E6E6",
     linewidth = 1.2
   ) +
-  geom_point(aes(color = highlight), size = 3.6) +
+  geom_point(color = grey, size = 3.6) +
   geom_text(
     aes(label = paste0(right, " of ", n)),
     hjust = 1.35,
@@ -857,14 +852,6 @@ ggplot(agree, aes(share, expert)) +
     fontface = "bold",
     label = "When wrong, Haiku most often said"
   ) +
-  scale_color_manual(
-    values = c(
-      dd = sub_cols[["Detection & diagnosis"]],
-      ie = sub_cols[["Image enhancement"]],
-      other = grey
-    ),
-    guide = "none"
-  ) +
   scale_x_continuous(
     limits = c(0.5, 1.5),
     breaks = c(0.5, 0.75, 1),
@@ -873,7 +860,7 @@ ggplot(agree, aes(share, expert)) +
   ) +
   labs(
     title = "Haiku's errors are mostly between similar subclasses",
-    subtitle = "Each row is one subclass the experts gave. The dot shows how often Haiku + P5 gave the same\nsubclass on held-out devices. Green: the three overlapping detection subclasses. Purple:\nimage enhancement, most often read as quantification."
+    subtitle = "Each row is one subclass the experts gave. The dot shows how often Haiku + P5 gave the same\nsubclass on held-out devices."
   ) +
   scale_y_discrete(expand = expansion(add = c(0.6, 1.2))) +
   coord_cartesian(clip = "off") +
