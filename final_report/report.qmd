@@ -1022,16 +1022,21 @@ gen_since_2018 <- filter(spec_dev, str_detect(ai_function, "generation"))
 gen_rad <- sum(gen_since_2018$lead_panel == "Radiology")
 
 # Alt text numbers
+# Share of each year's devices from outside radiology: all devices vs detection & diagnosis
+outside_year <- spec_dev |>
+  filter(year <= 2025) |>
+  summarise(all = mean(rad != "Radiology"), .by = year) |>
+  left_join(
+    summarise(dd_year, dd = sum(n[rad != "Radiology"]) / sum(n), .by = year),
+    by = "year"
+  ) |>
+  arrange(year)
 dd_alt <- paste0(
-  "Line chart of detection and diagnosis devices per year, 2018 to 2025. Other specialties go from ",
-  round(dd_rad_at(2018, "Other specialties"), 1),
-  " to ",
-  round(dd_rad_at(2025, "Other specialties")),
-  "; radiology from ",
-  round(dd_rad_at(2018, "Radiology"), 1),
-  " to ",
-  round(dd_rad_at(2025, "Radiology")),
-  "."
+  "Line chart, 2018 to 2025, of the share of devices from outside radiology. For all AI devices it ranges from ",
+  pct(min(outside_year$all)), " to ", pct(max(outside_year$all)), " (", pct(outside_year$all[outside_year$year == 2025]), " in 2025). ",
+  "For detection and diagnosis devices it ranges from ", pct(min(outside_year$dd)), " to ", pct(max(outside_year$dd)),
+  " (", pct(outside_year$dd[outside_year$year == 2025]), " in 2025)",
+  if_else(min(outside_year$dd) >= 0.5, ", never below half.", ".")
 )
 mix_alt <- spec_mix |>
   filter(group == "Detection & diagnosis") |>
@@ -1052,53 +1057,73 @@ In absolute numbers, triage did not collapse; it stopped growing. About `r round
 
 Separately, the share of devices that generate data, rather than analyse it, rose from `r pct(gen_at(2018))` in 2018 to `r pct(gen_at(2021))` in 2021 and has stayed between `r pct(gen_since_2021[1])` and `r pct(gen_since_2021[2])` since. Almost all of them are radiology devices: `r gen_rad` of the `r nrow(gen_since_2018)` since 2018.
 
-Medical AI is also concentrated in one specialty, a pattern Golshani and Joseph (2026) also describe. We use the FDA's lead review panel as the specialty, which, as the Introduction notes, is only a rough guide. Radiology, the panel that reviews imaging software and scanners, has `r pct(rad_at(2025))` of 2025's AI devices. Its share rose from `r pct(rad_at(2018))` in 2018 to `r pct(rad_at(2020))` in 2020 and has fallen since. Yet detection and diagnosis, the subclass behind the growth in @fig-mix, comes mostly from outside radiology (@fig-spec-dd). Other specialties have only `r comma(non_rad_n)` of the `r comma(nrow(spec_dev))` devices since 2018, but `r pct(dd_non_rad_share)` of the detection and diagnosis devices from 2018 to 2025. In 2025 they had `r round(dd_rad_at(2025, "Other specialties"))` such devices, against radiology's `r round(dd_rad_at(2025, "Radiology"))`.
+Medical AI is also concentrated in one specialty, a pattern Golshani and Joseph (2026) also describe. We use the FDA's lead review panel as the specialty, which, as the Introduction notes, is only a rough guide. Radiology, the panel that reviews imaging software and scanners, has `r pct(rad_at(2025))` of 2025's AI devices. Its share rose from `r pct(rad_at(2018))` in 2018 to `r pct(rad_at(2020))` in 2020 and has fallen since. Yet detection and diagnosis, the subclass behind the growth in @fig-mix, comes mostly from outside radiology (@fig-spec-dd). Other specialties have only `r comma(non_rad_n)` of the `r comma(nrow(spec_dev))` devices since 2018, but `r pct(dd_non_rad_share)` of the detection and diagnosis devices from 2018 to 2025, and never less than `r pct(min(outside_year$dd))` in any year. In 2025 they had `r round(dd_rad_at(2025, "Other specialties"))` such devices, against radiology's `r round(dd_rad_at(2025, "Radiology"))`.
 
 ```{r}
 #| label: fig-spec-dd
-#| fig-cap: "Detection and diagnosis devices authorized per year, in radiology and in all other specialties (FDA lead panel), 2018 to 2025, labelled by Claude Haiku + P5. The detection, diagnosis and detection/diagnosis subclasses are combined; a device with two subclasses counts half. The first half of 2026 is left out."
+#| fig-cap: "Share of each year's FDA AI authorizations that come from outside radiology (FDA lead review panel), for all AI devices and for detection and diagnosis devices only, 2018 to 2025, labelled by Claude Haiku + P5. The detection, diagnosis and detection/diagnosis subclasses are combined; a device with two subclasses counts half. The first half of 2026 is left out."
 #| fig-width: 8
 #| fig-height: 4.2
 #| fig-alt: !expr dd_alt
 
-dd_plot <- dd_year |>
-  mutate(rad = factor(rad, levels = c("Other specialties", "Radiology")))
-dd_cols <- c(
-  "Other specialties" = sub_cols[["Detection & diagnosis"]],
-  "Radiology" = grey
+outside_plot <- bind_rows(
+  outside_year |> transmute(year, share = all, series = "All AI devices"),
+  outside_year |> transmute(year, share = dd, series = "Detection & diagnosis")
 )
-dd_end <- filter(dd_plot, year == 2025)
+outside_cols <- c(
+  "Detection & diagnosis" = sub_cols[["Detection & diagnosis"]],
+  "All AI devices" = grey
+)
+outside_end <- filter(outside_plot, year == 2025)
 
-ggplot(dd_plot, aes(year, n, color = rad)) +
+ggplot(outside_plot, aes(year, share, color = series)) +
+  geom_hline(yintercept = 0.5, linetype = "dashed", color = mid) +
+  note(
+    x = 2018,
+    y = 0.53,
+    hjust = 0,
+    color = mid,
+    size = 3.2,
+    label = "Half"
+  ) +
   geom_line(linewidth = 1.1) +
   geom_point(size = 2.6, color = "white") +
   geom_point(size = 1.8) +
   geom_text(
-    data = dd_end,
-    aes(label = paste0(rad, "  ", round(n))),
+    data = outside_end,
+    aes(label = paste0(series, "  ", pct(share))),
     x = 2025.2,
     hjust = 0,
     family = font,
     size = 3.8,
     fontface = "bold"
   ) +
-  scale_color_manual(values = dd_cols) +
+  scale_color_manual(values = outside_cols) +
   scale_x_continuous(
     breaks = 2018:2025,
-    limits = c(2018, 2027.3),
+    limits = c(2018, 2028.2),
     expand = c(0.01, 0)
   ) +
   scale_y_continuous(
-    limits = c(0, NA),
-    expand = expansion(mult = c(0, 0.08))
+    limits = c(0, 1),
+    breaks = seq(0, 1, 0.25),
+    labels = \(x) pct(x),
+    expand = c(0, 0)
   ) +
   coord_cartesian(clip = "off") +
   labs(
-    title = "Most detection AI now comes from outside radiology",
-    subtitle = "Detection and diagnosis devices authorized per year"
+    title = paste0(
+      "Other specialties have about ",
+      one_in(non_rad_n / nrow(spec_dev)),
+      " AI devices, but half or more of detection AI"
+    ),
+    subtitle = "Share of each year's devices that come from outside radiology"
   ) +
   theme_clean() +
-  theme(panel.grid.major.y = element_line(color = "#F0F0F0"))
+  theme(
+    panel.grid.major.y = element_line(color = "#F0F0F0"),
+    axis.text.y = element_text(color = mid)
+  )
 ```
 
 The specialties also build different kinds of AI (@fig-spec-mix). In radiology, `r pct(mix_of("Radiology", "Quantification"))` of devices measure anatomy or locate features, and only `r pct(mix_of("Radiology", "Detection & diagnosis"))` detect or diagnose disease. In other specialties it is the other way round: detection and diagnosis is `r pct(mix_of("Cardiovascular", "Detection & diagnosis"))` of cardiovascular devices and `r pct(mix_of("Gastroenterology-Urology", "Detection & diagnosis"))` of gastroenterology-urology devices. Image enhancement and acquisition guidance are almost all radiology, because they work on the medical images themselves.
