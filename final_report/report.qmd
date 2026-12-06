@@ -608,6 +608,14 @@ flowchart LR
   E --> F{Device in<br/>Lotter?}
   F -- yes --> G[Score against<br/>expert labels]
   F -- no --> H[New labels<br/>for 2024–2026 devices]
+  classDef step fill:#F4F4F4,stroke:#B3B3B3,color:#222222
+  classDef model fill:#E8590C,stroke:#E8590C,color:#FFFFFF
+  classDef scored fill:#FFFFFF,stroke:#7F7F7F,color:#222222
+  classDef fresh fill:#FBE3D6,stroke:#E8590C,color:#222222
+  class A,B,C,E,F step
+  class D model
+  class G scored
+  class H fresh
 ```
 
 Each device gets four labels. The data type is the input the AI uses, mostly images or signals such as an ECG. The clinical function is whether the output helps with an assessment (such as a diagnosis) or an intervention (such as surgical planning). The AI function is whether the AI analyses existing data or generates new data. The AI subclass says what exactly the AI does: an analysis device may detect, diagnose, triage, quantify (measure) or predict, and a generation device may enhance images, guide image capture or create synthetic data. For example, Hologic's ImageChecker M1000, an early mammography system that marks suspicious areas for a radiologist to look at again, is labelled Images, Assessment, Analysis and detection. A device can have more than one AI function or subclass. A label counts as correct only if the model's set of labels matches the experts' set exactly, so an extra or missing label counts as wrong. Our main measure, "all four", requires all four labels to be correct.
@@ -810,6 +818,11 @@ agree <- by_subclass |>
   mutate(share = right / n) |>
   left_join(top_miss, by = "expert", suffix = c("", "_miss")) |>
   mutate(
+    group = subclass_group(if_else(
+      expert == "quantification",
+      "quantification/feature localization",
+      as.character(expert)
+    )),
     expert = fct_reorder(str_to_sentence(expert), share),
     miss = if_else(
       is.na(said),
@@ -824,7 +837,7 @@ ggplot(agree, aes(share, expert)) +
     color = "#E6E6E6",
     linewidth = 1.2
   ) +
-  geom_point(aes(color = share < 0.85), size = 3.6) +
+  geom_point(aes(color = group), size = 3.6) +
   geom_text(
     aes(label = paste0(right, " of ", n)),
     hjust = 1.35,
@@ -848,7 +861,7 @@ ggplot(agree, aes(share, expert)) +
     fontface = "bold",
     label = "When wrong, Haiku most often said"
   ) +
-  scale_color_manual(values = c(`TRUE` = ink, `FALSE` = grey)) +
+  scale_color_manual(values = sub_cols, guide = "none") +
   scale_x_continuous(
     limits = c(0.5, 1.5),
     breaks = c(0.5, 0.75, 1),
@@ -857,7 +870,7 @@ ggplot(agree, aes(share, expert)) +
   ) +
   labs(
     title = "Haiku's errors are mostly between similar subclasses",
-    subtitle = "Each row is one subclass the experts gave. The dot shows how often Haiku + P5 gave the same\nsubclass on held-out devices (dark dots: below 85%)."
+    subtitle = "Each row is one subclass the experts gave. The dot shows how often Haiku + P5 gave the same\nsubclass on held-out devices, in the subclass colours used throughout the report."
   ) +
   scale_y_discrete(expand = expansion(add = c(0.6, 1.2))) +
   coord_cartesian(clip = "off") +
