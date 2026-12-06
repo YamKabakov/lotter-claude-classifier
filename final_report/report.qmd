@@ -1107,9 +1107,7 @@ ggplot(outside_plot, aes(year, share, color = series)) +
   ) +
   coord_cartesian(clip = "off") +
   labs(
-    title = paste0(
-      "Other specialties have a small share of AI devices, but half or more of detection AI"
-    ),
+    title = "Other specialties: few AI devices, but half or more of detection AI",
     subtitle = "Share of each year's devices from outside radiology"
   ) +
   theme_clean() +
