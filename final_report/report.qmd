@@ -541,7 +541,7 @@ ggplot(shown, aes(date, total)) +
       comma(nrow(growth)),
       " in eight and a half years"
     ),
-    subtitle = "Total AI-enabled medical devices authorized by the FDA to date"
+    subtitle = "Running total of FDA-authorized AI devices"
   ) +
   theme_clean() +
   theme(
@@ -690,7 +690,7 @@ ggplot(compare, aes(acc, model, color = family)) +
   scale_x_continuous(limits = c(0, 1.32), expand = c(0, 0)) +
   labs(
     title = "Every model is good at the broad labels; the AI subclass separates them",
-    subtitle = "Share of devices labelled the same as the experts, with the same prompt for every model"
+    subtitle = "Share labelled the same as the experts"
   ) +
   theme_clean() +
   theme(
@@ -779,7 +779,7 @@ ggplot(ladder_steps, aes(step, acc)) +
       " to ",
       pct(p5, 0.1)
     ),
-    subtitle = "Held-out devices where Claude Haiku got all four labels right, as each prompt\nadds one thing to the one before"
+    subtitle = "Held-out devices with all four labels right"
   ) +
   theme_clean() +
   theme(
@@ -860,7 +860,7 @@ ggplot(agree, aes(share, expert)) +
   ) +
   labs(
     title = "Haiku's errors are mostly between similar subclasses",
-    subtitle = "Each row is one subclass the experts gave. The dot shows how often Haiku + P5 gave the same\nsubclass on held-out devices."
+    subtitle = "Share of each expert subclass that Haiku matched"
   ) +
   scale_y_discrete(expand = expansion(add = c(0.6, 1.2))) +
   coord_cartesian(clip = "off") +
@@ -939,7 +939,7 @@ ggplot(mix_plot, aes(year, share, fill = group)) +
   coord_cartesian(clip = "off") +
   labs(
     title = "Measurement is half of medical AI; detection is growing, triage shrinking",
-    subtitle = "Share of each year's FDA AI authorizations by AI subclass",
+    subtitle = "Share of each year's devices",
     caption = "* January to June 2026. Labels at the right are 2026 shares."
   ) +
   theme_clean() +
@@ -1110,7 +1110,7 @@ ggplot(outside_plot, aes(year, share, color = series)) +
     title = paste0(
       "Other specialties have a small share of AI devices, but half or more of detection AI"
     ),
-    subtitle = "Share of each year's devices that come from outside radiology"
+    subtitle = "Share of each year's devices from outside radiology"
   ) +
   theme_clean() +
   theme(
@@ -1159,7 +1159,7 @@ ggplot(spec_mix_plot, aes(share, fct_rev(row), fill = group)) +
   scale_x_continuous(labels = \(x) pct(x), expand = c(0, 0)) +
   labs(
     title = "Radiology AI measures; AI in other specialties looks for disease",
-    subtitle = "Share of each specialty's AI devices by subclass, 2018 to June 2026 (number of devices in brackets)",
+    subtitle = "Share of each specialty's devices (device count in brackets)",
     fill = NULL
   ) +
   theme_clean() +
