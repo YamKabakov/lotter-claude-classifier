@@ -550,7 +550,7 @@ ggplot(shown, aes(date, total)) +
   )
 ```
 
-Our answer is yes, but not through model size. Small models that run on a laptop were not good enough, and Claude Opus, about `r round(cost[["Opus"]] / cost[["Haiku"]])` times the price of the smallest Claude model, Haiku, was not measurably better. The prompt did the work: definitions, worked examples and the authors' own labelling conventions raised Haiku's share of held-out devices with all four labels right from `r pct(p0, 0.1)` to `r pct(p5, 0.1)`. Applied to all `r comma(n_all)` authorizations through June 2026, the labels show that measurement tools still make up about half of each year's devices, triage tools fell from `r one_in(peak$share)` new devices in `r peak$year` to `r one_in(latest$share)` in 2025, and detection and diagnosis grew mostly outside radiology.
+Our answer is yes, but not through model size. Small models that run on a laptop were not good enough, and Claude Opus, about `r round(cost[["Opus"]] / cost[["Haiku"]])` times the price of the smallest Claude model, Haiku, was not measurably better. The prompt did the work: definitions, worked examples and the authors' own labelling conventions raised Haiku's share of held-out devices with all four labels right from `r pct(p0, 0.1)` to `r pct(p5, 0.1)`. Applied to all `r comma(n_all)` authorizations through June 2026, the labels show that measurement tools still make up about half of each year's devices, triage tools fell from `r one_in(peak$share)` new devices in `r peak$year` to `r one_in(latest$share)` in 2025, and detection and diagnosis grew mostly outside radiology. The model's self-reported confidence also tracks its accuracy, which shows which of the new labels a human should check.
 
 # Research Questions
 
@@ -1001,9 +1001,13 @@ tri_spec <- spec_long |>
   filter(lead_panel %in% c("Radiology", "Cardiovascular")) |>
   filter(year <= 2021 | year >= 2024) |>
   mutate(early = year <= 2021) |>
-  summarise(share = sum(w[group == "Triage"]) / sum(w), .by = c(lead_panel, early))
-tri_spec_at <- function(s, early) {
-  tri_spec$share[tri_spec$lead_panel == s & tri_spec$early == early]
+  summarise(
+    n = sum(w[group == "Triage"]),
+    share = n / sum(w),
+    .by = c(lead_panel, early)
+  )
+tri_spec_at <- function(s, early, what = "share") {
+  tri_spec[[what]][tri_spec$lead_panel == s & tri_spec$early == early]
 }
 
 # Generation devices since 2018 reviewed by the radiology panel
@@ -1029,9 +1033,9 @@ mix_alt <- paste0(
 )
 ```
 
-In absolute numbers, triage did not collapse; it stalled. About `r round(tri$n[tri$year == 2022])` triage devices were authorized in 2022 and `r round(latest$n)` in 2025, while total authorizations doubled. Four checks suggest the trend is real rather than an artifact. First, triage is the subclass the labeller gets right most reliably, `r sum(triage_test$ai_subclass_ok)` of `r nrow(triage_test)` held-out devices. Second, it is not one company's story: Aidoc, the largest triage maker, accounts for `r sum(is_aidoc)` of the `r nrow(triage_devices)` triage devices since 2018, and without Aidoc triage still falls from `r pct(tri_no_aidoc_at(peak$year), 0.1)` of devices in `r peak$year` to `r pct(tri_no_aidoc_at(2025), 0.1)` in 2025. Third, it is not one specialty's story either: from 2018–21 to 2024–26, triage fell from `r pct(tri_spec_at("Radiology", TRUE))` to `r pct(tri_spec_at("Radiology", FALSE))` of radiology devices and from `r pct(tri_spec_at("Cardiovascular", TRUE))` to `r pct(tri_spec_at("Cardiovascular", FALSE))` of cardiovascular devices. Fourth, the decline continues into the first half of 2026. Meanwhile, the share of devices that generate data rather than analyse it rose from `r pct(gen_at(2018))` in 2018 to `r pct(gen_at(2021))` in 2021 and has stayed between `r pct(gen_since_2021[1])` and `r pct(gen_since_2021[2])` since; `r gen_rad` of the `r nrow(gen_since_2018)` such devices since 2018 are reviewed by the radiology panel.
+In absolute numbers, triage did not collapse; it stalled. About `r round(tri$n[tri$year == 2022])` triage devices were authorized in 2022 and `r round(latest$n)` in 2025, while total authorizations doubled. Four checks suggest the trend is real rather than an artifact. First, triage is the subclass the labeller gets right most reliably, `r sum(triage_test$ai_subclass_ok)` of `r nrow(triage_test)` held-out devices. Second, it is not one company's story: Aidoc, the largest triage maker, accounts for `r sum(is_aidoc)` of the `r nrow(triage_devices)` triage devices since 2018, and without Aidoc triage still falls from `r pct(tri_no_aidoc_at(peak$year), 0.1)` of devices in `r peak$year` to `r pct(tri_no_aidoc_at(2025), 0.1)` in 2025. Third, it is not one specialty's story either: from 2018–21 to 2024–26, triage fell from `r pct(tri_spec_at("Radiology", TRUE))` to `r pct(tri_spec_at("Radiology", FALSE))` of radiology devices and from `r pct(tri_spec_at("Cardiovascular", TRUE))` to `r pct(tri_spec_at("Cardiovascular", FALSE))` of cardiovascular devices, although the cardiovascular figures rest on few devices (`r round(tri_spec_at("Cardiovascular", TRUE, "n"))` triage devices early, `r round(tri_spec_at("Cardiovascular", FALSE, "n"))` recently). Fourth, the decline continues into the first half of 2026. Meanwhile, the share of devices that generate data rather than analyse it rose from `r pct(gen_at(2018))` in 2018 to `r pct(gen_at(2021))` in 2021 and has stayed between `r pct(gen_since_2021[1])` and `r pct(gen_since_2021[2])` since; `r gen_rad` of the `r nrow(gen_since_2018)` such devices since 2018 are reviewed by the radiology panel.
 
-The market view also hides how concentrated medical AI is, the specialty concentration Golshani and Joseph (2026) describe. We use the FDA's lead review panel as the specialty, an imperfect proxy, as the Introduction notes. Radiology, the panel that reviews imaging software and scanners, accounts for `r pct(rad_at(2025))` of 2025's AI devices, up from `r pct(rad_at(2018))` in 2018. Yet detection and diagnosis, the subclass that drove the growth in @fig-mix, comes mostly from outside it (@fig-spec-dd). Other specialties have only `r comma(non_rad_n)` of the `r comma(nrow(spec_dev))` devices since 2018, but `r pct(dd_non_rad_share)` of the detection and diagnosis devices from 2018 to 2025, and in 2025 they had `r round(dd_rad_at(2025, "Other specialties"))` such devices to radiology's `r round(dd_rad_at(2025, "Radiology"))`.
+The market view also hides how concentrated medical AI is, the specialty concentration Golshani and Joseph (2026) describe. We use the FDA's lead review panel as the specialty, an imperfect proxy, as the Introduction notes. Radiology, the panel that reviews imaging software and scanners, accounts for `r pct(rad_at(2025))` of 2025's AI devices; its share rose from `r pct(rad_at(2018))` in 2018 to `r pct(rad_at(2020))` in 2020 and has fallen since. Yet detection and diagnosis, the subclass that drove the growth in @fig-mix, comes mostly from outside it (@fig-spec-dd). Other specialties have only `r comma(non_rad_n)` of the `r comma(nrow(spec_dev))` devices since 2018, but `r pct(dd_non_rad_share)` of the detection and diagnosis devices from 2018 to 2025, and in 2025 they had `r round(dd_rad_at(2025, "Other specialties"))` such devices to radiology's `r round(dd_rad_at(2025, "Radiology"))`.
 
 ```{r}
 #| label: fig-spec-dd
