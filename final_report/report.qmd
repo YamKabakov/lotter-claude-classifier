@@ -240,6 +240,17 @@ ink <- "#222222"
 mid <- "#7F7F7F"
 local_col <- "#2F6FB3" # the laptop models
 
+# One colour per AI subclass group, shared by every subclass chart. Checked for
+# colour-blind separation between neighbouring colours (OKLab delta E >= 8).
+sub_cols <- c(
+  "Quantification" = "#2F6FB3",
+  "Detection & diagnosis" = "#1F9E6A",
+  "Triage" = "#E8590C",
+  "Image enhancement" = "#8A63D2",
+  "Acquisition guidance" = "#D9A100",
+  "Other (predictive, synthetic data)" = "#B3B3B3"
+)
+
 theme_clean <- function() {
   theme_minimal(base_size = 12, base_family = font) +
     theme(
@@ -837,23 +848,7 @@ With the taxonomy extended, we can look at how medical AI has changed through mi
 #| fig-height: 4.8
 #| fig-alt: "Stacked area chart of AI subclass shares by year. Quantification is about half every year. Detection and diagnosis grows from 13 percent in 2018 to 23 percent in 2025. Triage peaks near 16 percent in 2020 and 2022, then falls to 6 percent. Image enhancement is around 10 to 13 percent."
 
-# Muted fills; the end labels use darker shades of the same hues for contrast.
-mix_cols <- c(
-  "Quantification" = "#9DB4CF",
-  "Detection & diagnosis" = "#A8CDB4",
-  "Triage" = "#E8B293",
-  "Image enhancement" = "#BCB0D6",
-  "Acquisition guidance" = "#E9D49A",
-  "Other (predictive, synthetic data)" = "#D3D3D3"
-)
-mix_text <- c(
-  "Quantification" = "#4A6A8F",
-  "Detection & diagnosis" = "#4C8160",
-  "Triage" = "#B5653A",
-  "Image enhancement" = "#6C5D96",
-  "Acquisition guidance" = "#9A7E2C",
-  "Other (predictive, synthetic data)" = "#8A8A8A"
-)
+# Fills from the shared subclass palette; end labels in the text colour.
 mix_plot <- mix |>
   mutate(group = factor(group, levels = rev(group_levels)))
 mix_end <- mix_plot |>
@@ -874,11 +869,10 @@ ggplot(mix_plot, aes(year, share, fill = group)) +
   geom_area(color = "white", linewidth = 0.4) +
   geom_text(
     data = mix_end,
-    aes(x = 2026.15, y = y, label = label, color = group),
-    hjust = 0, family = font, size = 3.4, fontface = "bold"
+    aes(x = 2026.15, y = y, label = label),
+    hjust = 0, family = font, size = 3.4, fontface = "bold", color = ink
   ) +
-  scale_fill_manual(values = mix_cols) +
-  scale_color_manual(values = mix_text) +
+  scale_fill_manual(values = sub_cols) +
   scale_x_continuous(
     breaks = 2018:2026,
     labels = c(2018:2025, "2026*"),
@@ -901,6 +895,394 @@ ggplot(mix_plot, aes(year, share, fill = group)) +
 ```
 
 In absolute numbers, triage did not collapse; it stalled. About `r round(tri$n[tri$year == 2022])` triage devices were authorized in 2022 and `r round(latest$n)` in 2025, while total authorizations doubled. Three checks suggest the trend is real rather than an artifact. First, triage is the subclass the labeller gets right most reliably, `r sum(triage_test$ai_subclass_ok)` of `r nrow(triage_test)` held-out devices. Second, it is not one company's story: Aidoc, the largest triage maker, accounts for `r sum(is_aidoc)` of the `r nrow(triage_devices)` triage devices since 2018, and without Aidoc triage still falls from `r pct(tri_no_aidoc_at(peak$year), 0.1)` of devices in `r peak$year` to `r pct(tri_no_aidoc_at(2025), 0.1)` in 2025. Third, the decline continues into the first half of 2026. Meanwhile, the share of devices that generate data rather than analyse it rose from `r pct(gen_at(2018))` in 2018 to `r pct(gen_at(2021))` in 2021 and has stayed between `r pct(gen_since_2021[1])` and `r pct(gen_since_2021[2])` since.
+
+## Which specialties drive the change?
+
+```{r}
+#| label: specialty
+#| include: false
+
+# Specialty = the FDA's lead review panel. Everything from 2018, labelled by Haiku + P5.
+spec_levels <- c(
+  "Radiology",
+  "Cardiovascular",
+  "Neurology",
+  "Gastroenterology-Urology",
+  "Anesthesiology",
+  "Hematology",
+  "All other panels"
+)
+spec4_levels <- c("Radiology", "Cardiovascular", "Neurology", "Other specialties")
+
+sub_short <- c(
+  "Quantification" = "Quantification",
+  "Detection & diagnosis" = "Detection & diagnosis",
+  "Triage" = "Triage",
+  "Image enhancement" = "Image enhancement",
+  "Acquisition guidance" = "Acquisition guidance",
+  "Other (predictive, synthetic data)" = "Other"
+)
+
+spec_dev <- combined |>
+  filter(year >= 2018) |>
+  mutate(
+    spec = factor(
+      if_else(lead_panel %in% spec_levels, lead_panel, "All other panels"),
+      levels = spec_levels
+    ),
+    spec4 = factor(
+      if_else(
+        lead_panel %in% spec4_levels[1:3],
+        lead_panel,
+        "Other specialties"
+      ),
+      levels = spec4_levels
+    ),
+    rad = if_else(lead_panel == "Radiology", "Radiology", "Other specialties")
+  )
+spec_long <- long_subclass(spec_dev)
+
+# Radiology's share of each year's devices
+rad_share <- spec_dev |>
+  summarise(share = mean(rad == "Radiology"), .by = year)
+rad_at <- function(y) rad_share$share[rad_share$year == y]
+non_rad_n <- sum(spec_dev$rad != "Radiology")
+
+# Detection & diagnosis devices per year, radiology vs the rest
+dd_year <- spec_long |>
+  filter(group == "Detection & diagnosis") |>
+  summarise(n = sum(w), .by = c(year, rad)) |>
+  complete(year = 2018:2026, rad, fill = list(n = 0))
+dd_at <- function(y, who) dd_year$n[dd_year$year == y & dd_year$rad == who]
+dd_full <- filter(dd_year, year <= 2025)
+dd_non_rad_share <- with(dd_full, sum(n[rad != "Radiology"]) / sum(n))
+
+# Subclass mix within each specialty, 2018 onward
+spec_mix <- spec_long |>
+  summarise(n = sum(w), .by = c(spec, group)) |>
+  complete(spec, group, fill = list(n = 0)) |>
+  mutate(share = n / sum(n), devices = sum(n), .by = spec)
+mix_of <- function(s, g) spec_mix$share[spec_mix$spec == s & spec_mix$group == g]
+
+# Early vs recent subclass shares, four specialty groups
+periods <- c("2018–21", "2024–26*")
+slope <- spec_long |>
+  mutate(
+    period = case_when(
+      year <= 2021 ~ periods[1],
+      year >= 2024 ~ periods[2]
+    )
+  ) |>
+  filter(!is.na(period)) |>
+  summarise(n = sum(w), .by = c(spec4, period, group)) |>
+  complete(spec4, period, group, fill = list(n = 0)) |>
+  mutate(share = n / sum(n), devices = sum(n), .by = c(spec4, period)) |>
+  mutate(period = factor(period, levels = periods))
+slope_at <- function(s, g, p) {
+  slope$share[slope$spec4 == s & slope$group == g & slope$period == periods[p]]
+}
+
+# Who makes the generation devices (all years); company names merged to the parent
+maker <- function(x) {
+  x <- str_to_lower(x)
+  case_when(
+    str_detect(x, "^ge |^ge,|general electric|^ge$") ~ "GE",
+    str_detect(x, "siemens") ~ "Siemens",
+    str_detect(x, "philips") ~ "Philips",
+    str_detect(x, "canon") ~ "Canon",
+    str_detect(x, "united imaging") ~ "United Imaging",
+    str_detect(x, "fujifilm") ~ "Fujifilm",
+    str_detect(x, "subtle") ~ "Subtle Medical",
+    str_detect(x, "airs medical") ~ "AIRS Medical",
+    str_detect(x, "hyperfine") ~ "Hyperfine",
+    str_detect(x, "mr[il]guidance") ~ "MRIguidance",
+    str_detect(x, "therapanacea") ~ "TheraPanacea",
+    str_detect(x, "caption health") ~ "Caption Health",
+    str_detect(x, "claripi") ~ "ClariPi",
+    .default = str_to_title(str_remove(x, ",? (inc|ltd|llc|corporation|co\\.).*$"))
+  )
+}
+scanner_makers <- c("GE", "Siemens", "Philips", "Canon", "United Imaging", "Fujifilm", "Hyperfine")
+gen_dev <- combined |>
+  filter(str_detect(ai_function, "generation")) |>
+  mutate(maker = maker(company))
+n_gen <- nrow(gen_dev)
+gen_rad <- sum(gen_dev$lead_panel == "Radiology")
+gen_makers <- count(gen_dev, maker, sort = TRUE)
+gen_scanner_share <- mean(gen_dev$maker %in% scanner_makers)
+```
+
+The market view hides that medical AI is mostly one specialty. Radiology, the FDA panel that reviews imaging software and scanners, accounts for `r pct(rad_at(2025))` of 2025's AI devices. Its share rose from `r pct(rad_at(2018))` in 2018 to `r pct(rad_at(2020))` in 2020 and has drifted down since, to `r pct(rad_at(2026))` in the first half of 2026. @fig-spec-years splits each year's devices by specialty, and shows that the specialties grew on different kinds of AI. Radiology's growth is mostly quantification and image enhancement. Outside radiology, detection and diagnosis makes up a much larger part of each year's growth, alongside quantification.
+
+```{r}
+#| label: fig-spec-years
+#| fig-cap: "FDA AI authorizations per year in the three largest specialties (FDA lead panel) and all others combined, by AI subclass, 2018 to June 2026, labelled by Claude Haiku + P5. Each panel has its own scale. A device with two subclasses counts half in each."
+#| fig-width: 9
+#| fig-height: 6
+#| fig-alt: "Four panels of stacked columns. Radiology rises from 40 devices in 2018 to about 250 in 2025, mostly quantification, with growing image enhancement and detection. Cardiovascular rises from 10 to 28, increasingly detection and diagnosis. Neurology rises from 6 to 19, mostly quantification and detection. Other specialties rise from 9 to 34, mostly detection and diagnosis."
+
+years_plot <- spec_long |>
+  summarise(n = sum(w), .by = c(year, spec4, group)) |>
+  mutate(
+    group = factor(group, levels = rev(group_levels)),
+    panel = factor(
+      spec4,
+      levels = spec4_levels,
+      labels = paste0(
+        spec4_levels,
+        " (",
+        comma(as.vector(table(spec_dev$spec4)[spec4_levels])),
+        " devices)"
+      )
+    )
+  )
+
+ggplot(years_plot, aes(year, n, fill = group)) +
+  geom_col(width = 0.8, color = "white", linewidth = 0.3) +
+  facet_wrap(~panel, ncol = 2, scales = "free_y") +
+  scale_fill_manual(
+    values = sub_cols,
+    breaks = group_levels,
+    labels = sub_short[group_levels]
+  ) +
+  scale_x_continuous(
+    breaks = 2018:2026,
+    labels = c("2018", paste0("'", 19:25), "'26*"),
+    expand = c(0.01, 0)
+  ) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.08))) +
+  labs(
+    title = "Radiology grew on measurement; other specialties grew on detection",
+    subtitle = "FDA AI authorizations per year by specialty and AI subclass (each panel has its own scale)",
+    caption = "* January to June 2026.",
+    fill = NULL
+  ) +
+  theme_clean() +
+  theme(
+    legend.position = "top",
+    legend.justification = "left",
+    legend.location = "plot",
+    legend.text = element_text(size = rel(0.85), color = ink),
+    legend.key.size = unit(0.8, "lines"),
+    strip.text = element_text(face = "bold", hjust = 0, color = ink),
+    panel.grid.major.y = element_line(color = "#F0F0F0"),
+    panel.spacing = unit(1.2, "lines")
+  ) +
+  guides(fill = guide_legend(nrow = 1))
+```
+
+The clearest case is detection and diagnosis, the subclass that drove the market-wide growth in @fig-mix. @fig-spec-dd counts those devices separately for radiology and for every other specialty. Although other specialties make up only `r comma(non_rad_n)` of the `r comma(nrow(spec_dev))` devices since 2018, they account for `r pct(dd_non_rad_share)` of the detection and diagnosis devices from 2018 to 2025. In 2025 they had `r round(dd_at(2025, "Other specialties"))` such devices to radiology's `r round(dd_at(2025, "Radiology"))`.
+
+```{r}
+#| label: fig-spec-dd
+#| fig-cap: "Detection and diagnosis devices authorized per year, in radiology and in all other specialties (FDA lead panel), 2018 to 2025, labelled by Claude Haiku + P5. The detection, diagnosis and detection/diagnosis subclasses are combined; a device with two subclasses counts half. The first half of 2026 is left out."
+#| fig-width: 8
+#| fig-height: 4.2
+#| fig-alt: "Line chart of detection and diagnosis devices per year. Other specialties rise from 5.5 in 2018 to 43 in 2025; radiology rises from 3 to 34. The two lines are level in 2021 and 2022; other specialties are higher in every other year."
+
+dd_plot <- dd_full |>
+  mutate(rad = factor(rad, levels = c("Other specialties", "Radiology")))
+dd_cols <- c("Other specialties" = sub_cols[["Detection & diagnosis"]], "Radiology" = grey)
+dd_end <- filter(dd_plot, year == 2025)
+
+ggplot(dd_plot, aes(year, n, color = rad)) +
+  geom_line(linewidth = 1.1) +
+  geom_point(size = 2.6, color = "white") +
+  geom_point(size = 1.8) +
+  geom_text(
+    data = dd_end,
+    aes(label = paste0(rad, "  ", round(n))),
+    x = 2025.2, hjust = 0, family = font, size = 3.8, fontface = "bold"
+  ) +
+  scale_color_manual(values = dd_cols) +
+  scale_x_continuous(
+    breaks = 2018:2025,
+    limits = c(2018, 2027.3),
+    expand = c(0.01, 0)
+  ) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.08))) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = "Most detection AI now comes from outside radiology",
+    subtitle = "Detection and diagnosis devices authorized per year"
+  ) +
+  theme_clean() +
+  theme(panel.grid.major.y = element_line(color = "#F0F0F0"))
+```
+
+The difference is in what each specialty's AI is built to do (@fig-spec-mix). In radiology, `r pct(mix_of("Radiology", "Quantification"))` of devices measure anatomy or locate features, and only `r pct(mix_of("Radiology", "Detection & diagnosis"))` detect or diagnose disease. Outside radiology the balance is reversed: detection and diagnosis is `r pct(mix_of("Cardiovascular", "Detection & diagnosis"))` of cardiovascular devices, mostly ECG and echocardiogram readers, and `r pct(mix_of("Gastroenterology-Urology", "Detection & diagnosis"))` of gastroenterology-urology devices, mostly colonoscopy polyp detectors. Image enhancement and acquisition guidance are almost entirely radiology, because they work on the image as it is taken.
+
+```{r}
+#| label: fig-spec-mix
+#| fig-cap: "Share of each specialty's FDA AI authorizations by AI subclass, 2018 to June 2026, labelled by Claude Haiku + P5. Specialty is the FDA lead panel; the 'all other panels' row combines the ten panels with fewer than 15 devices each. A device with two subclasses counts half in each."
+#| fig-width: 9
+#| fig-height: 4.6
+#| fig-alt: "Horizontal 100 percent bars for seven specialties. Radiology is 58 percent quantification and 11 percent detection and diagnosis. Gastroenterology-urology is 85 percent detection and diagnosis; cardiovascular 51 percent; anesthesiology 54 percent; neurology 44 percent; hematology 40 percent."
+
+mix_order <- spec_mix |>
+  filter(group == "Detection & diagnosis") |>
+  arrange(share) |>
+  pull(spec) |>
+  as.character()
+spec_mix_plot <- spec_mix |>
+  mutate(
+    row = factor(
+      paste0(spec, "  (", round(devices), ")"),
+      levels = paste0(
+        mix_order,
+        "  (",
+        round(spec_mix$devices[match(mix_order, spec_mix$spec)]),
+        ")"
+      )
+    ),
+    group = factor(group, levels = rev(group_levels)),
+    label = if_else(share >= 0.08, pct(share), "")
+  )
+
+ggplot(spec_mix_plot, aes(share, fct_rev(row), fill = group)) +
+  geom_col(width = 0.72, color = "white", linewidth = 0.5) +
+  geom_text(
+    aes(label = label),
+    position = position_stack(vjust = 0.5),
+    family = font, size = 3.3, color = "white", fontface = "bold"
+  ) +
+  scale_fill_manual(
+    values = sub_cols,
+    breaks = group_levels,
+    labels = sub_short[group_levels]
+  ) +
+  scale_x_continuous(labels = \(x) pct(x), expand = c(0, 0)) +
+  labs(
+    title = "Radiology AI measures; AI in other specialties looks for disease",
+    subtitle = "Share of each specialty's AI devices by subclass, 2018 to June 2026 (number of devices in brackets)",
+    fill = NULL
+  ) +
+  theme_clean() +
+  theme(
+    legend.position = "top",
+    legend.justification = "left",
+    legend.location = "plot",
+    legend.text = element_text(size = rel(0.85), color = ink),
+    legend.key.size = unit(0.8, "lines"),
+    axis.text.x = element_text(color = mid)
+  ) +
+  guides(fill = guide_legend(nrow = 2))
+```
+
+@fig-spec-slope compares each specialty group's mix in two periods, 2018 to 2021 and 2024 to mid-2026, for the subclass that grew and the one that shrank. Detection and diagnosis rose in three of the four groups, most in cardiovascular devices, from `r pct(slope_at("Cardiovascular", "Detection & diagnosis", 1))` to `r pct(slope_at("Cardiovascular", "Detection & diagnosis", 2))`. Triage fell in radiology, from `r pct(slope_at("Radiology", "Triage", 1))` to `r pct(slope_at("Radiology", "Triage", 2))`, and in cardiovascular devices, from `r pct(slope_at("Cardiovascular", "Triage", 1))` to `r pct(slope_at("Cardiovascular", "Triage", 2))`, so the triage decline in @fig-mix is not confined to one specialty. Neurology moved the other way on detection, because nearly half of its recent devices are surgical navigation systems for the spine and skull, which measure rather than diagnose. The smaller groups rest on few devices (`r round(slope$devices[slope$spec4 == "Neurology" & slope$period == periods[1]][1])` neurology devices in the early period), so their shares move by several points with a handful of authorizations.
+
+```{r}
+#| label: fig-spec-slope
+#| fig-cap: "Detection and diagnosis and triage as shares of each specialty group's FDA AI authorizations, 2018 to 2021 against 2024 to June 2026, labelled by Claude Haiku + P5. Specialty is the FDA lead panel. A device with two subclasses counts half in each."
+#| fig-width: 9.5
+#| fig-height: 4.8
+#| fig-alt: "Two slope-chart panels. Detection and diagnosis share rises in three of four groups: cardiovascular from about 36 to 62 percent, other specialties also rise, neurology falls from 50 to 43 percent, radiology from about 7 to 13 percent. Triage share falls in radiology from about 14 to 8 percent and in cardiovascular from about 13 to 3 percent."
+
+slope_plot <- slope |>
+  filter(group %in% c("Detection & diagnosis", "Triage")) |>
+  mutate(
+    panel = factor(
+      group,
+      levels = c("Detection & diagnosis", "Triage"),
+      labels = c("Detection & diagnosis: growing", "Triage: shrinking")
+    ),
+    x = as.integer(period)
+  )
+slope_cols <- c(
+  "Detection & diagnosis: growing" = sub_cols[["Detection & diagnosis"]],
+  "Triage: shrinking" = sub_cols[["Triage"]]
+)
+slope_left <- filter(slope_plot, x == 1)
+slope_right <- filter(slope_plot, x == 2)
+
+ggplot(slope_plot, aes(x, share, group = spec4, color = panel)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 3, color = "white") +
+  geom_point(size = 2.2) +
+  geom_text(
+    data = slope_left,
+    aes(label = paste0(spec4, "  ", pct(share))),
+    nudge_x = -0.07, hjust = 1,
+    family = font, size = 3.3, color = ink
+  ) +
+  geom_text(
+    data = filter(slope_right, group != "Triage"),
+    aes(label = paste0(pct(share), "  ", spec4)),
+    nudge_x = 0.07, hjust = 0,
+    family = font, size = 3.3, color = ink
+  ) +
+  # The four triage end points sit within a few points of each other: spread them.
+  ggrepel::geom_text_repel(
+    data = filter(slope_right, group == "Triage"),
+    aes(label = paste0(pct(share), "  ", spec4)),
+    nudge_x = 0.2, hjust = 0, direction = "y", xlim = c(2.12, NA),
+    segment.color = grey, segment.size = 0.3, min.segment.length = 0,
+    family = font, size = 3.3, color = ink, box.padding = 0.15, seed = 1
+  ) +
+  facet_wrap(~panel) +
+  scale_color_manual(values = slope_cols) +
+  scale_x_continuous(
+    breaks = 1:2,
+    labels = periods,
+    limits = c(0.1, 2.9),
+    expand = c(0, 0)
+  ) +
+  scale_y_continuous(labels = \(x) pct(x), limits = c(0, NA), expand = expansion(mult = c(0.02, 0.06))) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title = "Detection rose outside neurology; triage fell in radiology and cardiology",
+    subtitle = "Share of each specialty group's AI devices",
+    caption = "* January 2024 to June 2026."
+  ) +
+  theme_clean() +
+  theme(
+    strip.text = element_text(face = "bold", hjust = 0, color = ink, size = rel(1)),
+    axis.text.y = element_text(color = mid),
+    panel.grid.major.y = element_line(color = "#F0F0F0"),
+    panel.spacing = unit(2, "lines")
+  )
+```
+
+The generative side of medical AI is narrower still. Of the `r n_gen` devices that generate data, such as reconstructed or denoised images, `r gen_rad` are reviewed by the radiology panel, and @fig-gen-makers shows who makes them. Seven scanner manufacturers (GE, Canon, Siemens, United Imaging, Philips, Hyperfine, which makes portable MRI scanners, and Fujifilm) account for `r pct(gen_scanner_share)` of them, mostly as AI reconstruction built into new CT, MRI and PET systems. Software companies such as Subtle Medical and AIRS Medical, which sell enhancement for other manufacturers' scanners, are a small part of the market.
+
+```{r}
+#| label: fig-gen-makers
+#| fig-cap: "FDA AI authorizations with a Generation AI function, by manufacturer, all years, labelled by Claude Haiku + P5. Company names are merged to the parent company (GE, for example, appears under 19 spellings and subsidiaries). The ten largest makers are shown."
+#| fig-width: 8
+#| fig-height: 4.4
+#| fig-alt: "Horizontal bar chart of generation devices by maker. GE, Canon, Siemens and United Imaging lead with about 25 to 45 devices each, followed by Philips and Hyperfine; Subtle Medical, Fujifilm, AIRS Medical and others have under 10."
+
+gen_plot <- gen_makers |>
+  slice_head(n = 10) |>
+  mutate(
+    scanner = if_else(maker %in% scanner_makers, "Scanner maker", "Other company"),
+    maker = fct_reorder(maker, n)
+  )
+
+ggplot(gen_plot, aes(n, maker, fill = scanner)) +
+  geom_col(width = 0.7) +
+  value_label(aes(label = n), hjust = -0.25) +
+  scale_fill_manual(
+    values = c("Scanner maker" = sub_cols[["Image enhancement"]], "Other company" = grey),
+    breaks = c("Scanner maker", "Other company"),
+    labels = c("Scanner manufacturer", "Software or other company")
+  ) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.1))) +
+  labs(
+    title = paste0("Seven scanner makers make ", pct(gen_scanner_share), " of generative medical AI"),
+    subtitle = "Devices that generate data (mostly image reconstruction), ten largest makers",
+    fill = NULL
+  ) +
+  theme_clean() +
+  theme(
+    axis.text.x = element_blank(),
+    legend.position = "top",
+    legend.justification = "left",
+    legend.location = "plot",
+    legend.text = element_text(size = rel(0.85), color = ink),
+    legend.key.size = unit(0.8, "lines")
+  )
+```
 
 # Conclusions
 
