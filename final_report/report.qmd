@@ -1017,8 +1017,14 @@ gen_rad <- sum(gen_since_2018$lead_panel == "Radiology")
 # Alt text numbers
 dd_alt <- paste0(
   "Line chart of detection and diagnosis devices per year, 2018 to 2025. Other specialties go from ",
-  round(dd_rad_at(2018, "Other specialties"), 1), " to ", round(dd_rad_at(2025, "Other specialties")),
-  "; radiology from ", round(dd_rad_at(2018, "Radiology"), 1), " to ", round(dd_rad_at(2025, "Radiology")), "."
+  round(dd_rad_at(2018, "Other specialties"), 1),
+  " to ",
+  round(dd_rad_at(2025, "Other specialties")),
+  "; radiology from ",
+  round(dd_rad_at(2018, "Radiology"), 1),
+  " to ",
+  round(dd_rad_at(2025, "Radiology")),
+  "."
 )
 mix_alt <- spec_mix |>
   filter(group == "Detection & diagnosis") |>
@@ -1029,7 +1035,9 @@ mix_alt <- spec_mix |>
 mix_alt <- paste0(
   "Horizontal 100 percent bars, one per specialty. Radiology is ",
   pct(mix_of("Radiology", "Quantification")),
-  " quantification. Detection and diagnosis share: ", mix_alt, "."
+  " quantification. Detection and diagnosis share: ",
+  mix_alt,
+  "."
 )
 ```
 
@@ -1147,7 +1155,7 @@ These results have limits. We measured agreement with one set of human labels, a
 
 # Attribution
 
-**[TO FILL IN before submitting: one or two sentences per team member on what they contributed, or "All members contributed equally."]**
+All members contributed equally.
 
 # References
 
@@ -1165,7 +1173,7 @@ U.S. Food and Drug Administration. (2026). *Artificial intelligence-enabled medi
 
 ## Data dictionaries
 
-### Lotter taxonomy database
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="Lotter taxonomy database"}
 
 `data_raw/41746_2025_1800_MOESM2_ESM.xlsx`, sheet `database`, one row per authorization (`r comma(nrow(lotter))` rows). The descriptions come from the file's own `schema` sheet.
 
@@ -1175,7 +1183,10 @@ read_excel(raw("41746_2025_1800_MOESM2_ESM.xlsx"), sheet = "schema") |>
   knitr::kable()
 ```
 
-### FDA AI-Enabled Medical Device List
+:::
+
+
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="FDA AI-Enabled Medical Device List"}
 
 `data_raw/fda_ai_devices_2026-12-01.xlsx`, one row per authorization (`r comma(n_fda)` rows).
 
@@ -1193,7 +1204,10 @@ tribble(
   knitr::kable()
 ```
 
-### New devices
+:::
+
+
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="New devices"}
 
 `data_raw/fda_new_devices.csv`, derived from the FDA list: one row per authorization on the list that is not in the Lotter database, excluding premarket approval supplements (`r nrow(new_devices)` rows).
 
@@ -1212,7 +1226,10 @@ tribble(
   knitr::kable()
 ```
 
-### Development and test split
+:::
+
+
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="Development and test split"}
 
 `data_raw/split.json`, the random split of the Lotter devices.
 
@@ -1229,7 +1246,10 @@ tribble(
   knitr::kable()
 ```
 
-### Claude runs
+:::
+
+
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="Claude runs"}
 
 `data_raw/runs/*.jsonl`, one file per run named by model and prompt (for example `haiku_P5.jsonl`), and one JSON object per line per device.
 
@@ -1255,7 +1275,10 @@ tribble(
   knitr::kable()
 ```
 
-### Pilot comparison workbooks
+:::
+
+
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="Pilot comparison workbooks"}
 
 `data_raw/pilot_prompt1_qwen_gemma.xlsx` (Prompt 1) and `data_raw/pilot_prompt2_qwen_gemma.xlsx` (Prompt 2), sheet `Comparison`, one row per pilot device (29 rows). The files have a two-row header, so these are the names the report assigns to the columns.
 
@@ -1274,7 +1297,12 @@ tribble(
   knitr::kable()
 ```
 
+:::
+
+
 ## Prompts
+
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="The prompt ladder"}
 
 The six prompts of the prompt ladder are in the project repository's [`fda_classifier/prompts/`](https://github.com/YamKabakov/lotter-claude-classifier/tree/main/fda_classifier/prompts) folder. Each contains everything in the one before it.
 
@@ -1293,6 +1321,10 @@ tribble(
   knitr::kable()
 ```
 
+:::
+
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="Accuracy by label, model and prompt"}
+
 ```{r}
 #| label: tbl-fields
 #| tbl-cap: "Exact match with the experts on the 758 held-out devices, by label, model and prompt."
@@ -1309,9 +1341,16 @@ accuracy |>
   knitr::kable(align = "lrrrrr")
 ```
 
+:::
+
 ## Code
+
+::: {.callout-note collapse="true" appearance="simple" icon="false" title="All code used in this report"}
 
 ```{r ref.label=knitr::all_labels()}
 #| echo: true
 #| eval: false
 ```
+
+:::
+
