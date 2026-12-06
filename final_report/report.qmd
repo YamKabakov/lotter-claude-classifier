@@ -266,13 +266,22 @@ theme_clean <- function() {
       plot.margin = margin(10, 15, 10, 10)
     )
 }
-value_label <- function(...) geom_text(family = font, color = ink, size = 3.8, ...)
+value_label <- function(...) {
+  geom_text(family = font, color = ink, size = 3.8, ...)
+}
 pct <- function(x, acc = 1) scales::percent(x, accuracy = acc)
 pts <- function(x) format(round(100 * x, 1), nsmall = 1)
 comma <- function(x) scales::comma(x)
 one_in <- function(x) paste0("1 in ", round(1 / x))
 note <- function(..., color = ink, size = 3.5) {
-  annotate("text", family = font, color = color, size = size, lineheight = 0.95, ...)
+  annotate(
+    "text",
+    family = font,
+    color = color,
+    size = size,
+    lineheight = 0.95,
+    ...
+  )
 }
 ```
 
@@ -343,7 +352,8 @@ haiku_pilot <- scored |>
 pilot_n <- nrow(pilot)
 pilot_p3 <- function(m) {
   sum(scored$ai_subclass_ok[
-    scored$model == m & scored$prompt == "P3" &
+    scored$model == m &
+      scored$prompt == "P3" &
       scored$submission_number %in% pilot$submission_number
   ])
 }
@@ -368,7 +378,11 @@ united_wrong <- sum(p3_wide$same3 & p3_wide$haiku_wrong)
 haiku_p3_wrong <- sum(p3_wide$haiku_wrong)
 merge_dd <- function(x) {
   map_chr(str_split(x, fixed("|")), \(z) {
-    norm_set(if_else(z %in% c("detection", "diagnosis", "detection/diagnosis"), "dd", z))
+    norm_set(if_else(
+      z %in% c("detection", "diagnosis", "detection/diagnosis"),
+      "dd",
+      z
+    ))
   })
 }
 h5_merged <- scored |>
@@ -397,7 +411,11 @@ h5_test <- scored |> filter(model == "Haiku", prompt == "P5", set == "test")
 error_rows <- h5_test |>
   filter(!str_detect(ai_subclass_lotter, fixed("|")), !ai_subclass_ok) |>
   mutate(
-    pair = paste0(short_sub(ai_subclass_lotter), "  →  ", short_sub(ai_subclass))
+    pair = paste0(
+      short_sub(ai_subclass_lotter),
+      "  →  ",
+      short_sub(ai_subclass)
+    )
   )
 errors <- count(error_rows, pair, sort = TRUE)
 n_errors <- sum(errors$n)
@@ -439,7 +457,11 @@ dd_at <- function(y) dd$share[dd$year == y]
 ie_range <- range(filter(mix, group == "Image enhancement", year >= 2020)$share)
 
 # Is the triage decline driven by one company?
-triage_devices <- filter(combined, str_detect(ai_subclass, "triage"), year >= 2018)
+triage_devices <- filter(
+  combined,
+  str_detect(ai_subclass, "triage"),
+  year >= 2018
+)
 is_aidoc <- str_detect(str_to_lower(triage_devices$company), "aidoc")
 tri_no_aidoc <- combined |>
   filter(!str_detect(str_to_lower(company), "aidoc")) |>
@@ -484,18 +506,40 @@ shown <- filter(growth, date >= as.Date("2018-01-01"))
 
 ggplot(shown, aes(date, total)) +
   geom_vline(xintercept = cutoff, linetype = "dashed", color = mid) +
-  geom_line(data = filter(shown, date <= cutoff), color = grey, linewidth = 1.3) +
-  geom_line(data = filter(shown, date >= cutoff), color = accent, linewidth = 1.3) +
+  geom_line(
+    data = filter(shown, date <= cutoff),
+    color = grey,
+    linewidth = 1.3
+  ) +
+  geom_line(
+    data = filter(shown, date >= cutoff),
+    color = accent,
+    linewidth = 1.3
+  ) +
   note(
-    x = cutoff - 40, y = 1550, hjust = 1, color = mid,
+    x = cutoff - 40,
+    y = 1550,
+    hjust = 1,
+    color = mid,
     label = "Lotter research\nstops here\n(September 2024)"
   ) +
-  scale_x_date(date_breaks = "1 year", date_labels = "%Y", expand = expansion(add = c(10, 20))) +
-  scale_y_continuous(labels = comma, limits = c(0, NA), expand = expansion(mult = c(0, 0.08))) +
+  scale_x_date(
+    date_breaks = "1 year",
+    date_labels = "%Y",
+    expand = expansion(add = c(10, 20))
+  ) +
+  scale_y_continuous(
+    labels = comma,
+    limits = c(0, NA),
+    expand = expansion(mult = c(0, 0.08))
+  ) +
   labs(
     title = paste0(
-      "FDA-authorized AI devices grew from ", start_total, " to ",
-      comma(nrow(growth)), " in eight and a half years"
+      "FDA-authorized AI devices grew from ",
+      start_total,
+      " to ",
+      comma(nrow(growth)),
+      " in eight and a half years"
     ),
     subtitle = "Total AI-enabled medical devices authorized by the FDA to date"
   ) +
@@ -599,7 +643,11 @@ model_labels <- c(
 laptop <- expand_grid(m = c("qwen", "gemma"), f = c(fields, "all_four")) |>
   mutate(
     acc = map2_dbl(m, f, \(m, f) {
-      if (f == "all_four") pilot_all(pilot, m) / pilot_n else pilot_match(pilot, m, f) / pilot_n
+      if (f == "all_four") {
+        pilot_all(pilot, m) / pilot_n
+      } else {
+        pilot_match(pilot, m, f) / pilot_n
+      }
     }),
     field = field_names[f],
     family = "laptop"
@@ -617,13 +665,21 @@ ggplot(compare, aes(acc, model, color = family)) +
   geom_rect(
     data = tibble(field = factor("AI subclass", levels = field_names)),
     aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf),
-    inherit.aes = FALSE, fill = "#F4F4F4"
+    inherit.aes = FALSE,
+    fill = "#F4F4F4"
   ) +
-  geom_segment(aes(x = 0, xend = acc, yend = model), linewidth = 1, alpha = 0.5) +
+  geom_segment(
+    aes(x = 0, xend = acc, yend = model),
+    linewidth = 1,
+    alpha = 0.5
+  ) +
   geom_point(size = 2.8) +
   geom_text(
-    aes(label = pct(acc)), hjust = -0.3,
-    family = font, size = 3.1, color = ink
+    aes(label = pct(acc)),
+    hjust = -0.3,
+    family = font,
+    size = 3.1,
+    color = ink
   ) +
   facet_wrap(~field, nrow = 1) +
   scale_color_manual(values = c(laptop = local_col, claude = accent)) +
@@ -636,7 +692,12 @@ ggplot(compare, aes(acc, model, color = family)) +
   theme(
     axis.text.x = element_blank(),
     axis.text.y = element_text(lineheight = 0.9, size = 10),
-    strip.text = element_text(face = "bold", color = ink, size = 10.5, hjust = 0),
+    strip.text = element_text(
+      face = "bold",
+      color = ink,
+      size = 10.5,
+      hjust = 0
+    ),
     panel.spacing.x = unit(1.2, "lines")
   )
 ```
@@ -673,7 +734,11 @@ ladder_steps <- ladder |>
   arrange(step) |>
   mutate(
     change = acc - lag(acc),
-    change_label = if_else(change > 0, paste0("+", trimws(pts(change))), trimws(pts(change))),
+    change_label = if_else(
+      change > 0,
+      paste0("+", trimws(pts(change))),
+      trimws(pts(change))
+    ),
     mid_x = step - 0.5,
     mid_y = (acc + lag(acc)) / 2
   )
@@ -692,7 +757,9 @@ ggplot(ladder_steps, aes(step, acc)) +
   geom_text(
     data = filter(ladder_steps, !is.na(change)),
     aes(mid_x, 0.56, label = paste(change_label, "pts")),
-    family = font, size = 3.3, color = mid
+    family = font,
+    size = 3.3,
+    color = mid
   ) +
   scale_x_continuous(
     breaks = 0:5,
@@ -705,7 +772,12 @@ ggplot(ladder_steps, aes(step, acc)) +
     labels = \(x) pct(x)
   ) +
   labs(
-    title = paste0("A better prompt raised Haiku from ", pct(p0, 0.1), " to ", pct(p5, 0.1)),
+    title = paste0(
+      "A better prompt raised Haiku from ",
+      pct(p0, 0.1),
+      " to ",
+      pct(p5, 0.1)
+    ),
     subtitle = "Held-out devices where Claude Haiku got all four labels right, as each prompt\nadds one ingredient to the one before"
   ) +
   theme_clean() +
@@ -767,21 +839,42 @@ agree <- by_subclass |>
   mutate(
     expert = fct_reorder(expert, share),
     miss = if_else(
-      is.na(said), "",
+      is.na(said),
+      "",
       paste0(said, " (", n_miss, ")")
     )
   )
 
 ggplot(agree, aes(share, expert)) +
-  geom_segment(aes(x = 0.5, xend = share, yend = expert), color = "#E6E6E6", linewidth = 1.2) +
+  geom_segment(
+    aes(x = 0.5, xend = share, yend = expert),
+    color = "#E6E6E6",
+    linewidth = 1.2
+  ) +
   geom_point(aes(color = share < 0.85), size = 3.6) +
   geom_text(
     aes(label = paste0(right, " of ", n)),
-    hjust = 1.35, family = font, size = 3.4, color = ink
+    hjust = 1.35,
+    family = font,
+    size = 3.4,
+    color = ink
   ) +
-  geom_text(aes(x = 1.05, label = miss), hjust = 0, family = font, size = 3.4, color = mid) +
-  note(x = 1.05, y = nrow(agree) + 0.75, hjust = 0, color = mid, size = 3.2, fontface = "bold",
-       label = "When wrong, Haiku most often said") +
+  geom_text(
+    aes(x = 1.05, label = miss),
+    hjust = 0,
+    family = font,
+    size = 3.4,
+    color = mid
+  ) +
+  note(
+    x = 1.05,
+    y = nrow(agree) + 0.75,
+    hjust = 0,
+    color = mid,
+    size = 3.2,
+    fontface = "bold",
+    label = "When wrong, Haiku most often said"
+  ) +
   scale_color_manual(values = c(`TRUE` = accent, `FALSE` = grey)) +
   scale_x_continuous(
     limits = c(0.5, 1.5),
@@ -825,7 +918,11 @@ conf_plot <- h5_test |>
   mutate(label = fct_inorder(label))
 
 ggplot(conf_plot, aes(acc, label)) +
-  geom_segment(aes(x = 0, xend = acc, yend = label), color = accent, linewidth = 1.2) +
+  geom_segment(
+    aes(x = 0, xend = acc, yend = label),
+    color = accent,
+    linewidth = 1.2
+  ) +
   geom_point(color = accent, size = 4) +
   value_label(aes(label = pct(acc)), hjust = -0.5, fontface = "bold") +
   scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
@@ -834,7 +931,10 @@ ggplot(conf_plot, aes(acc, label)) +
     subtitle = "Held-out devices with all four labels right, by the confidence Haiku + P5 reported"
   ) +
   theme_clean() +
-  theme(axis.text.x = element_blank(), axis.text.y = element_text(lineheight = 0.95))
+  theme(
+    axis.text.x = element_blank(),
+    axis.text.y = element_text(lineheight = 0.95)
+  )
 ```
 
 ## What does medical AI do now?
@@ -870,7 +970,11 @@ ggplot(mix_plot, aes(year, share, fill = group)) +
   geom_text(
     data = mix_end,
     aes(x = 2026.15, y = y, label = label),
-    hjust = 0, family = font, size = 3.4, fontface = "bold", color = ink
+    hjust = 0,
+    family = font,
+    size = 3.4,
+    fontface = "bold",
+    color = ink
   ) +
   scale_fill_manual(values = sub_cols) +
   scale_x_continuous(
@@ -912,7 +1016,12 @@ spec_levels <- c(
   "Hematology",
   "All other panels"
 )
-spec4_levels <- c("Radiology", "Cardiovascular", "Neurology", "Other specialties")
+spec4_levels <- c(
+  "Radiology",
+  "Cardiovascular",
+  "Neurology",
+  "Other specialties"
+)
 
 sub_short <- c(
   "Quantification" = "Quantification",
@@ -962,7 +1071,9 @@ spec_mix <- spec_long |>
   summarise(n = sum(w), .by = c(spec, group)) |>
   complete(spec, group, fill = list(n = 0)) |>
   mutate(share = n / sum(n), devices = sum(n), .by = spec)
-mix_of <- function(s, g) spec_mix$share[spec_mix$spec == s & spec_mix$group == g]
+mix_of <- function(s, g) {
+  spec_mix$share[spec_mix$spec == s & spec_mix$group == g]
+}
 
 # Early vs recent subclass shares, four specialty groups
 periods <- c("2018–21", "2024–26*")
@@ -999,10 +1110,21 @@ maker <- function(x) {
     str_detect(x, "therapanacea") ~ "TheraPanacea",
     str_detect(x, "caption health") ~ "Caption Health",
     str_detect(x, "claripi") ~ "ClariPi",
-    .default = str_to_title(str_remove(x, ",? (inc|ltd|llc|corporation|co\\.).*$"))
+    .default = str_to_title(str_remove(
+      x,
+      ",? (inc|ltd|llc|corporation|co\\.).*$"
+    ))
   )
 }
-scanner_makers <- c("GE", "Siemens", "Philips", "Canon", "United Imaging", "Fujifilm", "Hyperfine")
+scanner_makers <- c(
+  "GE",
+  "Siemens",
+  "Philips",
+  "Canon",
+  "United Imaging",
+  "Fujifilm",
+  "Hyperfine"
+)
 gen_dev <- combined |>
   filter(str_detect(ai_function, "generation")) |>
   mutate(maker = maker(company))
@@ -1082,7 +1204,10 @@ The clearest case is detection and diagnosis, the subclass that drove the market
 
 dd_plot <- dd_full |>
   mutate(rad = factor(rad, levels = c("Other specialties", "Radiology")))
-dd_cols <- c("Other specialties" = sub_cols[["Detection & diagnosis"]], "Radiology" = grey)
+dd_cols <- c(
+  "Other specialties" = sub_cols[["Detection & diagnosis"]],
+  "Radiology" = grey
+)
 dd_end <- filter(dd_plot, year == 2025)
 
 ggplot(dd_plot, aes(year, n, color = rad)) +
@@ -1092,7 +1217,11 @@ ggplot(dd_plot, aes(year, n, color = rad)) +
   geom_text(
     data = dd_end,
     aes(label = paste0(rad, "  ", round(n))),
-    x = 2025.2, hjust = 0, family = font, size = 3.8, fontface = "bold"
+    x = 2025.2,
+    hjust = 0,
+    family = font,
+    size = 3.8,
+    fontface = "bold"
   ) +
   scale_color_manual(values = dd_cols) +
   scale_x_continuous(
@@ -1144,7 +1273,10 @@ ggplot(spec_mix_plot, aes(share, fct_rev(row), fill = group)) +
   geom_text(
     aes(label = label),
     position = position_stack(vjust = 0.5),
-    family = font, size = 3.3, color = "white", fontface = "bold"
+    family = font,
+    size = 3.3,
+    color = "white",
+    fontface = "bold"
   ) +
   scale_fill_manual(
     values = sub_cols,
@@ -1202,22 +1334,37 @@ ggplot(slope_plot, aes(x, share, group = spec4, color = panel)) +
   geom_text(
     data = slope_left,
     aes(label = paste0(spec4, "  ", pct(share))),
-    nudge_x = -0.07, hjust = 1,
-    family = font, size = 3.3, color = ink
+    nudge_x = -0.07,
+    hjust = 1,
+    family = font,
+    size = 3.3,
+    color = ink
   ) +
   geom_text(
     data = filter(slope_right, group != "Triage"),
     aes(label = paste0(pct(share), "  ", spec4)),
-    nudge_x = 0.07, hjust = 0,
-    family = font, size = 3.3, color = ink
+    nudge_x = 0.07,
+    hjust = 0,
+    family = font,
+    size = 3.3,
+    color = ink
   ) +
   # The four triage end points sit within a few points of each other: spread them.
   ggrepel::geom_text_repel(
     data = filter(slope_right, group == "Triage"),
     aes(label = paste0(pct(share), "  ", spec4)),
-    nudge_x = 0.2, hjust = 0, direction = "y", xlim = c(2.12, NA),
-    segment.color = grey, segment.size = 0.3, min.segment.length = 0,
-    family = font, size = 3.3, color = ink, box.padding = 0.15, seed = 1
+    nudge_x = 0.2,
+    hjust = 0,
+    direction = "y",
+    xlim = c(2.12, NA),
+    segment.color = grey,
+    segment.size = 0.3,
+    min.segment.length = 0,
+    family = font,
+    size = 3.3,
+    color = ink,
+    box.padding = 0.15,
+    seed = 1
   ) +
   facet_wrap(~panel) +
   scale_color_manual(values = slope_cols) +
@@ -1227,7 +1374,11 @@ ggplot(slope_plot, aes(x, share, group = spec4, color = panel)) +
     limits = c(0.1, 2.9),
     expand = c(0, 0)
   ) +
-  scale_y_continuous(labels = \(x) pct(x), limits = c(0, NA), expand = expansion(mult = c(0.02, 0.06))) +
+  scale_y_continuous(
+    labels = \(x) pct(x),
+    limits = c(0, NA),
+    expand = expansion(mult = c(0.02, 0.06))
+  ) +
   coord_cartesian(clip = "off") +
   labs(
     title = "Detection rose outside neurology; triage fell in radiology and cardiology",
@@ -1236,7 +1387,12 @@ ggplot(slope_plot, aes(x, share, group = spec4, color = panel)) +
   ) +
   theme_clean() +
   theme(
-    strip.text = element_text(face = "bold", hjust = 0, color = ink, size = rel(1)),
+    strip.text = element_text(
+      face = "bold",
+      hjust = 0,
+      color = ink,
+      size = rel(1)
+    ),
     axis.text.y = element_text(color = mid),
     panel.grid.major.y = element_line(color = "#F0F0F0"),
     panel.spacing = unit(2, "lines")
@@ -1255,7 +1411,11 @@ The generative side of medical AI is narrower still. Of the `r n_gen` devices th
 gen_plot <- gen_makers |>
   slice_head(n = 10) |>
   mutate(
-    scanner = if_else(maker %in% scanner_makers, "Scanner maker", "Other company"),
+    scanner = if_else(
+      maker %in% scanner_makers,
+      "Scanner maker",
+      "Other company"
+    ),
     maker = fct_reorder(maker, n)
   )
 
@@ -1263,13 +1423,20 @@ ggplot(gen_plot, aes(n, maker, fill = scanner)) +
   geom_col(width = 0.7) +
   value_label(aes(label = n), hjust = -0.25) +
   scale_fill_manual(
-    values = c("Scanner maker" = sub_cols[["Image enhancement"]], "Other company" = grey),
+    values = c(
+      "Scanner maker" = sub_cols[["Image enhancement"]],
+      "Other company" = grey
+    ),
     breaks = c("Scanner maker", "Other company"),
     labels = c("Scanner manufacturer", "Software or other company")
   ) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.1))) +
   labs(
-    title = paste0("Seven scanner makers make ", pct(gen_scanner_share), " of generative medical AI"),
+    title = paste0(
+      "Seven scanner makers make ",
+      pct(gen_scanner_share),
+      " of generative medical AI"
+    ),
     subtitle = "Devices that generate data (mostly image reconstruction), ten largest makers",
     fill = NULL
   ) +
@@ -1327,13 +1494,13 @@ read_excel(raw("41746_2025_1800_MOESM2_ESM.xlsx"), sheet = "schema") |>
 ```{r}
 #| label: dict-fda
 tribble(
-  ~Column, ~Description,
-  "Date of Final Decision", "Date of the FDA's decision (MM/DD/YYYY)",
-  "Submission Number", "FDA submission number; the prefix shows the pathway: K = 510(k), DEN = De Novo, P = premarket approval",
-  "Device", "Device name",
-  "Company", "Company name",
-  "Panel (Lead)", "FDA lead review panel for the submission",
-  "Primary Product Code", "FDA code for the device's product type"
+  ~Column                  , ~Description                                                                                             ,
+  "Date of Final Decision" , "Date of the FDA's decision (MM/DD/YYYY)"                                                                ,
+  "Submission Number"      , "FDA submission number; the prefix shows the pathway: K = 510(k), DEN = De Novo, P = premarket approval" ,
+  "Device"                 , "Device name"                                                                                            ,
+  "Company"                , "Company name"                                                                                           ,
+  "Panel (Lead)"           , "FDA lead review panel for the submission"                                                               ,
+  "Primary Product Code"   , "FDA code for the device's product type"
 ) |>
   knitr::kable()
 ```
@@ -1345,14 +1512,14 @@ tribble(
 ```{r}
 #| label: dict-new
 tribble(
-  ~Column, ~Description,
-  "submission_number", "FDA submission number",
-  "decision_date", "Date of the FDA's decision (YYYY-MM-DD)",
-  "device", "Device name",
-  "company", "Company name",
-  "lead_panel", "FDA lead review panel for the submission",
-  "primary_product_code", "FDA code for the device's product type",
-  "after_lotter_cutoff", "1 if authorized after the Lotter database's cutoff (2024-09-27), 0 if an older device added to the FDA list later"
+  ~Column                , ~Description                                                                                                        ,
+  "submission_number"    , "FDA submission number"                                                                                             ,
+  "decision_date"        , "Date of the FDA's decision (YYYY-MM-DD)"                                                                           ,
+  "device"               , "Device name"                                                                                                       ,
+  "company"              , "Company name"                                                                                                      ,
+  "lead_panel"           , "FDA lead review panel for the submission"                                                                          ,
+  "primary_product_code" , "FDA code for the device's product type"                                                                            ,
+  "after_lotter_cutoff"  , "1 if authorized after the Lotter database's cutoff (2024-09-27), 0 if an older device added to the FDA list later"
 ) |>
   knitr::kable()
 ```
@@ -1364,12 +1531,12 @@ tribble(
 ```{r}
 #| label: dict-split
 tribble(
-  ~Field, ~Description,
-  "seed", "Random seed used for the split (4572)",
-  "dev_fraction", "Share of devices assigned to development (0.25)",
-  "stratified_by", "Lotter column the split is stratified by (AI_function_subclass)",
-  "dev", "Submission numbers of the 258 development devices, which prompts may learn from",
-  "test", "Submission numbers of the 758 held-out test devices, used for every accuracy figure"
+  ~Field          , ~Description                                                                          ,
+  "seed"          , "Random seed used for the split (4572)"                                               ,
+  "dev_fraction"  , "Share of devices assigned to development (0.25)"                                     ,
+  "stratified_by" , "Lotter column the split is stratified by (AI_function_subclass)"                     ,
+  "dev"           , "Submission numbers of the 258 development devices, which prompts may learn from"     ,
+  "test"          , "Submission numbers of the 758 held-out test devices, used for every accuracy figure"
 ) |>
   knitr::kable()
 ```
@@ -1381,21 +1548,21 @@ tribble(
 ```{r}
 #| label: dict-runs
 tribble(
-  ~Field, ~Description,
-  "submission_number", "FDA submission number",
-  "model", "Claude model ID (claude-haiku-5-5, claude-sonnet-5-5 or claude-opus-5-5)",
-  "via", "How the model was called (claude-code: the Claude Code command-line interface)",
-  "usage", "Token counts reported by the API (input, cached and output tokens)",
-  "stop_reason", "Why the model stopped (tool_use when it returned the structured labels)",
-  "duration_s", "Time taken for the device, in seconds",
-  "list_price_usd", "List price of the call in US dollars, from the token counts",
-  "device.data_type", "Data type label: Images, Signals or another taxonomy value",
-  "device.clinical_function", "Clinical function label: Assessment or Intervention",
-  "device.ai_function", "List of AI function labels: Analysis and/or Generation",
-  "device.ai_subclass", "List of AI subclass labels, e.g. detection, triage, quantification/feature localization",
-  "device.confidence", "The model's self-reported confidence: high, medium or low",
-  "device.ifu_quote", "The indications for use, quoted from the summary",
-  "device.notes", "The model's short explanation of its labels"
+  ~Field                     , ~Description                                                                              ,
+  "submission_number"        , "FDA submission number"                                                                   ,
+  "model"                    , "Claude model ID (claude-haiku-5-5, claude-sonnet-5-5 or claude-opus-5-5)"                ,
+  "via"                      , "How the model was called (claude-code: the Claude Code command-line interface)"          ,
+  "usage"                    , "Token counts reported by the API (input, cached and output tokens)"                      ,
+  "stop_reason"              , "Why the model stopped (tool_use when it returned the structured labels)"                 ,
+  "duration_s"               , "Time taken for the device, in seconds"                                                   ,
+  "list_price_usd"           , "List price of the call in US dollars, from the token counts"                             ,
+  "device.data_type"         , "Data type label: Images, Signals or another taxonomy value"                              ,
+  "device.clinical_function" , "Clinical function label: Assessment or Intervention"                                     ,
+  "device.ai_function"       , "List of AI function labels: Analysis and/or Generation"                                  ,
+  "device.ai_subclass"       , "List of AI subclass labels, e.g. detection, triage, quantification/feature localization" ,
+  "device.confidence"        , "The model's self-reported confidence: high, medium or low"                               ,
+  "device.ifu_quote"         , "The indications for use, quoted from the summary"                                        ,
+  "device.notes"             , "The model's short explanation of its labels"
 ) |>
   knitr::kable()
 ```
@@ -1407,14 +1574,14 @@ tribble(
 ```{r}
 #| label: dict-pilot
 tribble(
-  ~Column, ~Description,
-  "submission_number", "FDA submission number",
-  "device", "Device name",
-  "lotter_data_type, qwen_data_type, gemma_data_type", "Data type, from the Lotter labels or the named model",
-  "lotter_clinical_function, qwen_clinical_function, gemma_clinical_function", "Clinical function of the AI output",
-  "lotter_ai_function, qwen_ai_function, gemma_ai_function", "AI function; multiple values are separated by |",
-  "lotter_ai_subclass, qwen_ai_subclass, gemma_ai_subclass", "AI subclass; multiple values are separated by |",
-  "qwen_confidence, gemma_confidence", "The model's self-reported confidence"
+  ~Column                                                                     , ~Description                                           ,
+  "submission_number"                                                         , "FDA submission number"                                ,
+  "device"                                                                    , "Device name"                                          ,
+  "lotter_data_type, qwen_data_type, gemma_data_type"                         , "Data type, from the Lotter labels or the named model" ,
+  "lotter_clinical_function, qwen_clinical_function, gemma_clinical_function" , "Clinical function of the AI output"                   ,
+  "lotter_ai_function, qwen_ai_function, gemma_ai_function"                   , "AI function; multiple values are separated by |"      ,
+  "lotter_ai_subclass, qwen_ai_subclass, gemma_ai_subclass"                   , "AI subclass; multiple values are separated by |"      ,
+  "qwen_confidence, gemma_confidence"                                         , "The model's self-reported confidence"
 ) |>
   knitr::kable()
 ```
@@ -1427,13 +1594,13 @@ The six prompts of the prompt ladder are in the project repository's [`fda_class
 #| label: tbl-prompts
 #| tbl-cap: "The prompt ladder. Each prompt adds one ingredient to the one before."
 tribble(
-  ~Prompt, ~`What it adds`, ~`All four (held-out)`,
-  "P0", "The label names only", pct(acc_of("Haiku", "P0"), 0.1),
-  "P1", "The taxonomy definitions from Singh et al. (2025)", pct(acc_of("Haiku", "P1"), 0.1),
-  "P2", "Task framing: the device is confirmed AI-enabled, quote its indications for use, label the AI component rather than the whole system", pct(acc_of("Haiku", "P2"), 0.1),
-  "P3", "Rules (each label once, be conservative, AI function first) and common mix-ups", pct(acc_of("Haiku", "P3"), 0.1),
-  "P4", "16 worked examples from development devices", pct(acc_of("Haiku", "P4"), 0.1),
-  "P5", "The authors' labelling conventions and a decision order, from development devices", pct(acc_of("Haiku", "P5"), 0.1)
+  ~Prompt , ~`What it adds`                                                                                                                        , ~`All four (held-out)`          ,
+  "P0"    , "The label names only"                                                                                                                 , pct(acc_of("Haiku", "P0"), 0.1) ,
+  "P1"    , "The taxonomy definitions from Singh et al. (2025)"                                                                                    , pct(acc_of("Haiku", "P1"), 0.1) ,
+  "P2"    , "Task framing: the device is confirmed AI-enabled, quote its indications for use, label the AI component rather than the whole system" , pct(acc_of("Haiku", "P2"), 0.1) ,
+  "P3"    , "Rules (each label once, be conservative, AI function first) and common mix-ups"                                                       , pct(acc_of("Haiku", "P3"), 0.1) ,
+  "P4"    , "16 worked examples from development devices"                                                                                          , pct(acc_of("Haiku", "P4"), 0.1) ,
+  "P5"    , "The authors' labelling conventions and a decision order, from development devices"                                                    , pct(acc_of("Haiku", "P5"), 0.1)
 ) |>
   knitr::kable()
 ```
