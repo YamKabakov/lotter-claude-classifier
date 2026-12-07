@@ -980,7 +980,6 @@ small_panels <- spec_dev |>
 rad_share <- spec_dev |>
   summarise(share = mean(rad == "Radiology"), .by = year)
 rad_at <- function(y) rad_share$share[rad_share$year == y]
-non_rad_n <- sum(spec_dev$rad != "Radiology")
 
 # Detection & diagnosis devices per year, radiology vs the rest (2018-2025)
 dd_year <- spec_long |>
@@ -988,7 +987,6 @@ dd_year <- spec_long |>
   summarise(n = sum(w), .by = c(year, rad)) |>
   complete(year = 2018:2025, rad, fill = list(n = 0))
 dd_rad_at <- function(y, who) dd_year$n[dd_year$year == y & dd_year$rad == who]
-dd_non_rad_share <- with(dd_year, sum(n[rad != "Radiology"]) / sum(n))
 
 # Subclass mix within each specialty, 2018 onward
 spec_mix <- spec_long |>
@@ -1018,15 +1016,6 @@ gen_since_2018 <- filter(spec_dev, str_detect(ai_function, "generation"))
 gen_rad <- sum(gen_since_2018$lead_panel == "Radiology")
 
 # Alt text numbers
-# Share of each year's devices from outside radiology: all devices vs detection & diagnosis
-outside_year <- spec_dev |>
-  filter(year <= 2025) |>
-  summarise(all = mean(rad != "Radiology"), .by = year) |>
-  left_join(
-    summarise(dd_year, dd = sum(n[rad != "Radiology"]) / sum(n), .by = year),
-    by = "year"
-  ) |>
-  arrange(year)
 # Pooled 2018-2025: radiology vs other specialties, all devices vs detection & diagnosis
 split_bars <- bind_rows(
   spec_dev |>
@@ -1065,7 +1054,7 @@ mix_alt <- paste0(
 In absolute numbers, triage did not collapse; it stopped growing. About `r round(tri$n[tri$year == 2022])` triage devices were authorized in 2022 and `r round(latest$n)` in 2025, while total authorizations doubled. Four checks suggest the decline is real and not a labelling error. First, triage is the subclass the model labels most reliably: it got `r sum(triage_test$ai_subclass_ok)` of `r nrow(triage_test)` held-out triage devices right. Second, the decline is not driven by one company. Aidoc, the largest triage maker, has `r sum(is_aidoc)` of the `r nrow(triage_devices)` triage devices since 2018, and without Aidoc, triage still falls from `r pct(tri_no_aidoc_at(peak$year), 0.1)` of devices in `r peak$year` to `r pct(tri_no_aidoc_at(2025), 0.1)` in 2025. Third, it is not driven by one specialty. Between 2018–21 and 2024–26, triage fell from `r pct(tri_spec_at("Radiology", TRUE))` to `r pct(tri_spec_at("Radiology", FALSE))` of radiology devices and from `r pct(tri_spec_at("Cardiovascular", TRUE))` to `r pct(tri_spec_at("Cardiovascular", FALSE))` of cardiovascular devices, although the cardiovascular numbers are small (`r round(tri_spec_at("Cardiovascular", TRUE, "n"))` triage devices early on, `r round(tri_spec_at("Cardiovascular", FALSE, "n"))` recently). Fourth, the decline continues into the first half of 2026.
 
 
-Medical AI is also concentrated in one specialty, a pattern Golshani and Joseph (2026) also describe. We use the FDA's lead review panel as the specialty, which, as the Introduction notes, is only a rough guide. Radiology, the panel that reviews imaging software and scanners, has `r pct(rad_at(2025))` of 2025's AI devices. Its share rose from `r pct(rad_at(2018))` in 2018 to `r pct(rad_at(2020))` in 2020 and has fallen since. Yet detection and diagnosis, the subclass behind the growth in @fig-mix, comes mostly from outside radiology (@fig-spec-dd). Other specialties have only `r comma(non_rad_n)` of the `r comma(nrow(spec_dev))` devices since 2018, but `r pct(dd_non_rad_share)` of the detection and diagnosis devices from 2018 to 2025, and never less than `r pct(min(outside_year$dd))` in any year. In 2025 they had `r round(dd_rad_at(2025, "Other specialties"))` such devices, against radiology's `r round(dd_rad_at(2025, "Radiology"))`.
+Medical AI is also concentrated in one specialty, a pattern Golshani and Joseph (2026) also describe. We use the FDA's lead review panel as the specialty, which, as the Introduction notes, is only a rough guide. Radiology, the panel that reviews imaging software and scanners, has `r pct(rad_at(2025))` of 2025's AI devices. Its share rose from `r pct(rad_at(2018))` in 2018 to `r pct(rad_at(2020))` in 2020 and has fallen since. Yet detection and diagnosis, the subclass behind the growth in @fig-mix, comes mostly from outside radiology (@fig-spec-dd). From 2018 to 2025, other specialties had `r pct(split_at("All AI devices"))` of all AI devices but `r pct(split_at("Detection & diagnosis devices"))` of detection and diagnosis devices. In 2025 they had `r round(dd_rad_at(2025, "Other specialties"))` such devices, against radiology's `r round(dd_rad_at(2025, "Radiology"))`.
 
 ```{r}
 #| label: fig-spec-dd
